@@ -748,6 +748,7 @@ main{max-width:1200px;margin:30px auto;padding:0 22px}
      Open DBMS 2.0 Work Flow&nbsp; →
     </button>
     <button type="button" id="portalCloudSyncBtn" class="hidden btn-gold" style="padding:13px 16px;font-size:13px">🔄 Sync Cloud</button>
+    <button type="button" id="portalDriveBackupBtn" class="hidden btn-gold" style="padding:13px 16px;font-size:13px;background:#ecfdf5;color:#065f46;border-color:#6ee7b7">📁 Drive Backup</button>
    </div>
    <button type="button" id="openAccountMgmtBtn" class="workflow-cta" style="background:linear-gradient(135deg,#0d366b,#185299);color:#fff;border:1px solid #e9c87999">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
@@ -3895,6 +3896,30 @@ $('portalLogoutBtn').addEventListener('click',performLocalLogout);
    </div>
   </form>
   <div id="cloudSetupMsg" style="margin-top:12px;font-size:12px;font-weight:700;color:#12447e"></div>
+  <hr style="border:0;border-top:1px solid #e2e8f0;margin:18px 0 14px">
+  <div>
+   <h3 style="margin:0 0 6px;font-size:15.5px;color:#065f46">📁 Google Drive Auto-Backup &amp; Full Restore</h3>
+   <p style="color:#64748b;font-size:12px;line-height:1.5;margin:0 0 10px">
+    Save a complete daily snapshot of <b>ALL modules</b> directly to your Google Drive folder (free via Google Apps Script), or download/restore a full <code>.json</code> backup anytime.
+   </p>
+   <button type="button" id="copyGdriveScriptBtn" class="back" style="width:100%;margin-bottom:10px;background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0;font-weight:800;font-size:12px">📋 Copy Google Apps Script Code (Paste in script.google.com)</button>
+   <label style="font-size:12.5px">Google Apps Script Web App URL
+    <input id="cfgGdriveUrl" type="url" style="text-transform:none" placeholder="https://script.google.com/macros/s/.../exec">
+   </label>
+   <label style="display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12.5px;font-weight:600;color:#1e293b;cursor:pointer">
+    <input id="cfgGdriveAuto" type="checkbox" checked style="width:auto;margin:0"> Auto-Backup to Google Drive once daily on login
+   </label>
+   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+    <button type="button" id="saveGdriveBtn" style="flex:1;background:#059669">💾 Save Drive Setup</button>
+    <button type="button" id="runGdriveBackupBtn" class="back" style="background:#dbeafe;color:#1e40af">☁️ Backup to Drive Now</button>
+   </div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+    <button type="button" id="downloadFullBackupBtn" class="back" style="flex:1;background:#f1f5f9;color:#0f172a">⬇️ Download Backup (.json)</button>
+    <button type="button" id="restoreFullBackupBtn" class="back" style="flex:1;background:#fef3c7;color:#92400e">📂 Restore Backup (.json)</button>
+    <input id="restoreFullBackupFile" type="file" accept=".json,application/json" style="display:none">
+   </div>
+   <div id="gdriveBackupMsg" style="margin-top:10px;font-size:12px;font-weight:700;color:#065f46"></div>
+  </div>
  </div>
 </div>
 
@@ -4521,6 +4546,178 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
   }
   $('cloudSyncNowBtn').addEventListener('click', pullAllFromCloud);
   if ($('portalCloudSyncBtn')) $('portalCloudSyncBtn').addEventListener('click', pullAllFromCloud);
+
+  // ===== GOOGLE DRIVE AUTO-BACKUP & FULL JSON RESTORE =====
+  const GDRIVE_URL_KEY = 'dbms20_gdrive_webhook_url';
+  const GDRIVE_AUTO_KEY = 'dbms20_gdrive_auto_enabled';
+  const GDRIVE_LAST_KEY = 'dbms20_gdrive_last_date';
+
+  function collectFullBackupPayload() {
+    const data = {};
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k) continue;
+      if ((k.startsWith('dbms') || k.startsWith('am_')) && k !== CFG_KEY && k !== GDRIVE_URL_KEY && k !== GDRIVE_AUTO_KEY && k !== GDRIVE_LAST_KEY) {
+        data[k] = rawGetItem(k);
+      }
+    }
+    return {
+      app: 'CSC Hafrada DBMS 2.0',
+      exportedAt: new Date().toISOString(),
+      userEmail: currentUser?.email || 'Local',
+      totalKeys: Object.keys(data).length,
+      data
+    };
+  }
+
+  async function sendBackupToGoogleDrive(isAuto = false) {
+    const url = (rawGetItem(GDRIVE_URL_KEY) || '').trim();
+    const msgEl = $('gdriveBackupMsg');
+    if (!url) {
+      if (!isAuto && msgEl) msgEl.textContent = '⚠️ Please paste your Google Apps Script Web App URL and click Save Drive Setup first.';
+      return false;
+    }
+    if (!isAuto && msgEl) msgEl.textContent = '⏳ Uploading full backup to Google Drive...';
+    try {
+      const payload = collectFullBackupPayload();
+      const stamp = new Date().toISOString().slice(0, 16).replace('T', '_').replace(/:/g, '-');
+      await fetch(url, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ fileName: `CSC_DBMS_Backup_${stamp}.json`, payload })
+      });
+      const today = new Date().toISOString().slice(0, 10);
+      rawSetItem(GDRIVE_LAST_KEY, today);
+      if (msgEl) msgEl.textContent = `✓ Backup sent to Google Drive (${payload.totalKeys} modules) at ${new Date().toLocaleTimeString()}!`;
+      return true;
+    } catch (err) {
+      if (!isAuto && msgEl) msgEl.textContent = '❌ Drive backup failed: ' + (err?.message || 'Network error');
+      return false;
+    }
+  }
+
+  function loadGdriveUi() {
+    if ($('cfgGdriveUrl')) $('cfgGdriveUrl').value = rawGetItem(GDRIVE_URL_KEY) || '';
+    if ($('cfgGdriveAuto')) $('cfgGdriveAuto').checked = rawGetItem(GDRIVE_AUTO_KEY) !== '0';
+    const last = rawGetItem(GDRIVE_LAST_KEY);
+    if (last && $('gdriveBackupMsg') && !$('gdriveBackupMsg').textContent) {
+      $('gdriveBackupMsg').textContent = `Last Google Drive backup: ${last}`;
+    }
+    if ($('portalDriveBackupBtn') && (rawGetItem(GDRIVE_URL_KEY) || '').trim()) {
+      $('portalDriveBackupBtn').classList.remove('hidden');
+    }
+  }
+  loadGdriveUi();
+
+  if ($('copyGdriveScriptBtn')) {
+    $('copyGdriveScriptBtn').addEventListener('click', async () => {
+      const gas = `function doPost(e) {
+  try {
+    var body = JSON.parse(e.postData.contents);
+    var folderName = "CSC DBMS Auto Backups";
+    var folders = DriveApp.getFoldersByName(folderName);
+    var folder = folders.hasNext() ? folders.next() : DriveApp.createFolder(folderName);
+    var fileName = body.fileName || ("CSC_DBMS_Backup_" + new Date().toISOString().slice(0,10) + ".json");
+    folder.createFile(fileName, JSON.stringify(body.payload || body, null, 2), MimeType.PLAIN_TEXT);
+    return ContentService.createTextOutput(JSON.stringify({ ok: true, fileName: fileName })).setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({ ok: false, error: String(err) })).setMimeType(ContentService.MimeType.JSON);
+  }
+}`;
+      try {
+        await navigator.clipboard.writeText(gas);
+        if ($('gdriveBackupMsg')) $('gdriveBackupMsg').textContent = '✓ Apps Script copied! Paste in script.google.com → Deploy as Web App.';
+      } catch (_) {
+        if ($('gdriveBackupMsg')) $('gdriveBackupMsg').textContent = gas;
+      }
+    });
+  }
+
+  if ($('saveGdriveBtn')) {
+    $('saveGdriveBtn').addEventListener('click', () => {
+      const url = ($('cfgGdriveUrl')?.value || '').trim();
+      const auto = $('cfgGdriveAuto')?.checked ? '1' : '0';
+      if (url && !url.startsWith('https://script.google.com/')) {
+        if ($('gdriveBackupMsg')) $('gdriveBackupMsg').textContent = '⚠️ URL should start with https://script.google.com/...';
+        return;
+      }
+      rawSetItem(GDRIVE_URL_KEY, url);
+      rawSetItem(GDRIVE_AUTO_KEY, auto);
+      if ($('portalDriveBackupBtn')) $('portalDriveBackupBtn').classList.toggle('hidden', !url);
+      if ($('gdriveBackupMsg')) $('gdriveBackupMsg').textContent = url ? '✓ Google Drive Auto-Backup saved!' : 'Google Drive URL cleared.';
+    });
+  }
+
+  if ($('runGdriveBackupBtn')) $('runGdriveBackupBtn').addEventListener('click', () => sendBackupToGoogleDrive(false));
+  if ($('portalDriveBackupBtn')) {
+    $('portalDriveBackupBtn').addEventListener('click', async () => {
+      const ok = await sendBackupToGoogleDrive(false);
+      alert(ok ? '✓ Full Backup uploaded to your Google Drive folder (CSC DBMS Auto Backups)!' : '⚠️ Please check Google Drive setup in Cloud Setup.');
+    });
+  }
+
+  if ($('downloadFullBackupBtn')) {
+    $('downloadFullBackupBtn').addEventListener('click', () => {
+      const payload = collectFullBackupPayload();
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `CSC_DBMS_Backup_${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      if ($('gdriveBackupMsg')) $('gdriveBackupMsg').textContent = `✓ Downloaded full backup (${payload.totalKeys} modules).`;
+    });
+  }
+
+  if ($('restoreFullBackupBtn') && $('restoreFullBackupFile')) {
+    $('restoreFullBackupBtn').addEventListener('click', () => $('restoreFullBackupFile').click());
+    $('restoreFullBackupFile').addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const parsed = JSON.parse(text);
+        const dataMap = parsed.data || parsed;
+        if (!dataMap || typeof dataMap !== 'object') throw new Error('Invalid backup file');
+        let count = 0;
+        suppressSync = true;
+        for (const [k, v] of Object.entries(dataMap)) {
+          if (k.startsWith('dbms') || k.startsWith('am_')) {
+            rawSetItem(k, typeof v === 'string' ? v : JSON.stringify(v));
+            count++;
+          }
+        }
+        suppressSync = false;
+        if (sb && currentUser) {
+          for (const k of Object.keys(SYNC_KEYS)) {
+            if (rawGetItem(k)) await pushTable(k, rawGetItem(k));
+          }
+          for (const k of JSONB_MODULE_KEYS) {
+            if (rawGetItem(k)) await pushJsonbModule(k, rawGetItem(k));
+          }
+        }
+        if ($('gdriveBackupMsg')) $('gdriveBackupMsg').textContent = `✓ Restored ${count} modules! Reloading page...`;
+        setTimeout(() => location.reload(), 900);
+      } catch (err) {
+        if ($('gdriveBackupMsg')) $('gdriveBackupMsg').textContent = '❌ Invalid backup file: ' + (err?.message || 'Error');
+      } finally {
+        e.target.value = '';
+      }
+    });
+  }
+
+  // Trigger daily auto-backup after cloud pull if enabled
+  const _origPullAll = pullAllFromCloud;
+  pullAllFromCloud = async function() {
+    await _origPullAll();
+    const url = (rawGetItem(GDRIVE_URL_KEY) || '').trim();
+    const auto = rawGetItem(GDRIVE_AUTO_KEY) !== '0';
+    const today = new Date().toISOString().slice(0, 10);
+    if (url && auto && rawGetItem(GDRIVE_LAST_KEY) !== today) {
+      setTimeout(() => sendBackupToGoogleDrive(true), 2500);
+    }
+  };
 
   // Auto-restore active cloud session on reload
   window.addEventListener('DOMContentLoaded', async () => {
