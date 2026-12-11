@@ -4749,8 +4749,31 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
   const fmt = n => '₹' + Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:0,maximumFractionDigits:2});
   const todayStr = () => new Date().toISOString().slice(0,10);
 
-  function loadArr(key){ try{ return JSON.parse(localStorage.getItem(key)||'[]'); }catch(e){ return []; } }
+  function loadArr(key){
+    try{
+      const arr = JSON.parse(localStorage.getItem(key)||'[]');
+      if(!Array.isArray(arr)) return [];
+      let changed = false;
+      arr.forEach((r, idx)=>{
+        if(r && (r.id === undefined || r.id === null || r.id === '')){
+          r.id = 'am_' + idx + '_' + Date.now();
+          changed = true;
+        }
+      });
+      if(changed) saveArr(key, arr);
+      return arr;
+    }catch(e){ return []; }
+  }
   function saveArr(key,arr){ try{ localStorage.setItem(key,JSON.stringify(arr)); return true; }catch(e){ return false; } }
+  function updateAmBulk(tbodyId, selectAllId, delBtnId, attr){
+    const tbody = $(tbodyId), selAll = $(selectAllId), delBtn = $(delBtnId);
+    if(!tbody || !delBtn) return;
+    const all = Array.from(tbody.querySelectorAll('input[type="checkbox"][' + attr + ']'));
+    const checked = all.filter(c=>c.checked);
+    delBtn.textContent = 'Delete Selected (' + checked.length + ')';
+    delBtn.disabled = checked.length === 0;
+    if(selAll) selAll.checked = all.length > 0 && checked.length === all.length;
+  }
 
   function seedIfEmpty(){
     try{
@@ -5103,30 +5126,24 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
   });
 
     $('amCbSelectAll').addEventListener('change', e=>{
-    const { filtered } = getFilteredCashbook();
-    if(!window._amCbSel) window._amCbSel = new Set();
-    if(e.target.checked) filtered.forEach(r=>window._amCbSel.add(String(r.id)));
-    else filtered.forEach(r=>window._amCbSel.delete(String(r.id)));
-    renderCashbook();
+    const on = !!e.target.checked;
+    $('amCbTableBody').querySelectorAll('input[type="checkbox"][data-cb-sel]').forEach(c=>{ c.checked = on; });
+    updateAmBulk('amCbTableBody','amCbSelectAll','amCbDelSelected','data-cb-sel');
   });
   $('amCbDelSelected').addEventListener('click', ()=>{
-    const sel = window._amCbSel || new Set();
-    if(!sel.size) return;
-    askConfirm('Delete Selected Cashbook Entries', `Delete ${sel.size} selected cashbook record(s)?`, 'Delete Selected', ()=>{
-      saveArr(CB_KEY, loadArr(CB_KEY).filter(x=>!sel.has(String(x.id))));
-      sel.clear();
+    const ids = new Set(Array.from($('amCbTableBody').querySelectorAll('input[type="checkbox"][data-cb-sel]:checked')).map(c=>String(c.getAttribute('data-cb-sel'))));
+    if(!ids.size) return;
+    askConfirm('Delete Selected Cashbook Entries', `Delete ${ids.size} selected cashbook record(s)?`, 'Delete Selected', ()=>{
+      saveArr(CB_KEY, loadArr(CB_KEY).filter(x=>!ids.has(String(x.id))));
+      if(window._amCbSel) window._amCbSel.clear();
       renderCashbook();
       refreshDashboardKpis();
+      showToast('amCbMsg', `${ids.size} cashbook record(s) deleted.`);
     });
   });
   $('amCbTableBody').addEventListener('change', e=>{
-    const cb = e.target.closest('[data-cb-sel]'); if(!cb) return;
-    if(!window._amCbSel) window._amCbSel = new Set();
-    if(cb.checked) window._amCbSel.add(cb.dataset.cbSel);
-    else window._amCbSel.delete(cb.dataset.cbSel);
-    const n = window._amCbSel.size;
-    $('amCbDelSelected').textContent = `Delete Selected (${n})`;
-    $('amCbDelSelected').disabled = n === 0;
+    if(!e.target.closest('[data-cb-sel]')) return;
+    updateAmBulk('amCbTableBody','amCbSelectAll','amCbDelSelected','data-cb-sel');
   });
   $('amCbTableBody').addEventListener('click', e=>{
     const editBtn = e.target.closest('[data-cb-edit]');
@@ -5300,30 +5317,24 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
   });
 
     $('amIeSelectAll').addEventListener('change', e=>{
-    const rows = getFilteredIe();
-    if(!window._amIeSel) window._amIeSel = new Set();
-    if(e.target.checked) rows.forEach(r=>window._amIeSel.add(String(r.id)));
-    else rows.forEach(r=>window._amIeSel.delete(String(r.id)));
-    renderIncomeExpense();
+    const on = !!e.target.checked;
+    $('amIeTableBody').querySelectorAll('input[type="checkbox"][data-ie-sel]').forEach(c=>{ c.checked = on; });
+    updateAmBulk('amIeTableBody','amIeSelectAll','amIeDelSelected','data-ie-sel');
   });
   $('amIeDelSelected').addEventListener('click', ()=>{
-    const sel = window._amIeSel || new Set();
-    if(!sel.size) return;
-    askConfirm('Delete Selected Records', `Delete ${sel.size} selected income/expense record(s)?`, 'Delete Selected', ()=>{
-      saveArr(IE_KEY, loadArr(IE_KEY).filter(x=>!sel.has(String(x.id))));
-      sel.clear();
+    const ids = new Set(Array.from($('amIeTableBody').querySelectorAll('input[type="checkbox"][data-ie-sel]:checked')).map(c=>String(c.getAttribute('data-ie-sel'))));
+    if(!ids.size) return;
+    askConfirm('Delete Selected Records', `Delete ${ids.size} selected income/expense record(s)?`, 'Delete Selected', ()=>{
+      saveArr(IE_KEY, loadArr(IE_KEY).filter(x=>!ids.has(String(x.id))));
+      if(window._amIeSel) window._amIeSel.clear();
       renderIncomeExpense();
       refreshDashboardKpis();
+      showToast('amIeMsg', `${ids.size} record(s) deleted.`);
     });
   });
   $('amIeTableBody').addEventListener('change', e=>{
-    const cb = e.target.closest('[data-ie-sel]'); if(!cb) return;
-    if(!window._amIeSel) window._amIeSel = new Set();
-    if(cb.checked) window._amIeSel.add(cb.dataset.ieSel);
-    else window._amIeSel.delete(cb.dataset.ieSel);
-    const n = window._amIeSel.size;
-    $('amIeDelSelected').textContent = `Delete Selected (${n})`;
-    $('amIeDelSelected').disabled = n === 0;
+    if(!e.target.closest('[data-ie-sel]')) return;
+    updateAmBulk('amIeTableBody','amIeSelectAll','amIeDelSelected','data-ie-sel');
   });
   $('amIeTableBody').addEventListener('click', e=>{
     const editBtn = e.target.closest('[data-ie-edit]');
@@ -5502,30 +5513,24 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
   });
 
     $('amDueSelectAll').addEventListener('change', e=>{
-    const rows = getFilteredDues();
-    if(!window._amDueSel) window._amDueSel = new Set();
-    if(e.target.checked) rows.forEach(r=>window._amDueSel.add(String(r.id)));
-    else rows.forEach(r=>window._amDueSel.delete(String(r.id)));
-    renderDues();
+    const on = !!e.target.checked;
+    $('amDueTableBody').querySelectorAll('input[type="checkbox"][data-due-sel]').forEach(c=>{ c.checked = on; });
+    updateAmBulk('amDueTableBody','amDueSelectAll','amDueDelSelected','data-due-sel');
   });
   $('amDueDelSelected').addEventListener('click', ()=>{
-    const sel = window._amDueSel || new Set();
-    if(!sel.size) return;
-    askConfirm('Delete Selected Dues', `Delete ${sel.size} selected customer due account(s)?`, 'Delete Selected', ()=>{
-      saveArr(DUE_KEY, loadArr(DUE_KEY).filter(x=>!sel.has(String(r.id))));
-      sel.clear();
+    const ids = new Set(Array.from($('amDueTableBody').querySelectorAll('input[type="checkbox"][data-due-sel]:checked')).map(c=>String(c.getAttribute('data-due-sel'))));
+    if(!ids.size) return;
+    askConfirm('Delete Selected Dues', `Delete ${ids.size} selected customer due account(s)?`, 'Delete Selected', ()=>{
+      saveArr(DUE_KEY, loadArr(DUE_KEY).filter(x=>!ids.has(String(x.id))));
+      if(window._amDueSel) window._amDueSel.clear();
       renderDues();
       refreshDashboardKpis();
+      showToast('amDueMsg', `${ids.size} due record(s) deleted.`);
     });
   });
   $('amDueTableBody').addEventListener('change', e=>{
-    const cb = e.target.closest('[data-due-sel]'); if(!cb) return;
-    if(!window._amDueSel) window._amDueSel = new Set();
-    if(cb.checked) window._amDueSel.add(cb.dataset.dueSel);
-    else window._amDueSel.delete(cb.dataset.dueSel);
-    const n = window._amDueSel.size;
-    $('amDueDelSelected').textContent = `Delete Selected (${n})`;
-    $('amDueDelSelected').disabled = n === 0;
+    if(!e.target.closest('[data-due-sel]')) return;
+    updateAmBulk('amDueTableBody','amDueSelectAll','amDueDelSelected','data-due-sel');
   });
   $('amDueTableBody').addEventListener('click', e=>{
     const payBtn = e.target.closest('[data-due-pay]');
