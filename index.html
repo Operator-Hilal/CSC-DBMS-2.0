@@ -3906,9 +3906,9 @@ $('portalLogoutBtn').addEventListener('click',performLocalLogout);
 // so every device connects automatically without needing Cloud Setup.
 // ============================================================================
 const DBMS_CLOUD_CONFIG = {
-  supabaseUrl: '',
-  supabaseAnonKey: ''
-};
+    supabaseUrl: 'https://ltvidrfixaabytgapglb.supabase.co',
+    supabaseAnonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx0dmlkcmZpeGFhYnl0Z2FwZ2xiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5OTM0ODUsImV4cCI6MjExMjU2OTQ4NX0.quVugj8hgJcnUQ5SDNXjKkH8KCDFARGLfN3tZ6nHcXg'
+  };
 
 (() => {
   const CFG_KEY = 'dbms20_cloud_config';
@@ -4404,7 +4404,97 @@ const DBMS_CLOUD_CONFIG = {
 
   if ($('copySupabaseSqlBtn')) {
     $('copySupabaseSqlBtn').addEventListener('click', async () => {
-      const sql = `CREATE TABLE IF NOT EXISTS dbms_module_records (
+      const sql = `CREATE TABLE IF NOT EXISTS electricity_bills (
+  bill_number text PRIMARY KEY,
+  user_id uuid NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  sno integer DEFAULT 0,
+  receipt_date text DEFAULT '',
+  consumer_name text DEFAULT '',
+  parentage text DEFAULT '',
+  consumer_id text DEFAULT '',
+  installation_id text DEFAULT '',
+  amount numeric DEFAULT 0,
+  charges numeric DEFAULT 0,
+  total numeric DEFAULT 0,
+  status text DEFAULT 'Pending',
+  payment_date text DEFAULT '',
+  payment_id text DEFAULT '',
+  updated_at timestamptz DEFAULT now()
+);
+ALTER TABLE electricity_bills ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "Users manage own electricity_bills" ON electricity_bills;
+CREATE POLICY "Users manage own electricity_bills" ON electricity_bills FOR ALL USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id);
+
+CREATE TABLE IF NOT EXISTS water_bills (
+  bill_number text PRIMARY KEY,
+  user_id uuid NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  sno integer DEFAULT 0,
+  receipt_date text DEFAULT '',
+  consumer_name text DEFAULT '',
+  parentage text DEFAULT '',
+  consumer_id text DEFAULT '',
+  installation_id text DEFAULT '',
+  amount numeric DEFAULT 0,
+  charges numeric DEFAULT 0,
+  total numeric DEFAULT 0,
+  status text DEFAULT 'Pending',
+  payment_date text DEFAULT '',
+  payment_id text DEFAULT '',
+  updated_at timestamptz DEFAULT now()
+);
+ALTER TABLE water_bills ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "Users manage own water_bills" ON water_bills;
+CREATE POLICY "Users manage own water_bills" ON water_bills FOR ALL USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id);
+
+CREATE TABLE IF NOT EXISTS new_labour_cards (
+  id bigint PRIMARY KEY,
+  user_id uuid NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  worker_name text DEFAULT '',
+  parentage text DEFAULT '',
+  address text DEFAULT '',
+  mobile text DEFAULT '',
+  application_no text DEFAULT '',
+  received_from text DEFAULT '',
+  application_status text DEFAULT 'Under Process',
+  process_option text DEFAULT '',
+  reverted_reason text DEFAULT '',
+  registration_no text DEFAULT '',
+  approval_date text DEFAULT '',
+  payment_status text DEFAULT '',
+  photograph text DEFAULT '',
+  photograph_name text DEFAULT '',
+  created_at timestamptz DEFAULT now(),
+  updated_at timestamptz DEFAULT now()
+);
+ALTER TABLE new_labour_cards ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "Users manage own new_labour_cards" ON new_labour_cards;
+CREATE POLICY "Users manage own new_labour_cards" ON new_labour_cards FOR ALL USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id);
+
+CREATE TABLE IF NOT EXISTS renewal_labour_cards (
+  id bigint PRIMARY KEY,
+  user_id uuid NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  worker_name text DEFAULT '',
+  parentage text DEFAULT '',
+  address text DEFAULT '',
+  registration text DEFAULT '',
+  mobile text DEFAULT '',
+  years integer DEFAULT 1,
+  fee numeric DEFAULT 0,
+  received_from text DEFAULT '',
+  status text DEFAULT 'Under Process',
+  process_option text DEFAULT '',
+  renewal_upto text DEFAULT '',
+  payment text DEFAULT '',
+  photo text DEFAULT '',
+  photo_name text DEFAULT '',
+  created_at timestamptz DEFAULT now(),
+  updated_at timestamptz DEFAULT now()
+);
+ALTER TABLE renewal_labour_cards ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "Users manage own renewal_labour_cards" ON renewal_labour_cards;
+CREATE POLICY "Users manage own renewal_labour_cards" ON renewal_labour_cards FOR ALL USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id);
+
+CREATE TABLE IF NOT EXISTS dbms_module_records (
   user_id uuid NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
   module_key text NOT NULL,
   records jsonb NOT NULL DEFAULT '[]'::jsonb,
@@ -4414,7 +4504,13 @@ const DBMS_CLOUD_CONFIG = {
 ALTER TABLE dbms_module_records ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "Users manage own module records" ON dbms_module_records;
 CREATE POLICY "Users manage own module records" ON dbms_module_records
-  FOR ALL USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id);`;
+  FOR ALL USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id);
+
+GRANT ALL ON TABLE electricity_bills TO authenticated;
+GRANT ALL ON TABLE water_bills TO authenticated;
+GRANT ALL ON TABLE new_labour_cards TO authenticated;
+GRANT ALL ON TABLE renewal_labour_cards TO authenticated;
+GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
       try {
         await navigator.clipboard.writeText(sql);
         $('cloudSetupMsg').textContent = '✓ SQL copied! Paste it into Supabase → SQL Editor and click Run.';
