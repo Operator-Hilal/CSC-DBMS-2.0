@@ -752,7 +752,7 @@ main{max-width:1200px;margin:30px auto;padding:0 22px}
    </div>
    <button type="button" id="openAccountMgmtBtn" class="workflow-cta" style="background:linear-gradient(135deg,#0d366b,#185299);color:#fff;border:1px solid #e9c87999">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-    Account Management&nbsp; →
+    Accounts Management&nbsp; →
    </button>
   </div>
  </div>
@@ -1975,7 +1975,7 @@ main{max-width:1200px;margin:30px auto;padding:0 22px}
  <div class="welcome">
   <div>
    <div class="eyebrow">DBMS-2.0 Accounts Flow · Kupwara</div>
-   <h2>Account Management · <span id="amWelcomeRole">Data Manager</span></h2>
+   <h2>Accounts Management · <span id="amWelcomeRole">Data Manager</span></h2>
    <p>Signed in as <strong id="amWelcomeName">DM_DBMS_KUP</strong> · CSC Hafrada Financial Control</p>
   </div>
   <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
@@ -3877,7 +3877,7 @@ $('portalLogoutBtn').addEventListener('click',performLocalLogout);
    <button type="button" id="closeCloudSetup" class="back" style="padding:8px 12px">✕</button>
   </div>
   <p style="color:#64748b;font-size:12.5px;line-height:1.55;margin:10px 0 14px">
-   Connect your free <b>Supabase</b> project so you can log in from anywhere and sync <b>ALL modules</b> (Bills, Labour, Social Welfare, Revenue, Income Tax PAN, and Account Management) permanently in the cloud.
+   Connect your free <b>Supabase</b> project so you can log in from anywhere and sync <b>ALL modules</b> (Bills, Labour, Social Welfare, Revenue, Income Tax PAN, and Accounts Management) permanently in the cloud.
   </p>
   <div style="margin-bottom:12px">
    <button type="button" id="copySupabaseSqlBtn" class="back" style="width:100%;background:#eef4ff;color:#12447e;border:1px solid #bfdbfe;font-weight:800;font-size:12px">📋 Copy Complete Supabase SQL (Run once in Supabase SQL Editor)</button>
@@ -4798,10 +4798,12 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
     $('amConfirmText').textContent = text;
     $('amConfirmYes').textContent = yesLabel || 'Delete';
     confirmCb = cb;
-    $('amConfirmModal').classList.remove('hidden');
+    const m = $('amConfirmModal');
+    m.classList.remove('hidden');
+    m.style.display = 'flex';
   }
-  $('amConfirmNo').addEventListener('click', ()=>{ $('amConfirmModal').classList.add('hidden'); confirmCb = null; });
-  $('amConfirmYes').addEventListener('click', ()=>{ const fn = confirmCb; $('amConfirmModal').classList.add('hidden'); confirmCb = null; if(fn) fn(); });
+  $('amConfirmNo').addEventListener('click', ()=>{ const m = $('amConfirmModal'); m.classList.add('hidden'); m.style.display = 'none'; confirmCb = null; });
+  $('amConfirmYes').addEventListener('click', ()=>{ const fn = confirmCb; const m = $('amConfirmModal'); m.classList.add('hidden'); m.style.display = 'none'; confirmCb = null; if(fn) fn(); });
 
   function exportXlsx(rows, sheetName, filename){
     if(!rows.length){ showToast('amToast','No records to export.'); return; }
@@ -5033,7 +5035,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
       const n = cbSel.size;
       $('amCbDelSelected').textContent = `Delete Selected (${n})`;
       $('amCbDelSelected').disabled = n === 0;
-      $('amCbSelectAll').checked = filtered.length > 0 && filtered.every(r=>cbSel.has(r.id));
+      $('amCbSelectAll').checked = filtered.length > 0 && filtered.every(r=>cbSel.has(String(r.id)));
     };
     if(!filtered.length){
       tbody.innerHTML = '<tr><td colspan="11" style="text-align:center;padding:24px;color:var(--muted)">No cashbook entries match the current filters.</td></tr>';
@@ -5041,7 +5043,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
       return;
     }
     tbody.innerHTML = filtered.map((r,i)=>`<tr>
-      <td><input type="checkbox" data-cb-sel="${esc(r.id)}" ${cbSel.has(r.id)?'checked':''}></td>
+      <td><input type="checkbox" data-cb-sel="${esc(r.id)}" ${cbSel.has(String(r.id))?'checked':''}></td>
       <td>${i+1}</td>
       <td>${esc(r.date)}</td>
       <td><span class="lc-data-code">${esc(r.ref||'—')}</span></td>
@@ -5097,21 +5099,21 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
     $('amCbFormTitle').textContent = 'Add Cashbook Entry';
     $('amCbSubmitBtn').textContent = 'Save Cashbook Entry';
     $('amCbCancelEdit').classList.add('hidden');
-    syncCbBtn();
+    renderCashbook();
   });
 
     $('amCbSelectAll').addEventListener('change', e=>{
     const { filtered } = getFilteredCashbook();
     if(!window._amCbSel) window._amCbSel = new Set();
-    if(e.target.checked) filtered.forEach(r=>window._amCbSel.add(r.id));
-    else filtered.forEach(r=>window._amCbSel.delete(r.id));
+    if(e.target.checked) filtered.forEach(r=>window._amCbSel.add(String(r.id)));
+    else filtered.forEach(r=>window._amCbSel.delete(String(r.id)));
     renderCashbook();
   });
   $('amCbDelSelected').addEventListener('click', ()=>{
     const sel = window._amCbSel || new Set();
     if(!sel.size) return;
     askConfirm('Delete Selected Cashbook Entries', `Delete ${sel.size} selected cashbook record(s)?`, 'Delete Selected', ()=>{
-      saveArr(CB_KEY, loadArr(CB_KEY).filter(x=>!sel.has(x.id)));
+      saveArr(CB_KEY, loadArr(CB_KEY).filter(x=>!sel.has(String(x.id))));
       sel.clear();
       renderCashbook();
       refreshDashboardKpis();
@@ -5230,7 +5232,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
       const n = ieSel.size;
       $('amIeDelSelected').textContent = `Delete Selected (${n})`;
       $('amIeDelSelected').disabled = n === 0;
-      $('amIeSelectAll').checked = rows.length > 0 && rows.every(r=>ieSel.has(r.id));
+      $('amIeSelectAll').checked = rows.length > 0 && rows.every(r=>ieSel.has(String(r.id)));
     };
     if(!rows.length){
       tbody.innerHTML = '<tr><td colspan="11" style="text-align:center;padding:24px;color:var(--muted)">No income or expense records found.</td></tr>';
@@ -5238,7 +5240,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
       return;
     }
     tbody.innerHTML = rows.map((r,i)=>`<tr>
-      <td><input type="checkbox" data-ie-sel="${esc(r.id)}" ${ieSel.has(r.id)?'checked':''}></td>
+      <td><input type="checkbox" data-ie-sel="${esc(r.id)}" ${ieSel.has(String(r.id))?'checked':''}></td>
       <td>${i+1}</td>
       <td>${esc(r.date)}</td>
       <td><span class="am-badge ${r.type==='income'?'in':'out'}">${r.type==='income'?'INCOME':'EXPENSE'}</span></td>
@@ -5294,21 +5296,21 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
     $('amIeFormTitle').textContent = 'Add Income / Expense Record';
     $('amIeSubmitBtn').textContent = 'Save Record';
     $('amIeCancelEdit').classList.add('hidden');
-    syncIeBtn();
+    renderIncomeExpense();
   });
 
     $('amIeSelectAll').addEventListener('change', e=>{
     const rows = getFilteredIe();
     if(!window._amIeSel) window._amIeSel = new Set();
-    if(e.target.checked) rows.forEach(r=>window._amIeSel.add(r.id));
-    else rows.forEach(r=>window._amIeSel.delete(r.id));
+    if(e.target.checked) rows.forEach(r=>window._amIeSel.add(String(r.id)));
+    else rows.forEach(r=>window._amIeSel.delete(String(r.id)));
     renderIncomeExpense();
   });
   $('amIeDelSelected').addEventListener('click', ()=>{
     const sel = window._amIeSel || new Set();
     if(!sel.size) return;
     askConfirm('Delete Selected Records', `Delete ${sel.size} selected income/expense record(s)?`, 'Delete Selected', ()=>{
-      saveArr(IE_KEY, loadArr(IE_KEY).filter(x=>!sel.has(x.id)));
+      saveArr(IE_KEY, loadArr(IE_KEY).filter(x=>!sel.has(String(x.id))));
       sel.clear();
       renderIncomeExpense();
       refreshDashboardKpis();
@@ -5421,7 +5423,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
       const n = dueSel.size;
       $('amDueDelSelected').textContent = `Delete Selected (${n})`;
       $('amDueDelSelected').disabled = n === 0;
-      $('amDueSelectAll').checked = rows.length > 0 && rows.every(r=>dueSel.has(r.id));
+      $('amDueSelectAll').checked = rows.length > 0 && rows.every(r=>dueSel.has(String(r.id)));
     };
     if(!rows.length){
       tbody.innerHTML = '<tr><td colspan="12" style="text-align:center;padding:24px;color:var(--muted)">No customer dues match your filters.</td></tr>';
@@ -5433,7 +5435,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
       const st = dueStatus(r);
       const cls = st==='Settled'?'settled':(st==='Partial'?'partial':'pending');
       return `<tr>
-        <td><input type="checkbox" data-due-sel="${esc(r.id)}" ${dueSel.has(r.id)?'checked':''}></td>
+        <td><input type="checkbox" data-due-sel="${esc(r.id)}" ${dueSel.has(String(r.id))?'checked':''}></td>
         <td>${i+1}</td>
         <td>${esc(r.date)}</td>
         <td><strong>${esc(r.name)}</strong>${r.address?`<div style="font-size:10px;color:var(--muted)">${esc(r.address)}</div>`:''}</td>
@@ -5496,21 +5498,21 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
     $('amDueFormTitle').textContent = 'Add Customer Due Entry';
     $('amDueSubmitBtn').textContent = 'Save Due Entry';
     $('amDueCancelEdit').classList.add('hidden');
-    syncDueBtn();
+    renderDues();
   });
 
     $('amDueSelectAll').addEventListener('change', e=>{
     const rows = getFilteredDues();
     if(!window._amDueSel) window._amDueSel = new Set();
-    if(e.target.checked) rows.forEach(r=>window._amDueSel.add(r.id));
-    else rows.forEach(r=>window._amDueSel.delete(r.id));
+    if(e.target.checked) rows.forEach(r=>window._amDueSel.add(String(r.id)));
+    else rows.forEach(r=>window._amDueSel.delete(String(r.id)));
     renderDues();
   });
   $('amDueDelSelected').addEventListener('click', ()=>{
     const sel = window._amDueSel || new Set();
     if(!sel.size) return;
     askConfirm('Delete Selected Dues', `Delete ${sel.size} selected customer due account(s)?`, 'Delete Selected', ()=>{
-      saveArr(DUE_KEY, loadArr(DUE_KEY).filter(x=>!sel.has(x.id)));
+      saveArr(DUE_KEY, loadArr(DUE_KEY).filter(x=>!sel.has(String(r.id))));
       sel.clear();
       renderDues();
       refreshDashboardKpis();
