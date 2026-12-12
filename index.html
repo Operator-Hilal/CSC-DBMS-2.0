@@ -1155,7 +1155,8 @@ body.data-fullscreen #lspReceiptsScreen .lsr-main {
   <button class="card" data-water-type="Pending Bills"><span class="ico ico-proc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg></span><strong>2. Pending Bills</strong><small>Confirm payment &amp; move pending bills to Paid</small><span class="card-count-badge warn" id="cntWbPending">Pending Bills: 0</span></button>
   <button class="card" data-water-type="Paid Bills"><span class="ico ico-app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span><strong>3. Paid Bills</strong><small>View confirmed paid water bills &amp; receipts</small><span class="card-count-badge ok" id="cntWbPaid">Paid Bills: 0</span></button>
  </div>
- <div class="bottom"><span>Database Management System 2.0 · Water Bills</span></div>
+  <div class="panel" style="margin:18px 0;padding:18px;border:1px solid var(--line);border-radius:16px"><h3>📥 Import Water Bills from Excel</h3><p>Upload an Excel file to import Pending or Paid Water Bills with live preview &amp; sample format.</p><button type="button" class="primary" data-open-import="water">Import Water Bills Excel</button></div>
+<div class="bottom"><span>Database Management System 2.0 · Water Bills</span></div>
  <div class="toast" id="waterToast" role="status"></div>
 </section>
 
@@ -1350,7 +1351,8 @@ body.data-fullscreen #lspReceiptsScreen .lsr-main {
   <button type="button" class="card" id="rlOpenProcess"><span class="ico">⏳</span><strong>2. Under Process Cards</strong><small>View applications at different renewal stages</small><span class="card-count-badge warn" id="cntRlProc">Under Process: 0</span></button>
   <button type="button" class="card" id="rlOpenRenewed"><span class="ico">✅</span><strong>3. Renewed Cards</strong><small>View successfully renewed labour cards</small><span class="card-count-badge ok" id="cntRlRen">Renewed: 0</span></button>
  </div>
- <div class="bottom"><span>Database Management System 2.0 · Renewal Labour Cards</span></div>
+  <div class="panel" style="margin:18px 0;padding:18px;border:1px solid var(--line);border-radius:16px"><h3>📥 Import Renewal Labour Cards from Excel</h3><p>Upload an Excel file to import Renewal Labour Cards (supports both Not Submitted &amp; old Renewed cards).</p><button type="button" class="primary" data-open-import="rlc">Import Renewal Labour Cards Excel</button></div>
+<div class="bottom"><span>Database Management System 2.0 · Renewal Labour Cards</span></div>
 </section>
 <section id="renewalEntryScreen" class="hidden">
  <div class="welcome"><div><div class="eyebrow">Renewal Labour Cards · Application Form</div><h2 id="rlFormHeading">Add New Entry</h2><p>Enter worker details and renewal application information.</p></div></div>
@@ -1456,7 +1458,8 @@ body.data-fullscreen #lspReceiptsScreen .lsr-main {
   <button type="button" class="card" id="lspOpenApproved"><span class="ico">✅</span><strong>3. Approved/Sanctioned Applications</strong><small>View all approved and sanctioned scholarship applications.</small><span class="card-count-badge ok" id="cntLspApp">Approved: 0</span></button>
   <button type="button" class="card" id="lspOpenReceipts"><span class="ico">🧾</span><strong>4. Scholarship Receipts</strong><small>Select a File No. to auto-fill details and print A4 Application Receipt.</small><span class="card-count-badge info" id="cntLsrSaved">Saved Receipts: 0</span></button>
  </div>
- <div class="bottom"><span>Database Management System 2.0 · Labour Scholarships</span></div>
+  <div class="panel" style="margin:18px 0;padding:18px;border:1px solid var(--line);border-radius:16px"><h3>📥 Import Labour Scholarships from Excel</h3><p>Upload an Excel file to import Labour Scholarship records (supports both Not Submitted &amp; old Approved records).</p><button type="button" class="primary" data-open-import="lsp">Import Labour Scholarships Excel</button></div>
+<div class="bottom"><span>Database Management System 2.0 · Labour Scholarships</span></div>
 </section>
 
 
@@ -1849,7 +1852,8 @@ body.data-fullscreen #lspReceiptsScreen .lsr-main {
   <button type="button" class="card" id="lmaOpenProcess"><span class="ico">⏳</span><strong>2. Under Process</strong><small>Not Submitted, Reverted, Pending for Approval &amp; Rejected</small><span class="card-count-badge warn" id="cntLmaProc">Under Process: 0</span></button>
   <button type="button" class="card" id="lmaOpenApproved"><span class="ico">✅</span><strong>3. Approved / Sanctioned</strong><small>Sanctioned marriage assistance cases &amp; receipts</small><span class="card-count-badge ok" id="cntLmaApp">Approved: 0</span></button>
  </div>
- <div class="bottom"><span>Database Management System 2.0 · Labour Marriage Assistance</span></div>
+  <div class="panel" style="margin:18px 0;padding:18px;border:1px solid var(--line);border-radius:16px"><h3>📥 Import Labour Marriage Assistance from Excel</h3><p>Upload an Excel file to import Marriage Assistance records (supports both Not Submitted &amp; old Sanctioned records).</p><button type="button" class="primary" data-open-import="lma">Import Labour Marriage Excel</button></div>
+<div class="bottom"><span>Database Management System 2.0 · Labour Marriage Assistance</span></div>
 </section>
 
 <section id="lmaEntryScreen" class="hidden">
@@ -2046,7 +2050,8 @@ body.data-fullscreen #lspReceiptsScreen .lsr-main {
   <button type="button" class="card" id="smasOpenProcess"><span class="ico ico-proc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg></span><strong>2. Under Process Applications</strong><small>Not Submitted, TSWO, DSWO, DDC, Director Finance &amp; Pool Director</small><span class="card-count-badge warn" id="cntSmasProc">Under Process: 0</span></button>
   <button type="button" class="card" id="smasOpenApproved"><span class="ico ico-app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span><strong>3. Approved / Sanctioned Applications</strong><small>Sanctioned, Disbursed Cases &amp; Payment Failed Cases</small><span class="card-count-badge ok" id="cntSmasApp">Approved: 0</span></button>
  </div>
- <div class="bottom"><span>Database Management System 2.0 · Social Welfare Marriage Assistance</span></div>
+  <div class="panel" style="margin:18px 0;padding:18px;border:1px solid var(--line);border-radius:16px"><h3>📥 Import Social Welfare Marriage Assistance from Excel</h3><p>Upload an Excel file to import SMAS applications (supports both Not Submitted &amp; old Sanctioned records).</p><button type="button" class="primary" data-open-import="smas">Import SMAS Excel</button></div>
+<div class="bottom"><span>Database Management System 2.0 · Social Welfare Marriage Assistance</span></div>
 </section>
 
 <section id="smasEntryScreen" class="hidden">
@@ -2234,7 +2239,8 @@ body.data-fullscreen #lspReceiptsScreen .lsr-main {
   <button type="button" class="card" id="oapOpenProcess"><span class="ico ico-proc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg></span><strong>2. Under Process Applications</strong><small>Not Submitted, TSWO, DSWO, Reverted, Rejected &amp; Push to Pool DSWO</small><span class="card-count-badge warn" id="cntOapProc">Under Process: 0</span></button>
   <button type="button" class="card" id="oapOpenApproved"><span class="ico ico-app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span><strong>3. Approved / Sanctioned Applications</strong><small>Sanctioned pension cases &amp; printable sanction receipts</small><span class="card-count-badge ok" id="cntOapApp">Approved: 0</span></button>
  </div>
- <div class="bottom"><span>Database Management System 2.0 · Old Age Pension Scheme</span></div>
+  <div class="panel" style="margin:18px 0;padding:18px;border:1px solid var(--line);border-radius:16px"><h3>📥 Import Old Age Pension from Excel</h3><p>Upload an Excel file to import Old Age Pension records (supports both Not Submitted &amp; old Sanctioned records).</p><button type="button" class="primary" data-open-import="oap">Import Old Age Pension Excel</button></div>
+<div class="bottom"><span>Database Management System 2.0 · Old Age Pension Scheme</span></div>
 </section>
 
 <section id="oapEntryScreen" class="hidden">
@@ -2842,7 +2848,8 @@ body.data-fullscreen #lspReceiptsScreen .lsr-main {
   <button type="button" class="card" id="panNewOpenProcess"><span class="ico ico-proc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg></span><strong>2. Under Process Applications</strong><small>Not Submitted, Pending at NSDL/UTIITSL, Objection/Reverted &amp; Rejected</small><span class="card-count-badge warn" id="cntPanNewProc">Under Process: 0</span></button>
   <button type="button" class="card" id="panNewOpenApproved"><span class="ico ico-app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span><strong>3. Approved / Allotted PAN Cards</strong><small>Allotted PAN numbers, dispatch status &amp; printable receipts</small><span class="card-count-badge ok" id="cntPanNewApp">Approved: 0</span></button>
  </div>
- <div class="bottom"><span>Database Management System 2.0 · Income Tax · New PAN Cards</span></div>
+  <div class="panel" style="margin:18px 0;padding:18px;border:1px solid var(--line);border-radius:16px"><h3>📥 Import New PAN Applications from Excel</h3><p>Upload an Excel file to import New PAN records (supports both Not Submitted &amp; old Allotted PAN records).</p><button type="button" class="primary" data-open-import="panNew">Import New PAN Excel</button></div>
+<div class="bottom"><span>Database Management System 2.0 · Income Tax · New PAN Cards</span></div>
 </section>
 
 <section id="panNewEntryScreen" class="hidden">
@@ -2987,7 +2994,8 @@ body.data-fullscreen #lspReceiptsScreen .lsr-main {
   <button type="button" class="card" id="panCorrOpenProcess"><span class="ico ico-proc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg></span><strong>2. Under Process Applications</strong><small>Not Submitted, Pending at NSDL/UTIITSL, Objection/Reverted &amp; Rejected</small><span class="card-count-badge warn" id="cntPanCorrProc">Under Process: 0</span></button>
   <button type="button" class="card" id="panCorrOpenApproved"><span class="ico ico-app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span><strong>3. Approved / Updated PAN Cards</strong><small>Completed PAN corrections &amp; printable receipts</small><span class="card-count-badge ok" id="cntPanCorrApp">Approved: 0</span></button>
  </div>
- <div class="bottom"><span>Database Management System 2.0 · Income Tax · PAN Correction</span></div>
+  <div class="panel" style="margin:18px 0;padding:18px;border:1px solid var(--line);border-radius:16px"><h3>📥 Import PAN Correction Applications from Excel</h3><p>Upload an Excel file to import PAN Correction records (supports both Not Submitted &amp; old Updated PAN records).</p><button type="button" class="primary" data-open-import="panCorr">Import PAN Correction Excel</button></div>
+<div class="bottom"><span>Database Management System 2.0 · Income Tax · PAN Correction</span></div>
 </section>
 
 <section id="panCorrEntryScreen" class="hidden">
@@ -3119,7 +3127,8 @@ body.data-fullscreen #lspReceiptsScreen .lsr-main {
   <button type="button" class="card" id="revOpenProcess"><span class="ico ico-proc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg></span><strong>2. Under Process Applications</strong><small>Not Submitted, Dealing Assistant, Patwari, Naib Tehsildar, Issuing Authority &amp; Reverted</small><span class="card-count-badge warn" id="cntRevProc">Under Process: 0</span></button>
   <button type="button" class="card" id="revOpenApproved"><span class="ico ico-app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span><strong>3. Approved and Issued</strong><small>Issued certificates, Excel/PDF export &amp; printable CSC receipts</small><span class="card-count-badge ok" id="cntRevApp">Approved: 0</span></button>
  </div>
- <div class="bottom"><span id="revHubFooter">Database Management System 2.0 · Revenue Department</span></div>
+  <div class="panel" style="margin:18px 0;padding:18px;border:1px solid var(--line);border-radius:16px"><h3>📥 Import Revenue Certificates from Excel / CSV</h3><p>Upload an Excel or CSV file to import records into the active Revenue module (supports both Not Submitted &amp; Approved/Issued records).</p><button type="button" class="primary" id="revHubImportBtn" onclick="document.getElementById('revProcImportBtn')?.click()">Import Revenue Excel / CSV</button></div>
+<div class="bottom"><span id="revHubFooter">Database Management System 2.0 · Revenue Department</span></div>
 </section>
 
 <section id="revEntryScreen" class="hidden">
@@ -11068,54 +11077,78 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
   };
 
   const BULK_MAP = [
-    { subId:'lcNotSubmittedSubmitSelected', delId:'lcNotSubmittedDeleteSelected', portal:'https://portal.jkbocw.gov.in/LoginGuest.aspx', label:'JKBOCW', key:'dbms20_new_labour_cards' },
-    { subId:'rlProcessSubmitSelected', delId:'rlProcessDeleteSelected', portal:'https://portal.jkbocw.gov.in/LoginGuest.aspx', label:'JKBOCW', key:'dbms20_renewal_labour_cards' },
-    { subId:'lspProcSubmitSelected', delId:'lspProcDeleteSelected', portal:'https://portal.jkbocw.gov.in/LoginGuest.aspx', label:'JKBOCW', key:'dbms_lsp_records_v1' },
-    { subId:'lmaProcSubmitSelected', delId:'lmaProcDeleteSelected', portal:'https://portal.jkbocw.gov.in/LoginGuest.aspx', label:'JKBOCW', key:'dbms_lma_records_v1' },
-    { subId:'smasProcSubmitSelected', delId:'smasProcDeleteSelected', portal:'https://jansugam.jk.gov.in/login.do', label:'JanSugam', key:'dbms_smas_records_v1' },
-    { subId:'oapProcSubmitSelected', delId:'oapProcDeleteSelected', portal:'https://swdassistance.jk.gov.in/', label:'SWD Assistance', key:'dbms_oap_records_v1' },
-    { subId:'panNewProcSubmitSelected', delId:'panNewProcDeleteSelected', portal:'https://egovcsc.csccloud.in/nsdl/', label:'PAN Portal', key:'dbms_pan_new_v1' },
-    { subId:'panCorrProcSubmitSelected', delId:'panCorrProcDeleteSelected', portal:'https://egovcsc.csccloud.in/nsdl/', label:'PAN Portal', key:'dbms_pan_corr_v1' },
+    { mod:'lc', subId:'lcNotSubmittedSubmitSelected', delId:'lcNotSubmittedDeleteSelected', tbodyId:'lcNotSubmittedCards', portal:'https://portal.jkbocw.gov.in/LoginGuest.aspx', label:'JKBOCW', key:'dbms20_new_labour_cards' },
+    { mod:'rl', subId:'rlProcessSubmitSelected', delId:'rlProcessDeleteSelected', tbodyId:'rlProcessRows', portal:'https://portal.jkbocw.gov.in/LoginGuest.aspx', label:'JKBOCW', key:'dbms20_renewal_labour_cards' },
+    { mod:'lsp', subId:'lspProcSubmitSelected', delId:'lspProcDeleteSelected', tbodyId:'lspProcTableBody', portal:'https://portal.jkbocw.gov.in/LoginGuest.aspx', label:'JKBOCW', key:'dbms_lsp_records_v1' },
+    { mod:'lma', subId:'lmaProcSubmitSelected', delId:'lmaProcDeleteSelected', tbodyId:'lmaProcTableBody', portal:'https://portal.jkbocw.gov.in/LoginGuest.aspx', label:'JKBOCW', key:'dbms_lma_records_v1' },
+    { mod:'smas', subId:'smasProcSubmitSelected', delId:'smasProcDeleteSelected', tbodyId:'smasProcTableBody', portal:'https://jansugam.jk.gov.in/login.do', label:'JanSugam', key:'dbms_smas_records_v1' },
+    { mod:'oap', subId:'oapProcSubmitSelected', delId:'oapProcDeleteSelected', tbodyId:'oapProcTableBody', portal:'https://swdassistance.jk.gov.in/', label:'SWD Assistance', key:'dbms_oap_records_v1' },
+    { mod:'panNew', subId:'panNewProcSubmitSelected', delId:'panNewProcDeleteSelected', tbodyId:'panNewProcTableBody', portal:'https://egovcsc.csccloud.in/nsdl/', label:'PAN Portal', key:'dbms_pan_new_v1' },
+    { mod:'panCorr', subId:'panCorrProcSubmitSelected', delId:'panCorrProcDeleteSelected', tbodyId:'panCorrProcTableBody', portal:'https://egovcsc.csccloud.in/nsdl/', label:'PAN Portal', key:'dbms_pan_corr_v1' },
   ];
+
+  function getCheckedIdsFor(mod){
+    const cfg = BULK_MAP.find(x=>x.mod===mod);
+    if(!cfg) return [];
+    const tb = $(cfg.tbodyId);
+    if(!tb) return [];
+    return [...tb.querySelectorAll('input[type="checkbox"]:checked')]
+      .map(c => c.dataset.id || c.value || '')
+      .filter(Boolean);
+  }
 
   function syncAllSubmitSelected(){
     BULK_MAP.forEach(m=>{
       const subBtn = $(m.subId), delBtn = $(m.delId);
-      if(!subBtn || !delBtn) return;
-      const match = (delBtn.textContent || '').match(/\((\d+)\)/);
-      const cnt = match ? Number(match[1]) : 0;
+      if(!subBtn) return;
+      const checkedCnt = getCheckedIdsFor(m.mod).length;
+      const match = delBtn ? (delBtn.textContent || '').match(/\((\d+)\)/) : null;
+      const delCnt = match ? Number(match[1]) : 0;
+      const cnt = Math.max(checkedCnt, delCnt);
       subBtn.textContent = `✓ Submit Selected (${cnt})`;
-      subBtn.disabled = delBtn.disabled || cnt === 0;
+      subBtn.disabled = (cnt === 0);
     });
   }
-  const obs = new MutationObserver(syncAllSubmitSelected);
+
+  const obs = new MutationObserver(()=>setTimeout(syncAllSubmitSelected, 10));
   BULK_MAP.forEach(m=>{
     const delBtn = $(m.delId);
     if(delBtn) obs.observe(delBtn, { childList:true, characterData:true, subtree:true, attributes:true, attributeFilter:['disabled'] });
+    const tb = $(m.tbodyId);
+    if(tb) obs.observe(tb, { childList:true, subtree:true });
   });
   document.addEventListener('change', ()=>setTimeout(syncAllSubmitSelected, 15));
   document.addEventListener('click', ()=>setTimeout(syncAllSubmitSelected, 30));
 
   let activeBulkCfg = null, activeBulkIds = [];
-  function getCheckedIdsFor(mod){
-    if(mod === 'lc') return [...document.querySelectorAll('#lcNotSubmittedBody input[type="checkbox"]:checked')].map(c=>c.dataset.id||c.value);
-    if(mod === 'rl') return [...document.querySelectorAll('#rlProcessBody input[type="checkbox"]:checked')].map(c=>c.dataset.id||c.value);
-    const bodyMap = { lsp:'lspProcTableBody', lma:'lmaProcTableBody', smas:'smasProcTableBody', oap:'oapProcTableBody', panNew:'panNewProcTableBody', panCorr:'panCorrProcTableBody' };
-    const tb = $(bodyMap[mod]);
-    return tb ? [...tb.querySelectorAll('input[type="checkbox"]:checked')].map(c=>c.value||c.dataset.id) : [];
-  }
-
   document.addEventListener('click', e=>{
     const btn = e.target.closest('[data-bulk-sub]');
     if(!btn) return;
     const mod = btn.dataset.bulkSub;
-    const cfg = BULK_MAP.find(x=>x.subId===btn.id);
-    const ids = getCheckedIdsFor(mod).filter(Boolean);
-    if(!cfg || !ids.length) return;
-    activeBulkCfg = { ...cfg, mod };
-    activeBulkIds = ids;
-    $('dbmsBulkSubmitTitle').textContent = `Submit ${ids.length} Selected Application(s)`;
-    $('dbmsBulkSubmitMeta').textContent = `${ids.length} selected application(s) will be marked as Submitted.`;
+    const cfg = BULK_MAP.find(x=>x.mod===mod || x.subId===btn.id);
+    const ids = getCheckedIdsFor(mod);
+    if(!cfg || !ids.length){
+      alert('Please select at least one Not Submitted record first.');
+      return;
+    }
+    const idSet = new Set(ids.map(String));
+    const arr = JSON.parse(localStorage.getItem(cfg.key)||'[]');
+    const eligible = arr.filter(r => {
+      if(!idSet.has(String(r.id))) return false;
+      if(mod==='lc') return r.processOption === 'Not Submitted';
+      if(mod==='rl') return r.processOption === 'Not Submitted';
+      if(mod==='lsp') return (r.students||[]).some(s=>s.status==='Not Submitted');
+      if(mod==='lma') return (r.members||[]).some(m=>m.status==='Not Submitted');
+      return r.status === 'Not Submitted';
+    });
+    if(!eligible.length){
+      alert('Selected record(s) are already submitted. Please select "Not Submitted" record(s).');
+      return;
+    }
+    activeBulkCfg = cfg;
+    activeBulkIds = eligible.map(r=>String(r.id));
+    $('dbmsBulkSubmitTitle').textContent = `Submit ${activeBulkIds.length} Selected Application(s)`;
+    $('dbmsBulkSubmitMeta').textContent = `${activeBulkIds.length} "Not Submitted" application(s) will be marked as Submitted.`;
     $('dbmsBulkSubDate').value = new Date().toISOString().slice(0,10);
     window.dbmsInitSubmitChoice('dbmsBulkSubmitModal', cfg.portal, cfg.label);
     $('dbmsBulkSubmitModal').classList.remove('hidden');
@@ -11154,12 +11187,16 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
     localStorage.setItem(activeBulkCfg.key, JSON.stringify(arr));
     $('dbmsBulkSubmitModal').classList.add('hidden');
     activeBulkCfg = null; activeBulkIds = [];
-    const curSec = document.querySelector('main > section:not(.hidden)');
-    if(curSec && typeof show === 'function') show(curSec.id);
-    if(typeof refreshSubmoduleCounts === 'function') refreshSubmoduleCounts();
     if(mod==='lc' && typeof lcRenderProcess==='function') lcRenderProcess();
-    if(mod==='rl' && typeof window.rlRefreshAll==='function') window.rlRefreshAll();
+    else if(mod==='rl' && typeof window.rlRefreshAll==='function') window.rlRefreshAll();
+    else {
+      const openMap = { lsp:'lspOpenProcess', lma:'lmaOpenProcess', smas:'smasOpenProcess', oap:'oapOpenProcess', panNew:'panNewOpenProcess', panCorr:'panCorrOpenProcess' };
+      const openBtn = $(openMap[mod]);
+      if(openBtn) openBtn.click();
+    }
+    if(typeof refreshSubmoduleCounts === 'function') refreshSubmoduleCounts();
     document.querySelectorAll('main > section:not(.hidden) input[type="checkbox"]:checked').forEach(cb=>{ cb.checked = false; cb.dispatchEvent(new Event('change',{bubbles:true})); });
+    setTimeout(syncAllSubmitSelected, 40);
   });
 })();
 </script>
