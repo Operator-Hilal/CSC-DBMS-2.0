@@ -848,6 +848,38 @@ body.data-fullscreen #lspReceiptsScreen .lsr-main {
 .card-count-badge.warn{background:#fff7ed;color:#9a3412;border-color:#fed7aa}
 .card-count-badge.ok{background:#ecfdf5;color:#065f46;border-color:#a7f3d0}
 .card-count-badge.info{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe}
+
+/* === UNIFORM COMPACT CENTER-ALIGNED DATA TABLES === */
+.table-wrap table, .lc-table-wrap table {
+  width: 100% !important;
+  min-width: max-content !important;
+  table-layout: auto !important;
+  border-collapse: collapse !important;
+}
+.table-wrap th, .table-wrap td,
+.lc-table-wrap th, .lc-table-wrap td {
+  text-align: center !important;
+  vertical-align: middle !important;
+  padding: 6px 8px !important;
+}
+.table-wrap .row-actions, .lc-table-wrap .row-actions {
+  justify-content: center !important;
+}
+.table-wrap .lsp-stack, .lc-table-wrap .lsp-stack {
+  align-items: center !important;
+}
+#labourUnderProcessScreen .lc-data-code,
+#labourApprovedScreen .lc-data-code,
+#renewalUnderProcessScreen .lc-data-code,
+#renewalRenewedScreen .lc-data-code {
+  font-weight: 900 !important;
+}
+.pay-rcv-btn {
+  margin-left: 6px;
+  padding: 3px 8px !important;
+  font-size: 11px !important;
+  white-space: nowrap;
+}
 </style></head><body>
 <header><div class="brand"><div class="logo">▦</div><div><h1>DATABASE MANAGEMENT SYSTEM 2.0</h1><p>KUPWARA · DATA MANAGEMENT PORTAL</p></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><div id="topUserSessionBar" class="hidden" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="font-size:12px;padding:7px 13px;border-radius:20px;background:#ffffff1f;border:1px solid #e9c87988;color:#fff;font-weight:700">👤 Logged in as <strong style="color:#e9c879">Mr. Hilal Ahmad Malik (Data Manager)</strong></span><button type="button" id="headerLogoutBtn" style="padding:7px 13px;font-size:12px;border-radius:8px;background:#dc2626;color:#fff;font-weight:800;border:1px solid #ffffff33;cursor:pointer">Log out</button></div><span id="cloudStatusBadge" style="font-size:11px;padding:6px 10px;border-radius:20px;background:#ffffff1a;border:1px solid #ffffff33;color:#e2edf9;font-weight:700">⚪ Local Demo Mode</span><button type="button" id="openCloudSetup" style="padding:7px 12px;font-size:11px;border-radius:8px;background:#e9c879;color:#071b3b;font-weight:800">☁️ Cloud Setup</button></div></header>
 <main>
@@ -3408,7 +3440,7 @@ function lcRenderProcess(){
    <td class="sel-col"><input type="checkbox" class="lc-row-cb" data-lc-key="${stage.key}" data-id="${r.id}"${isSel?' checked':''} aria-label="Select ${lcEsc(r.workerName)}"></td>
    <td><strong>${i+1}</strong><div style="margin-top:4px"><span class="lc-data-code" style="font-size:11px">${lcEsc(r.fileNo||('CSC-HAF-NLC/'+(String(r.createdAt||'').slice(0,4)||new Date().getFullYear())+'/'+String(i+1).padStart(3,'0')))}</span></div></td><td><span class="lc-cell-primary">${lcEsc(r.workerName)}</span></td><td>${lcEsc(r.parentage||'—')}</td>
    <td class="address-cell">${lcEsc(r.address||'—')}</td><td><span class="lc-cell-primary">${lcEsc(r.mobile||'—')}</span></td><td><span class="lc-data-code">${lcEsc(r.applicationNo||'—')}</span></td><td><span class="lc-data-chip ${stage.name==='Reverted'?'status-reverted':stage.name==='Not Submitted'?'status-not-submitted':'status-pending'}">${lcEsc(lcNormStage(r.processOption)||stage.name)}</span></td>
-   <td>${lcEsc(r.receivedFrom||'—')}</td><td><span class="lc-data-chip payment-${String(r.paymentStatus||'').toLowerCase()}">${lcEsc(r.paymentStatus||'—')}</span></td>
+   <td>${lcEsc(r.receivedFrom||'—')}</td><td><span class="lc-data-chip payment-${String(r.paymentStatus||'').toLowerCase()}">${lcEsc(r.paymentStatus||'—')}</span>${r.paymentStatus==='Pending'?`<button type="button" class="mini-action receipt pay-rcv-btn" data-pay-rcv="lc:${r.id}">Payment Received</button>`:''}</td>
    <td><span class="lc-data-date">${lcEsc(subDt)}</span></td>
    <td><span class="lc-data-date">${lcEsc(r.updatedAt?new Date(r.updatedAt).toLocaleDateString('en-GB'):'—')}</span></td>
    <td class="address-cell lc-reverted-only">${stage.name==='Reverted'?lcEsc(r.revertedReason||'—'):'—'}</td>
@@ -3418,7 +3450,13 @@ function lcRenderProcess(){
  });
 }
 function lcApprovedFiltered(){const q=$('lcApprovedSearch').value.trim().toLowerCase(),source=$('lcApprovedSource').value,payment=$('lcApprovedPayment').value,yr=$('lcApprovedYear').value,from=$('lcApprovedFrom').value,to=$('lcApprovedTo').value;return lcGet().filter(r=>r.applicationStatus==='Approved').filter(r=>{const hay=[r.fileNo,r.workerName,r.parentage,r.address,r.mobile,r.applicationNo,r.registrationNo,r.receivedFrom,r.paymentStatus].join(' ').toLowerCase(),srcOk=!source||(source==='Other Cyber Cafe'?String(r.receivedFrom||'').startsWith('Other Cyber Cafe'):r.receivedFrom===source),day=String(r.approvalDate||''),rYear=(r.fileNo&&r.fileNo.split('/')[1])||day.slice(0,4)||String(r.createdAt||'').slice(0,4);return(!q||hay.includes(q))&&srcOk&&(!payment||r.paymentStatus===payment)&&(!yr||rYear===yr)&&(!from||day>=from)&&(!to||day<=to)})}
-function lcRender(status){const rows=lcGet().filter(r=>r.applicationStatus===status),filtered=lcApprovedFiltered(),set=lcSelections.Approved;$('lcApprovedRows').innerHTML=filtered.length?filtered.map((r,i)=>{const isSel=set.has(r.id);return `<tr class="${isSel?'row-selected':''}"><td class="sel-col"><input type="checkbox" class="lc-row-cb" data-lc-key="Approved" data-id="${r.id}"${isSel?' checked':''} aria-label="Select ${lcEsc(r.workerName)}"></td><td><strong>${i+1}</strong><div style="margin-top:4px"><span class="lc-data-code" style="font-size:11px">${lcEsc(r.fileNo||('CSC-HAF-NLC/'+(String(r.createdAt||'').slice(0,4)||new Date().getFullYear())+'/'+String(i+1).padStart(3,'0')))}</span></div></td><td><span class="lc-cell-primary">${lcEsc(r.workerName)}</span></td><td>${lcEsc(r.parentage)}</td><td style="white-space:normal;min-width:180px">${lcEsc(r.address)}</td><td>${lcEsc(r.mobile)}</td><td><span class="lc-data-code">${lcEsc(r.applicationNo)}</span></td><td><span class="lc-data-chip status-approved">Approved</span></td><td><span class="lc-data-code">${lcEsc(r.registrationNo)}</span></td><td><span class="lc-data-date">${lcEsc(r.approvalDate)}</span></td><td>${lcEsc(r.receivedFrom)}</td><td><span class="lc-data-chip payment-${String(r.paymentStatus||'').toLowerCase()}">${lcEsc(r.paymentStatus)}</span></td><td><div class="row-actions"><button type="button" class="mini-action edit" data-lc-approved-action="edit" data-id="${r.id}">Edit</button><button type="button" class="mini-action delete" data-lc-approved-action="delete" data-id="${r.id}">Delete</button></div></td></tr>`}).join(''):'<tr><td colspan="14" class="lc-table-empty">No approved applications found. Approved entries will appear here automatically.</td></tr>';$('lcApprovedSummary').textContent=`Showing ${filtered.length} of ${rows.length} approved applications.`;syncLcSelectionUI('Approved',filtered.map(r=>r.id))}
+document.addEventListener('click',e=>{
+ const btn=e.target.closest('[data-pay-rcv^="lc:"]');if(!btn)return;
+ const id=btn.dataset.payRcv.slice(3);
+ const rows=lcGet(),rec=rows.find(x=>String(x.id)===String(id));
+ if(rec){rec.paymentStatus='Received';rec.updatedAt=new Date().toISOString();lcSave(rows);lcRenderProcess();lcRender('Approved');refreshSubmoduleCounts();}
+});
+function lcRender(status){const rows=lcGet().filter(r=>r.applicationStatus===status),filtered=lcApprovedFiltered(),set=lcSelections.Approved;$('lcApprovedRows').innerHTML=filtered.length?filtered.map((r,i)=>{const isSel=set.has(r.id);return `<tr class="${isSel?'row-selected':''}"><td class="sel-col"><input type="checkbox" class="lc-row-cb" data-lc-key="Approved" data-id="${r.id}"${isSel?' checked':''} aria-label="Select ${lcEsc(r.workerName)}"></td><td><strong>${i+1}</strong><div style="margin-top:4px"><span class="lc-data-code" style="font-size:11px">${lcEsc(r.fileNo||('CSC-HAF-NLC/'+(String(r.createdAt||'').slice(0,4)||new Date().getFullYear())+'/'+String(i+1).padStart(3,'0')))}</span></div></td><td><span class="lc-cell-primary">${lcEsc(r.workerName)}</span></td><td>${lcEsc(r.parentage)}</td><td style="white-space:normal;min-width:180px">${lcEsc(r.address)}</td><td>${lcEsc(r.mobile)}</td><td><span class="lc-data-code">${lcEsc(r.applicationNo)}</span></td><td><span class="lc-data-chip status-approved">Approved</span></td><td><span class="lc-data-code">${lcEsc(r.registrationNo)}</span></td><td><span class="lc-data-date">${lcEsc(r.approvalDate)}</span></td><td>${lcEsc(r.receivedFrom)}</td><td><span class="lc-data-chip payment-${String(r.paymentStatus||'').toLowerCase()}">${lcEsc(r.paymentStatus)}</span>${r.paymentStatus==='Pending'?`<button type="button" class="mini-action receipt pay-rcv-btn" data-pay-rcv="lc:${r.id}">Payment Received</button>`:''}</td><td><div class="row-actions"><button type="button" class="mini-action edit" data-lc-approved-action="edit" data-id="${r.id}">Edit</button><button type="button" class="mini-action delete" data-lc-approved-action="delete" data-id="${r.id}">Delete</button></div></td></tr>`}).join(''):'<tr><td colspan="14" class="lc-table-empty">No approved applications found. Approved entries will appear here automatically.</td></tr>';$('lcApprovedSummary').textContent=`Showing ${filtered.length} of ${rows.length} approved applications.`;syncLcSelectionUI('Approved',filtered.map(r=>r.id))}
 function lcApprovedExportData(){return lcApprovedFiltered().map((r,i)=>({'S.No.':i+1,'Worker Name':r.workerName,'Parentage':r.parentage,'Full Address':r.address,'Mobile Number':r.mobile,'Application No.':r.applicationNo,'Application Status':r.applicationStatus||'Approved','Registration No.':r.registrationNo,'Date of Approval':r.approvalDate,'Received From':r.receivedFrom,'Payment Status':r.paymentStatus,'Entry Date':r.createdAt?new Date(r.createdAt).toLocaleDateString('en-GB'):'','Last Updated':r.updatedAt?new Date(r.updatedAt).toLocaleDateString('en-GB'):'','Photograph File':r.photographName||(r.photograph?'Uploaded':'Not uploaded')}))}
 function lcDownloadCsv(data,name){const keys=Object.keys(data[0]),csv=[keys.join(','),...data.map(o=>keys.map(k=>'"'+String(o[k]??'').replace(/"/g,'""')+'"').join(','))].join('\r\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=name+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 $('lcApprovedRows').addEventListener('click',e=>{const btn=e.target.closest('[data-lc-approved-action]');if(!btn)return;const id=Number(btn.dataset.id),rows=lcGet(),r=rows.find(x=>x.id===id);if(!r)return;if(btn.dataset.lcApprovedAction==='delete'){if(!confirm('Delete this approved labour card record? This action cannot be undone.'))return;lcSave(rows.filter(x=>x.id!==id));lcRender('Approved');return}if(btn.dataset.lcApprovedAction==='edit'){lcEditingId=id;$('lcFileNo').value=r.fileNo||lcNextFileNo();$('lcWorkerName').value=r.workerName||'';$('lcParentage').value=r.parentage||'';$('lcAddress').value=r.address||'';$('lcMobile').value=r.mobile||'';const recFrom=String(r.receivedFrom||'');if(recFrom.startsWith('Other Cyber Cafe')){$('lcReceivedFrom').value='Other Cyber Cafe';$('lcOtherCafeWrap').classList.remove('hidden');$('lcOtherCafe').value=recFrom.replace(/^Other Cyber Cafe\s*-\s*/,'')}else{$('lcReceivedFrom').value=recFrom;$('lcOtherCafeWrap').classList.add('hidden')}$('lcApplicationStatus').value='Approved';$('lcProcessOption').value='';$('lcRevertedReason').value='';$('lcRegistrationNo').value=String(r.registrationNo||'').replace(/^JK01170/i,'');$('lcApprovalDate').value=r.approvalDate||'';$('lcPaymentStatus').value=r.paymentStatus||'';lcShowPhotoPreview(r.photograph||'',r.photographName||'Existing worker photograph');lcToggleFields();$('lcSaveButton').textContent='Update Entry';$('lcFormMessage').textContent='Editing approved record. Leave photograph empty to keep the current photograph.';$('lcFormMessage').style.display='block';show('labourEntryScreen')}});
@@ -3541,8 +3579,14 @@ function reset(){editing=null;photoData='';$r('rlEntryForm').reset();$r('rlFileN
  function filtered(kind){let a=get().filter(r=>kind==='process'?r.status==='Under Process':r.status==='Renewed');const search=$r(kind==='process'?'rlProcessSearch':'rlRenewedSearch').value.trim().toLowerCase(),src=$r(kind==='process'?'rlProcessSource':'rlRenewedSource').value,pay=$r(kind==='process'?'rlProcessPayment':'rlRenewedPayment').value,yr=$r(kind==='process'?'rlProcessYear':'rlRenewedYear').value;if(search)a=a.filter(r=>[r.fileNo,r.workerName,r.parentage,r.registration,r.mobile,r.address,r.processOption].join(' ').toLowerCase().includes(search));if(src)a=a.filter(r=>r.receivedFrom===src||r.receivedFrom.startsWith(src+' - '));if(pay)a=a.filter(r=>r.payment===pay);if(yr)a=a.filter(r=>{const y=(r.fileNo&&r.fileNo.split('/')[1])||String(r.renewalFrom||r.createdAt||'').slice(0,4);return y===yr});if(kind==='process'){const st=$r('rlProcessFilter').value;if(st)a=a.filter(r=>r.processOption===st)}else{const from=$r('rlRenewedFrom').value,to=$r('rlRenewedTo').value;if(from)a=a.filter(r=>r.renewalUpto>=from);if(to)a=a.filter(r=>r.renewalUpto<=to)}return a}
  const rlSelections={process:new Set(),renewed:new Set()};
  function syncRlSelectionUI(kind,visibleIds){const prefix=kind==='process'?'rlProcess':'rlRenewed',set=rlSelections[kind],valid=new Set(visibleIds);[...set].forEach(id=>{if(!valid.has(id))set.delete(id)});const count=set.size,delBtn=$r(prefix+'DeleteSelected'),countEl=$r(prefix+'SelectedCount'),hdrCb=$r(prefix+'SelectAll'),allBtn=$r(prefix+'SelectAllBtn');if(countEl)countEl.textContent=count;if(delBtn)delBtn.disabled=(count===0);const allSel=visibleIds.length>0&&count===visibleIds.length;if(hdrCb){hdrCb.checked=allSel;hdrCb.indeterminate=count>0&&!allSel}if(allBtn)allBtn.textContent=allSel?'Deselect All':'Select All'}
- function tableRow(r,i,kind){const stageClass=({'Not Submitted':'status-not-submitted','Reverted':'status-reverted','At ALC Panel':'status-pending','Pending at LI':'status-pending','Pending at LO':'status-pending','Pending at ALC':'status-pending','Pay Fee':'status-pending'})[r.processOption]||'status-pending';const paymentClass=r.payment==='Received'?'payment-received':r.payment==='Pending'?'payment-pending':'payment-exempted';const isSel=rlSelections[kind].has(r.id);return `<tr class="${isSel?'row-selected':''}"><td class="sel-col"><input type="checkbox" class="rl-row-cb" data-rl-kind="${kind}" data-id="${r.id}"${isSel?' checked':''} aria-label="Select ${esc(r.workerName)}"></td><td><strong>${i+1}</strong><div style="margin-top:4px"><span class="lc-data-code" style="font-size:11px">${esc(r.fileNo||('CSC-HAF-RLC/'+(String(r.createdAt||'').slice(0,4)||new Date().getFullYear())+'/'+String(i+1).padStart(3,'0')))}</span></div></td><td><span class="lc-cell-primary">${esc(r.workerName)}</span></td><td>${esc(r.parentage)}</td><td class="address-cell">${esc(r.address)}</td><td><span class="lc-data-code">${esc(r.registration)}</span></td><td>${esc(r.mobile)}</td><td>${r.years} ${r.years===1?'Year':'Years'}</td><td><strong class="lc-cell-primary">₹${r.fee}</strong></td>${kind==='process'?`<td><span class="lc-data-chip ${stageClass}">${esc(r.processOption)}</span>${r.processOption==='Reverted'&&r.revertedReason?`<div style="font-size:10px;color:#b45309;margin-top:3px;white-space:normal;max-width:170px">Reason: ${esc(r.revertedReason)}</div>`:''}</td>`:`<td><span class="lc-data-chip status-approved">Renewed</span></td><td><span class="lc-data-date">${dateFmt(r.renewalUpto)}</span></td>`}<td>${esc(r.receivedFrom)}</td><td><span class="lc-data-chip ${paymentClass}">${esc(r.payment)}</span></td><td><div class="row-actions">${kind==='process'?(r.processOption==='Not Submitted'?`<button type="button" class="mini-action receipt" data-rl-submit="${r.id}">Submit →</button>`:r.processOption==='At ALC Panel'?`<button type="button" class="mini-action receipt" data-rl-advance="Pending at LI" data-id="${r.id}">Forward to LI →</button><button type="button" class="mini-action receipt" data-rl-advance="Pending at LO" data-id="${r.id}">Forward to LO →</button><button type="button" class="mini-action delete" style="background:#fff5df;color:#98620b" data-rl-revert="${r.id}">Revert ↩</button>`:r.processOption==='Reverted'?`<button type="button" class="mini-action receipt" data-rl-submit="${r.id}">Resubmit →</button>`:(r.processOption==='Pending at LO'||r.processOption==='Pending at LI')?`<button type="button" class="mini-action receipt" data-rl-advance="Pending at ALC" data-id="${r.id}">Forward to ALC →</button><button type="button" class="mini-action delete" style="background:#fff5df;color:#98620b" data-rl-revert="${r.id}">Revert ↩</button>`:r.processOption==='Pending at ALC'?`<button type="button" class="mini-action receipt" data-rl-advance="Pay Fee" data-id="${r.id}">Verified &amp; Pay Fee →</button>`:r.processOption==='Pay Fee'?`<button type="button" class="mini-action receipt" data-rl-renew="${r.id}">Fee Paid &amp; Renewed ✓</button>`:''):''}${kind==='renewed'?`<button type="button" class="mini-action receipt" data-rl-receipt="${r.id}">Receipt</button>`:''}<button type="button" class="mini-action edit" data-rl-edit="${r.id}">Edit</button><button type="button" class="mini-action delete" data-rl-delete="${r.id}">Delete</button></div></td></tr>`}
- function render(kind){const rows=filtered(kind),body=$r(kind==='process'?'rlProcessRows':'rlRenewedRows');body.innerHTML=rows.length?rows.map((r,i)=>tableRow(r,i,kind)).join(''):`<tr><td colspan="15" style="text-align:center;padding:24px;color:#64748b">No ${kind==='process'?'under process':'renewed'} records found.</td></tr>`;$r(kind==='process'?'rlProcessCount':'rlRenewedCount').textContent=rows.length+' RECORDS';$r(kind==='process'?'rlProcessSummary':'rlRenewedSummary').textContent=`Showing ${rows.length} record(s)`;syncRlSelectionUI(kind,rows.map(r=>r.id));if(kind==='process'){const all=get().filter(r=>r.status==='Under Process');const map={'Not Submitted':'rlCountNotSubmitted','Reverted':'rlCountReverted','At ALC Panel':'rlCountALCPanel','Pending at LI':'rlCountLI','Pending at LO':'rlCountLO','Pending at ALC':'rlCountALC','Pay Fee':'rlCountPayFee'};Object.entries(map).forEach(([stage,id])=>$r(id).textContent=all.filter(r=>r.processOption===stage).length);document.querySelectorAll('[data-rl-stage]').forEach(b=>b.classList.toggle('active',b.dataset.rlStage===$r('rlProcessFilter').value));}}
+ function tableRow(r,i,kind){const stageClass=({'Not Submitted':'status-not-submitted','Reverted':'status-reverted','At ALC Panel':'status-pending','Pending at LI':'status-pending','Pending at LO':'status-pending','Pending at ALC':'status-pending','Pay Fee':'status-pending'})[r.processOption]||'status-pending';const paymentClass=r.payment==='Received'?'payment-received':r.payment==='Pending'?'payment-pending':'payment-exempted';const isSel=rlSelections[kind].has(r.id);return `<tr class="${isSel?'row-selected':''}"><td class="sel-col"><input type="checkbox" class="rl-row-cb" data-rl-kind="${kind}" data-id="${r.id}"${isSel?' checked':''} aria-label="Select ${esc(r.workerName)}"></td><td><strong>${i+1}</strong><div style="margin-top:4px"><span class="lc-data-code" style="font-size:11px">${esc(r.fileNo||('CSC-HAF-RLC/'+(String(r.createdAt||'').slice(0,4)||new Date().getFullYear())+'/'+String(i+1).padStart(3,'0')))}</span></div></td><td><span class="lc-cell-primary">${esc(r.workerName)}</span></td><td>${esc(r.parentage)}</td><td class="address-cell">${esc(r.address)}</td><td><span class="lc-data-code">${esc(r.registration)}</span></td><td>${esc(r.mobile)}</td><td>${r.years} ${r.years===1?'Year':'Years'}</td><td><strong class="lc-cell-primary">₹${r.fee}</strong></td>${kind==='process'?`<td><span class="lc-data-chip ${stageClass}">${esc(r.processOption)}</span>${r.processOption==='Reverted'&&r.revertedReason?`<div style="font-size:10px;color:#b45309;margin-top:3px;white-space:normal;max-width:170px">Reason: ${esc(r.revertedReason)}</div>`:''}</td>`:`<td><span class="lc-data-chip status-approved">Renewed</span></td><td><span class="lc-data-date">${dateFmt(r.renewalUpto)}</span></td>`}<td>${esc(r.receivedFrom)}</td><td><span class="lc-data-chip ${paymentClass}">${esc(r.payment)}</span>${r.payment==='Pending'?`<button type="button" class="mini-action receipt pay-rcv-btn" data-pay-rcv="rl:${r.id}">Payment Received</button>`:''}</td><td><div class="row-actions">${kind==='process'?(r.processOption==='Not Submitted'?`<button type="button" class="mini-action receipt" data-rl-submit="${r.id}">Submit →</button>`:r.processOption==='At ALC Panel'?`<button type="button" class="mini-action receipt" data-rl-advance="Pending at LI" data-id="${r.id}">Forward to LI →</button><button type="button" class="mini-action receipt" data-rl-advance="Pending at LO" data-id="${r.id}">Forward to LO →</button><button type="button" class="mini-action delete" style="background:#fff5df;color:#98620b" data-rl-revert="${r.id}">Revert ↩</button>`:r.processOption==='Reverted'?`<button type="button" class="mini-action receipt" data-rl-submit="${r.id}">Resubmit →</button>`:(r.processOption==='Pending at LO'||r.processOption==='Pending at LI')?`<button type="button" class="mini-action receipt" data-rl-advance="Pending at ALC" data-id="${r.id}">Forward to ALC →</button><button type="button" class="mini-action delete" style="background:#fff5df;color:#98620b" data-rl-revert="${r.id}">Revert ↩</button>`:r.processOption==='Pending at ALC'?`<button type="button" class="mini-action receipt" data-rl-advance="Pay Fee" data-id="${r.id}">Verified &amp; Pay Fee →</button>`:r.processOption==='Pay Fee'?`<button type="button" class="mini-action receipt" data-rl-renew="${r.id}">Fee Paid &amp; Renewed ✓</button>`:''):''}${kind==='renewed'?`<button type="button" class="mini-action receipt" data-rl-receipt="${r.id}">Receipt</button>`:''}<button type="button" class="mini-action edit" data-rl-edit="${r.id}">Edit</button><button type="button" class="mini-action delete" data-rl-delete="${r.id}">Delete</button></div></td></tr>`}
+ document.addEventListener('click',e=>{
+ const btn=e.target.closest('[data-pay-rcv^="rl:"]');if(!btn)return;
+ const id=btn.dataset.payRcv.slice(3);
+ const rows=get(),rec=rows.find(x=>String(x.id)===String(id));
+ if(rec){rec.payment='Received';save(rows);render('process');render('renewed');refreshSubmoduleCounts();}
+});
+function render(kind){const rows=filtered(kind),body=$r(kind==='process'?'rlProcessRows':'rlRenewedRows');body.innerHTML=rows.length?rows.map((r,i)=>tableRow(r,i,kind)).join(''):`<tr><td colspan="15" style="text-align:center;padding:24px;color:#64748b">No ${kind==='process'?'under process':'renewed'} records found.</td></tr>`;$r(kind==='process'?'rlProcessCount':'rlRenewedCount').textContent=rows.length+' RECORDS';$r(kind==='process'?'rlProcessSummary':'rlRenewedSummary').textContent=`Showing ${rows.length} record(s)`;syncRlSelectionUI(kind,rows.map(r=>r.id));if(kind==='process'){const all=get().filter(r=>r.status==='Under Process');const map={'Not Submitted':'rlCountNotSubmitted','Reverted':'rlCountReverted','At ALC Panel':'rlCountALCPanel','Pending at LI':'rlCountLI','Pending at LO':'rlCountLO','Pending at ALC':'rlCountALC','Pay Fee':'rlCountPayFee'};Object.entries(map).forEach(([stage,id])=>$r(id).textContent=all.filter(r=>r.processOption===stage).length);document.querySelectorAll('[data-rl-stage]').forEach(b=>b.classList.toggle('active',b.dataset.rlStage===$r('rlProcessFilter').value));}}
  async function csv(kind){
   const rows=filtered(kind);if(!rows.length){alert('No records to export with current filters.');return}
   const name=kind==='process'?'Renewal_Under_Process':'Renewed_Labour_Cards';
@@ -4992,7 +5036,9 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
   if ($('portalCloudSyncBtn')) $('portalCloudSyncBtn').addEventListener('click', pullAllFromCloud);
 
   // ===== GOOGLE DRIVE AUTO-BACKUP & FULL JSON RESTORE =====
+  const DEFAULT_GDRIVE_URL = 'https://script.google.com/macros/s/AKfycbxu1Jw_BQBPn9KBRuYVDMxgvlQouLtAq_czMHaovwO01Mo6jsibCOmvdLwGojOABmxQWw/exec';
   const GDRIVE_URL_KEY = 'dbms20_gdrive_webhook_url';
+  function getGdriveUrl() { return (rawGetItem(GDRIVE_URL_KEY) || DEFAULT_GDRIVE_URL).trim(); }
   const GDRIVE_AUTO_KEY = 'dbms20_gdrive_auto_enabled';
   const GDRIVE_LAST_KEY = 'dbms20_gdrive_last_date';
 
@@ -5001,7 +5047,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
     for (let i = 0; i < localStorage.length; i++) {
       const k = localStorage.key(i);
       if (!k) continue;
-      if ((k.startsWith('dbms') || k.startsWith('am_')) && k !== CFG_KEY && k !== GDRIVE_URL_KEY && k !== GDRIVE_AUTO_KEY && k !== GDRIVE_LAST_KEY) {
+      if ((k.startsWith('dbms') || k.startsWith('am_') || k.startsWith('csc_hafrada_')) && k !== CFG_KEY && k !== GDRIVE_URL_KEY && k !== GDRIVE_AUTO_KEY && k !== GDRIVE_LAST_KEY) {
         data[k] = rawGetItem(k);
       }
     }
@@ -5015,7 +5061,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
   }
 
   async function sendBackupToGoogleDrive(isAuto = false) {
-    const url = (rawGetItem(GDRIVE_URL_KEY) || '').trim();
+    const url = getGdriveUrl();
     const msgEl = $('gdriveBackupMsg');
     if (!url) {
       if (!isAuto && msgEl) msgEl.textContent = '⚠️ Please paste your Google Apps Script Web App URL and click Save Drive Setup first.';
@@ -5042,13 +5088,13 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
   }
 
   function loadGdriveUi() {
-    if ($('cfgGdriveUrl')) $('cfgGdriveUrl').value = rawGetItem(GDRIVE_URL_KEY) || '';
+    if ($('cfgGdriveUrl')) $('cfgGdriveUrl').value = getGdriveUrl();
     if ($('cfgGdriveAuto')) $('cfgGdriveAuto').checked = rawGetItem(GDRIVE_AUTO_KEY) !== '0';
     const last = rawGetItem(GDRIVE_LAST_KEY);
     if (last && $('gdriveBackupMsg') && !$('gdriveBackupMsg').textContent) {
       $('gdriveBackupMsg').textContent = `Last Google Drive backup: ${last}`;
     }
-    if ($('portalDriveBackupBtn') && (rawGetItem(GDRIVE_URL_KEY) || '').trim()) {
+    if ($('portalDriveBackupBtn') && getGdriveUrl()) {
       $('portalDriveBackupBtn').classList.remove('hidden');
     }
   }
@@ -5155,7 +5201,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
   const _origPullAll = pullAllFromCloud;
   pullAllFromCloud = async function() {
     await _origPullAll();
-    const url = (rawGetItem(GDRIVE_URL_KEY) || '').trim();
+    const url = getGdriveUrl();
     const auto = rawGetItem(GDRIVE_AUTO_KEY) !== '0';
     const today = new Date().toISOString().slice(0, 10);
     if (url && auto && rawGetItem(GDRIVE_LAST_KEY) !== today) {
@@ -6543,7 +6589,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
         <td>${stackHtml(sts,s=>s.category==='Higher Education'?`<strong>${esc(s.course)}</strong> · ${esc(s.cls)}`:`<strong>${esc(s.cls)}</strong> <span style="color:#475569;font-size:12.5px">(${esc(s.course||'School')})</span>`)}</td>
         <td>${stackHtml(sts,s=>esc(s.subDate||'—'))}</td>
         <td>${stackHtml(sts,s=>statusBadge(s))}</td>
-        <td><span class="am-badge mode">${esc(r.paymentStatus)}</span></td>
+        <td><span class="am-badge mode">${esc(r.paymentStatus)}</span>${r.paymentStatus==='Pending'?`<button type="button" class="mini-action receipt pay-rcv-btn" data-pay-rcv="lsp:${esc(r.id)}">Payment Received</button>`:''}</td>
         <td>${esc(r.renewalUpto||'—')}</td>
         <td><div class="row-actions">${advBtns}<button type="button" class="mini-action edit" data-lsp-edit="${esc(r.id)}">Edit</button><button type="button" class="mini-action delete" data-lsp-del="${esc(r.id)}">Delete</button></div></td>
       </tr>`;
@@ -6577,7 +6623,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
         <td>${stackHtml(sts,s=>s.category==='Higher Education'?`<strong>${esc(s.course)}</strong> · ${esc(s.cls)}`:`<strong>${esc(s.cls)}</strong> <span style="color:#475569;font-size:12.5px">(${esc(s.course||'School')})</span>`)}</td>
         <td>${stackHtml(sts,s=>esc(s.subDate||'—'))}</td>
         <td>${stackHtml(sts,s=>statusBadge(s))}</td>
-        <td><span class="am-badge mode">${esc(r.paymentStatus)}</span></td>
+        <td><span class="am-badge mode">${esc(r.paymentStatus)}</span>${r.paymentStatus==='Pending'?`<button type="button" class="mini-action receipt pay-rcv-btn" data-pay-rcv="lsp:${esc(r.id)}">Payment Received</button>`:''}</td>
         <td>${esc(r.renewalUpto||'—')}</td>
         <td><div class="row-actions"><button type="button" class="mini-action edit" data-lsp-edit="${esc(r.id)}">Edit</button><button type="button" class="mini-action delete" data-lsp-del="${esc(r.id)}">Delete</button></div></td>
       </tr>`;
@@ -7243,6 +7289,12 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
 
   seedLsp();
   refreshHub();
+  document.addEventListener('click', e=>{
+    const btn = e.target.closest('[data-pay-rcv^="lsp:"]'); if(!btn) return;
+    const id = btn.dataset.payRcv.slice(4);
+    const list = loadLsp(), rec = list.find(x=>String(x.id)===String(id));
+    if(rec){ rec.paymentStatus = 'Received'; saveLsp(list); renderProcess(); renderApproved(); refreshHub(); refreshSubmoduleCounts(); }
+  });
   window.lspRefreshHub = refreshHub;
 })();
 </script>
@@ -8087,7 +8139,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
         <td>${stackHtml(ms,m=>esc(m.marriageDate||'—'))}</td>
         <td>${stackHtml(ms,m=>esc(m.subDate||'—'))}</td>
         <td>${stackHtml(ms,m=>badge(m))}</td>
-        <td><span class="am-badge mode">${esc(r.paymentStatus)}</span></td>
+        <td><span class="am-badge mode">${esc(r.paymentStatus)}</span>${r.paymentStatus==='Pending'?`<button type="button" class="mini-action receipt pay-rcv-btn" data-pay-rcv="lma:${esc(r.id)}">Payment Received</button>`:''}</td>
         <td>${esc(r.renewalUpto||'—')}</td>
         <td><div class="row-actions">${act}<button type="button" class="mini-action edit" data-lma-edit="${esc(r.id)}">Edit</button><button type="button" class="mini-action delete" data-lma-del="${esc(r.id)}">Delete</button></div></td>
       </tr>`;
@@ -8120,7 +8172,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
         <td>${stackHtml(ms,m=>esc(m.marriageDate||'—'))}</td>
         <td>${stackHtml(ms,m=>esc(m.approvalDate||'—'))}</td>
         <td>${stackHtml(ms,m=>badge(m))}</td>
-        <td><span class="am-badge mode">${esc(r.paymentStatus)}</span></td>
+        <td><span class="am-badge mode">${esc(r.paymentStatus)}</span>${r.paymentStatus==='Pending'?`<button type="button" class="mini-action receipt pay-rcv-btn" data-pay-rcv="lma:${esc(r.id)}">Payment Received</button>`:''}</td>
         <td>${esc(r.renewalUpto||'—')}</td>
         <td><div class="row-actions"><button type="button" class="mini-action receipt" data-lma-rcp="${esc(r.id)}">Sanction Receipt</button><button type="button" class="mini-action edit" data-lma-edit="${esc(r.id)}">Edit</button><button type="button" class="mini-action delete" data-lma-del="${esc(r.id)}">Delete</button></div></td>
       </tr>`;
@@ -8397,6 +8449,12 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
   $('lmaBackFromProcess').addEventListener('click', ()=>{ refreshHub(); show('labourMarriageScreen'); });
   $('lmaBackFromApproved').addEventListener('click', ()=>{ refreshHub(); show('labourMarriageScreen'); });
 
+  document.addEventListener('click', e=>{
+    const btn = e.target.closest('[data-pay-rcv^="lma:"]'); if(!btn) return;
+    const id = btn.dataset.payRcv.slice(4);
+    const list = loadLma(), rec = list.find(x=>String(x.id)===String(id));
+    if(rec){ rec.paymentStatus = 'Received'; saveLma(list); renderProc(); renderApp(); refreshHub(); refreshSubmoduleCounts(); }
+  });
   seedLma();
   refreshHub();
 })();
