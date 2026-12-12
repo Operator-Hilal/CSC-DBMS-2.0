@@ -649,6 +649,62 @@ main{max-width:1200px;margin:30px auto;padding:0 22px}
 .am-cat-bar-fill.inc{background:linear-gradient(90deg,#16a34a,#22c55e)}
 .am-cat-bar-fill.exp{background:linear-gradient(90deg,#dc2626,#f87171)}
 @media(max-width:760px){.am-cat-dash-grid{grid-template-columns:1fr}}
+
+/* === Sticky Table Scrollbar (Always Visible at Bottom) + Smart Bold Filled Data === */
+.table-wrap, .lc-table-wrap {
+  max-height: 62vh !important;
+  overflow: auto !important;
+  position: relative;
+}
+.table-wrap thead th, .lc-table-wrap thead th {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+}
+.table-wrap::-webkit-scrollbar, .lc-table-wrap::-webkit-scrollbar {
+  height: 12px;
+  width: 10px;
+}
+.table-wrap::-webkit-scrollbar-track, .lc-table-wrap::-webkit-scrollbar-track {
+  background: #e2e8f0;
+  border-radius: 6px;
+}
+.table-wrap::-webkit-scrollbar-thumb, .lc-table-wrap::-webkit-scrollbar-thumb {
+  background: #64748b;
+  border-radius: 6px;
+}
+.table-wrap::-webkit-scrollbar-thumb:hover, .lc-table-wrap::-webkit-scrollbar-thumb:hover {
+  background: #1e40af;
+}
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+select,
+textarea {
+  font-weight: 700 !important;
+  color: #0f172a !important;
+}
+input::placeholder,
+textarea::placeholder {
+  font-weight: 400 !important;
+  color: #94a3b8 !important;
+}
+.records-table tbody td,
+.lc-data-table tbody td {
+  font-weight: 700 !important;
+  color: #0f172a !important;
+}
+.records-table tbody td strong,
+.lc-data-table tbody td strong,
+.lc-cell-primary {
+  font-weight: 800 !important;
+  color: #0b2545 !important;
+}
+.top-back-bar {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
 </style></head><body>
 <header><div class="brand"><div class="logo">▦</div><div><h1>DATABASE MANAGEMENT SYSTEM 2.0</h1><p>KUPWARA · DATA MANAGEMENT PORTAL</p></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><div id="topUserSessionBar" class="hidden" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="font-size:12px;padding:7px 13px;border-radius:20px;background:#ffffff1f;border:1px solid #e9c87988;color:#fff;font-weight:700">👤 Logged in as <strong style="color:#e9c879">Mr. Hilal Ahmad Malik (Data Manager)</strong></span><button type="button" id="headerLogoutBtn" style="padding:7px 13px;font-size:12px;border-radius:8px;background:#dc2626;color:#fff;font-weight:800;border:1px solid #ffffff33;cursor:pointer">Log out</button></div><span id="cloudStatusBadge" style="font-size:11px;padding:6px 10px;border-radius:20px;background:#ffffff1a;border:1px solid #ffffff33;color:#e2edf9;font-weight:700">⚪ Local Demo Mode</span><button type="button" id="openCloudSetup" style="padding:7px 12px;font-size:11px;border-radius:8px;background:#e9c879;color:#071b3b;font-weight:800">☁️ Cloud Setup</button></div></header>
 <main>
@@ -759,6 +815,7 @@ main{max-width:1200px;margin:30px auto;padding:0 22px}
  <div class="bottom"><span>Database Management System 2.0 · Kupwara</span><button type="button" class="back" id="portalLogoutBtn">Log out</button></div>
 </section>
 <section id="dashboard" class="hidden">
+ <div class="top-back-bar"><button type="button" class="back" id="backToWelcomePortal">← Back to Welcome Portal</button></div>
  <div class="welcome">
   <div>
    <div class="eyebrow">DBMS-2.0 Work Flow · Kupwara</div>
@@ -797,19 +854,21 @@ main{max-width:1200px;margin:30px auto;padding:0 22px}
   </button>
  </div>
  <div class="toast" id="moduleToast" role="status"></div>
- <div class="bottom"><span>Database Management System 2.0 · Kupwara</span><div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="back" id="backToWelcomePortal">← Back to Welcome Portal</button><button type="button" class="back" id="logoutBtn">Log out</button></div></div>
+ <div class="bottom"><span>Database Management System 2.0 · Kupwara</span><div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="back" id="logoutBtn">Log out</button></div></div>
 </section>
 <section id="billsScreen" class="hidden">
+ <div class="top-back-bar"><button class="back" id="backDashboard">← Back to Dashboard</button></div>
  <div class="welcome"><div><div class="eyebrow">Data Manager · Bills Payment System</div><h2>Bills Payment System</h2><p>Select the bill category you want to manage.</p></div><div class="user-pill"><strong>2 SUB-MODULES</strong><small>Electricity & Water</small></div></div>
  <div class="section-head"><div><h3>Bill Categories</h3><p>Choose one category to continue.</p></div></div>
  <div class="cards">
   <button class="card" data-bill-type="Electricity Bills"><span class="ico ico-elec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span><strong>1. Electricity Bills</strong><small>Electricity bill records and payment management</small></button>
   <button class="card" data-bill-type="Water Bills"><span class="ico ico-water"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg></span><strong>2. Water Bills</strong><small>Water bill records and payment management</small></button>
  </div>
- <div class="bottom"><span>Database Management System 2.0 · Bills Payment</span><button class="back" id="backDashboard">← Back to Dashboard</button></div>
+ <div class="bottom"><span>Database Management System 2.0 · Bills Payment</span></div>
  <div class="toast" id="billToast" role="status"></div>
 </section>
 <section id="electricityScreen" class="hidden">
+ <div class="top-back-bar"><button class="back" id="backToBills">← Back to Bills Payment</button></div>
  <div class="welcome"><div><div class="eyebrow">Data Manager · Bills Payment · Electricity Bills</div><h2>Electricity Bills</h2><p>Select the electricity bill section you want to open.</p></div><div class="user-pill"><strong>3 SUB-MODULES</strong><small>Electricity bill management</small></div></div>
  <div class="section-head"><div><h3>Electricity Bills Modules</h3><p>Choose one module to continue.</p></div></div>
  <div class="cards">
@@ -818,7 +877,7 @@ main{max-width:1200px;margin:30px auto;padding:0 22px}
   <button class="card" data-electricity-type="Paid Bills"><span class="ico ico-app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span><strong>3. Paid Bills</strong><small>View confirmed paid electricity bills &amp; receipts</small></button>
  </div>
  <div class="panel" style="margin:18px 0;padding:18px;border:1px solid var(--line);border-radius:16px"><h3>📥 Import Electricity Bills from Excel</h3><p>Upload your Electricity Bills workbook. Only matching Add New Entry fields will be imported.</p><button type="button" class="primary" id="ebOpenImport">Import Electricity Excel</button><div id="ebImportPanel" class="hidden" style="margin-top:14px"><input type="file" id="ebImportFile" accept=".xlsx,.xls,.csv"><div id="ebImportPreview" style="margin-top:12px"></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button type="button" id="ebImportConfirm" class="hidden">Confirm Import</button><button type="button" id="ebImportCancel" class="back">Cancel</button></div></div></div>
- <div class="bottom"><span>Database Management System 2.0 · Electricity Bills</span><button class="back" id="backToBills">← Back to Bills Payment</button></div>
+ <div class="bottom"><span>Database Management System 2.0 · Electricity Bills</span></div>
  <div class="toast" id="electricityToast" role="status"></div>
 </section>
 
@@ -862,6 +921,7 @@ main{max-width:1200px;margin:30px auto;padding:0 22px}
 
 
 <section id="paidBillsScreen" class="hidden">
+ <div class="top-back-bar"><button class="back" id="backFromPaid">← Back to Electricity Bills</button></div>
  <div class="welcome"><div><div class="eyebrow">Data Manager · Electricity Bills · Records</div><h2>Paid Bills</h2><p>All electricity bill entries marked as Paid.</p></div><div class="user-pill"><strong id="paidCount">0 PAID</strong><small>Filtered records</small></div></div>
  <div class="record-toolbar">
   <div class="filter-grid">
@@ -877,9 +937,10 @@ main{max-width:1200px;margin:30px auto;padding:0 22px}
  </div>
  <div class="table-wrap"><table class="records-table bills-table"><thead><tr><th class="sel-col"><input type="checkbox" id="paidSelectAll" aria-label="Select all visible bills"></th><th>S.No.</th><th>Receipt Date</th><th>Bill Number</th><th>Consumer Name</th><th>Parentage</th><th>Consumer ID</th><th>Installation ID</th><th>Amount</th><th>Charges</th><th>Total</th><th>Payment Date</th><th>Status</th><th>Actions</th></tr></thead><tbody id="paidRows"></tbody></table></div>
  <div class="records-summary" id="paidSummary"></div>
- <div class="bottom"><span>Database Management System 2.0 · Paid Electricity Bills</span><button class="back" id="backFromPaid">← Back to Electricity Bills</button></div>
+ <div class="bottom"><span>Database Management System 2.0 · Paid Electricity Bills</span></div>
 </section>
 <section id="pendingBillsScreen" class="hidden">
+ <div class="top-back-bar"><button class="back" id="backFromPending">← Back to Electricity Bills</button></div>
  <div class="welcome"><div><div class="eyebrow">Data Manager · Electricity Bills · Records</div><h2>Pending Bills</h2><p>All electricity bill entries marked as Pending.</p></div><div class="user-pill"><strong id="pendingCount">0 PENDING</strong><small>Filtered records</small></div></div>
  <div class="record-toolbar">
   <div class="filter-grid">
@@ -895,7 +956,7 @@ main{max-width:1200px;margin:30px auto;padding:0 22px}
  </div>
  <div class="table-wrap"><table class="records-table bills-table"><thead><tr><th class="sel-col"><input type="checkbox" id="pendingSelectAll" aria-label="Select all visible bills"></th><th>S.No.</th><th>Receipt Date</th><th>Bill Number</th><th>Consumer Name</th><th>Parentage</th><th>Consumer ID</th><th>Installation ID</th><th>Amount</th><th>Charges</th><th>Total</th><th>Payment Date</th><th>Status</th><th>Actions</th></tr></thead><tbody id="pendingRows"></tbody></table></div>
  <div class="records-summary" id="pendingSummary"></div>
- <div class="bottom"><span>Database Management System 2.0 · Pending Electricity Bills</span><button class="back" id="backFromPending">← Back to Electricity Bills</button></div>
+ <div class="bottom"><span>Database Management System 2.0 · Pending Electricity Bills</span></div>
 </section>
 
 <div id="bulkDeleteModal" class="hidden" role="dialog" aria-modal="true" style="position:fixed;inset:0;z-index:10001;background:#071b3bb8;padding:18px;display:none;align-items:center;justify-content:center">
@@ -911,6 +972,7 @@ main{max-width:1200px;margin:30px auto;padding:0 22px}
 
 <div id="ebPayModal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="ebPayTitle" style="position:fixed;inset:0;z-index:9999;background:#071b3bb8;padding:18px;display:none;align-items:center;justify-content:center"><div style="width:min(100%,520px);background:#fff;border-radius:18px;padding:24px;box-shadow:0 24px 70px #0004"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h2 id="ebPayTitle" style="margin:0;font-size:21px;color:#12365f">Confirm Electricity Bill Details</h2><button type="button" id="ebPayClose" class="back">✕</button></div><p style="color:#64748b;font-size:13px">Verify details before opening KPDCL Bill Sahuliyat Plus.</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;background:#f5f8fc;border:1px solid #e1e8f1;border-radius:12px;padding:15px;font-size:13px"><div>Consumer Name<strong id="ebPayName" style="display:block"></strong></div><div>Parentage<strong id="ebPayParentage" style="display:block"></strong></div><div>Consumer ID<strong id="ebPayConsumerId" style="display:block;overflow-wrap:anywhere"></strong><button type="button" id="ebCopyConsumerId" class="back" style="margin-top:7px">Copy Consumer ID</button></div><div>Bill Number<strong id="ebPayBillNumber" style="display:block;overflow-wrap:anywhere"></strong></div><div style="grid-column:1/-1">Bill Amount (excluding charges)<strong id="ebPayTotal" style="display:block;font-size:24px"></strong></div></div><label style="display:flex;flex-direction:column;gap:6px;font-size:12.5px;font-weight:800;color:#12447e;margin:14px 0 4px">Payment Date<input type="date" id="ebModalPayDate" style="min-height:42px;border:1px solid #cdd8e6;border-radius:10px;padding:9px 12px;font-size:14px"></label><p style="margin:10px 0;color:#8a5a13;background:#fff8e8;border:1px solid #f1dfb6;border-radius:9px;padding:10px;font-size:11.5px;line-height:1.5">Open the KPDCL portal to complete payment (Consumer ID is copied automatically), or click <strong>Confirm Payment &amp; Mark Paid ✓</strong> below once paid to move this bill to Paid Bills.</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button type="button" id="ebConfirmPay" style="flex:1;background:#12447e">Open KPDCL Portal →</button><button type="button" id="ebMarkPaid" style="flex:1;background:#15803d">Confirm Payment &amp; Mark Paid ✓</button><button type="button" id="ebPayCancel" class="back">Close</button></div></div></div>
 <section id="waterScreen" class="hidden">
+ <div class="top-back-bar"><button type="button" class="back" id="waterBackToBills" data-water-back="billsScreen" onclick="show('billsScreen')">← Back to Bills Payment</button></div>
  <div class="welcome"><div><div class="eyebrow">Data Manager · Bills Payment · Water Bills</div><h2>Water Bills</h2><p>Select the water bill section you want to open.</p></div><div class="user-pill"><strong>3 SUB-MODULES</strong><small>Water bill management</small></div></div>
  <div class="section-head"><div><h3>Water Bills Modules</h3><p>Choose one module to continue.</p></div></div>
  <div class="cards">
@@ -918,7 +980,7 @@ main{max-width:1200px;margin:30px auto;padding:0 22px}
   <button class="card" data-water-type="Pending Bills"><span class="ico ico-proc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg></span><strong>2. Pending Bills</strong><small>Confirm payment &amp; move pending bills to Paid</small></button>
   <button class="card" data-water-type="Paid Bills"><span class="ico ico-app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span><strong>3. Paid Bills</strong><small>View confirmed paid water bills &amp; receipts</small></button>
  </div>
- <div class="bottom"><span>Database Management System 2.0 · Water Bills</span><button type="button" class="back" id="waterBackToBills" data-water-back="billsScreen" onclick="show('billsScreen')">← Back to Bills Payment</button></div>
+ <div class="bottom"><span>Database Management System 2.0 · Water Bills</span></div>
  <div class="toast" id="waterToast" role="status"></div>
 </section>
 
@@ -978,6 +1040,7 @@ main{max-width:1200px;margin:30px auto;padding:0 22px}
 
 
 <section id="waterPaidBillsScreen" class="hidden">
+ <div class="top-back-bar"><button type="button" class="back" id="waterBackFromPaid" data-water-back="waterScreen" onclick="show('waterScreen')">← Back to Water Bills</button></div>
  <div class="welcome"><div><div class="eyebrow">Data Manager · Water Bills · Records</div><h2>Paid Bills</h2><p>All water bill entries marked as Paid.</p></div><div class="user-pill"><strong id="waterPaidCount">0 PAID</strong><small>Filtered records</small></div></div>
  <div class="record-toolbar">
   <div class="filter-grid">
@@ -993,9 +1056,10 @@ main{max-width:1200px;margin:30px auto;padding:0 22px}
  </div>
  <div class="table-wrap"><table class="records-table bills-table"><thead><tr><th class="sel-col"><input type="checkbox" id="waterPaidSelectAll" aria-label="Select all visible bills"></th><th>S.No.</th><th>Receipt Date</th><th>Bill Number</th><th>Consumer Name</th><th>Parentage</th><th>Consumer ID</th><th>Installation ID</th><th>Amount</th><th>Charges</th><th>Total</th><th>Payment Date</th><th>Status</th><th>Actions</th></tr></thead><tbody id="waterPaidRows"></tbody></table></div>
  <div class="records-summary" id="waterPaidSummary"></div>
- <div class="bottom"><span>Database Management System 2.0 · Paid Water Bills</span><button type="button" class="back" id="waterBackFromPaid" data-water-back="waterScreen" onclick="show('waterScreen')">← Back to Water Bills</button></div>
+ <div class="bottom"><span>Database Management System 2.0 · Paid Water Bills</span></div>
 </section>
 <section id="waterPendingBillsScreen" class="hidden">
+ <div class="top-back-bar"><button type="button" class="back" id="waterBackFromPending" data-water-back="waterScreen" onclick="show('waterScreen')">← Back to Water Bills</button></div>
  <div class="welcome"><div><div class="eyebrow">Data Manager · Water Bills · Records</div><h2>Pending Bills</h2><p>All water bill entries marked as Pending.</p></div><div class="user-pill"><strong id="waterPendingCount">0 PENDING</strong><small>Filtered records</small></div></div>
  <div class="record-toolbar">
   <div class="filter-grid">
@@ -1011,10 +1075,11 @@ main{max-width:1200px;margin:30px auto;padding:0 22px}
  </div>
  <div class="table-wrap"><table class="records-table bills-table"><thead><tr><th class="sel-col"><input type="checkbox" id="waterPendingSelectAll" aria-label="Select all visible bills"></th><th>S.No.</th><th>Receipt Date</th><th>Bill Number</th><th>Consumer Name</th><th>Parentage</th><th>Consumer ID</th><th>Installation ID</th><th>Amount</th><th>Charges</th><th>Total</th><th>Payment Date</th><th>Status</th><th>Actions</th></tr></thead><tbody id="waterPendingRows"></tbody></table></div>
  <div class="records-summary" id="waterPendingSummary"></div>
- <div class="bottom"><span>Database Management System 2.0 · Pending Water Bills</span><button type="button" class="back" id="waterBackFromPending" data-water-back="waterScreen" onclick="show('waterScreen')">← Back to Water Bills</button></div>
+ <div class="bottom"><span>Database Management System 2.0 · Pending Water Bills</span></div>
 </section>
 
 <section id="labourScreen" class="hidden">
+ <div class="top-back-bar"><button class="back" id="backDashboardLabour">← Back to Dashboard</button></div>
  <div class="welcome"><div><div class="eyebrow">Data Manager · Labour Department</div><h2>Labour Department</h2><p>Select the labour service category you want to manage.</p></div><div class="user-pill"><strong>4 SUB-MODULES</strong><small>Cards & assistance schemes</small></div></div>
  <div class="section-head"><div><h3>Labour Department Modules</h3><p>Choose one module to continue.</p></div></div>
  <div class="cards">
@@ -1023,10 +1088,11 @@ main{max-width:1200px;margin:30px auto;padding:0 22px}
   <button class="card" data-labour-type="Labour Scholarships"><span class="ico ico-app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span><strong>3. Labour Scholarships</strong><small>Scholarship applications and records</small></button>
   <button class="card" data-labour-type="Labour Marriage Assistance Scheme"><span class="ico ico-welfare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span><strong>4. Labour Marriage Assistance Scheme</strong><small>Marriage assistance scheme records</small></button>
  </div>
- <div class="bottom"><span>Database Management System 2.0 · Labour Department</span><button class="back" id="backDashboardLabour">← Back to Dashboard</button></div>
+ <div class="bottom"><span>Database Management System 2.0 · Labour Department</span></div>
  <div class="toast" id="labourToast" role="status"></div>
 </section>
 <section id="newLabourCardsScreen" class="hidden">
+ <div class="top-back-bar"><button class="back" id="labourBackDepartment">← Back to Labour Department</button></div>
  <div class="welcome"><div><div class="eyebrow">Data Manager · Labour Department</div><h2>New Labour Cards</h2><p>Manage new labour card applications.</p></div><div class="user-pill"><strong>NEW REGISTRATION</strong><small>Application tracking</small></div></div>
  <div class="section-head"><div><h3>New Labour Cards</h3><p>Select an action to continue.</p></div></div>
  <div class="cards">
@@ -1035,14 +1101,13 @@ main{max-width:1200px;margin:30px auto;padding:0 22px}
   <button class="card" id="labourOpenApproved"><span class="ico">✅</span><strong>3. Approved Cards</strong><small>View approved labour card applications</small></button>
  </div>
  <div class="panel" style="margin:18px 0;padding:18px;border:1px solid var(--line);border-radius:16px"><h3>📥 Import New Labour Cards from Excel</h3><p>Only fields available in the New Labour Cards form will be imported. Photograph can be uploaded later through Edit.</p><button type="button" class="primary" id="lcOpenImport">Import New Labour Cards Excel</button><div id="lcImportPanel" class="hidden" style="margin-top:14px"><input type="file" id="lcImportFile" accept=".xlsx,.xls,.csv"><div id="lcImportPreview" style="margin-top:12px"></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button type="button" id="lcImportConfirm" class="hidden">Confirm Import</button><button type="button" id="lcImportCancel" class="back">Cancel</button></div></div></div>
- <div class="bottom"><span>Database Management System 2.0 · New Labour Cards</span><button class="back" id="labourBackDepartment">← Back to Labour Department</button></div>
+ <div class="bottom"><span>Database Management System 2.0 · New Labour Cards</span></div>
 </section>
 <section id="labourEntryScreen" class="hidden">
  <div class="welcome"><div><div class="eyebrow">New Labour Cards · Application Form</div><h2>Add New Entry</h2><p>Enter the worker and application details.</p></div></div>
  <div class="panel" style="padding:22px;margin-top:18px">
   <form id="labourNewEntryForm">
    <div class="filter-grid">
-    <label>Upload Worker Photograph (Max 1 MB)<input id="lcPhotograph" type="file" accept="image/*"><small style="display:block;color:#64748b;font-weight:500;margin-top:5px">Select worker photograph. Image file must not exceed 1 MB.</small><div id="lcPhotoPreviewWrap" class="lc-photo-preview hidden"><img id="lcPhotoPreview" alt="Selected worker photograph preview"><div><strong id="lcPhotoPreviewName">No photograph selected</strong><small>Photograph preview</small><button type="button" id="lcRemovePhoto" class="back">Remove Photo</button></div></div></label>
     <label>File / S.No. (Auto)<input id="lcFileNo" readonly style="background:#eef4fc;color:#12447e;font-weight:800"></label>
     <label>Worker Name<input id="lcWorkerName" required placeholder="Enter worker name"></label>
     <label>Parentage<input id="lcParentage" required placeholder="Enter parentage"></label>
@@ -1063,6 +1128,7 @@ main{max-width:1200px;margin:30px auto;padding:0 22px}
  </div>
 </section>
 <section id="labourUnderProcessScreen" class="hidden">
+ <div class="top-back-bar"><button class="back" id="lcProcessBack">← Back to New Labour Cards</button></div>
  <div class="welcome"><div><div class="eyebrow">New Labour Cards</div><h2>Under Process Cards</h2><p>Select a stage to view only its applications. Each stage has its own filters and export controls.</p></div><div class="user-pill"><strong id="lcProcessTotal">0 RECORDS</strong><small>Under process applications</small></div></div>
  <nav class="lc-stage-tabs" aria-label="Under Process stages">
   <button type="button" class="lc-stage-tab active" data-lc-stage="Not Submitted">📄 Not Submitted <span id="lcTabNotSubmittedCount">0</span></button>
@@ -1073,16 +1139,17 @@ main{max-width:1200px;margin:30px auto;padding:0 22px}
   <button type="button" class="lc-stage-tab" data-lc-stage="Pending at ALC">⚖️ Pending at ALC <span id="lcTabPendingALCCount">0</span></button>
  </nav>
  <div class="lc-process-board">
-  <article class="lc-process-column notsubmitted-column"><div class="lc-column-head"><div><span class="lc-stage-icon">📄</span><h3>Not Submitted</h3><small id="lcNotSubmittedCount">0 applications</small></div><span class="lc-stage-tag">NOT SUBMITTED</span></div><div class="lc-column-filters"><input id="lcNotSubmittedSearch" type="search" placeholder="Search name, mobile, app no."><select id="lcNotSubmittedSource"><option value="">All Sources</option><option>CSC Hafrada</option><option>CSC Budnambal</option><option>CSC Tumina</option><option>Future Point Computers</option><option>CSC Marsary</option><option>Iris Computers</option><option>Quadri 2.0</option><option>CSC Trehgam</option><option>CSC Dhani</option><option>CSC Hirri</option><option>CSC Manzgam</option><option>Talib Computers</option><option>Other Cyber Cafe</option></select><select id="lcNotSubmittedPayment"><option value="">All Payments</option><option>Received</option><option>Pending</option><option>Exempted</option></select><select id="lcNotSubmittedYear" aria-label="Year filter"><option value="">All Years</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option><option value="2027">2027</option><option value="2028">2028</option><option value="2029">2029</option><option value="2030">2030</option><option value="2031">2031</option><option value="2032">2032</option><option value="2033">2033</option><option value="2034">2034</option><option value="2035">2035</option></select><label class="lc-date-filter">From Date<input id="lcNotSubmittedFrom" type="date"></label><label class="lc-date-filter">To Date<input id="lcNotSubmittedTo" type="date"></label><div class="lc-column-actions"><button type="button" class="back" data-lc-clear="Not Submitted">Clear</button><button type="button" class="back" data-lc-select-all="Not Submitted" id="lcNotSubmittedSelectAllBtn">Select All</button><button type="button" class="bulk-del-btn" data-lc-bulk-del="Not Submitted" id="lcNotSubmittedDeleteSelected" disabled>🗑️ Delete Selected (<span id="lcNotSubmittedSelectedCount">0</span>)</button><button type="button" class="dbms-import-btn" data-open-import="nlc">📥 Import Excel</button><button type="button" data-lc-excel="Not Submitted">Excel</button><button type="button" data-lc-pdf="Not Submitted">PDF</button></div></div><div class="lc-table-wrap"><table class="lc-data-table"><thead><tr><th class="sel-col"><input type="checkbox" id="lcNotSubmittedSelectAll" aria-label="Select all"></th><th>S.No.</th><th>Photo</th><th>Worker Name</th><th>Parentage</th><th>Address</th><th>Mobile</th><th>Application No.</th><th>Application Status</th><th>Received From</th><th>Payment</th><th>Sub. / Entry Date</th><th>Last Updated</th><th class="lc-reverted-only">Reverted Reason</th><th>Actions</th></tr></thead><tbody id="lcNotSubmittedCards"></tbody></table></div><div class="lc-column-summary" id="lcNotSubmittedSummary"></div></article>
-  <article class="lc-process-column reverted-column hidden"><div class="lc-column-head"><div><span class="lc-stage-icon">↩️</span><h3>Reverted</h3><small id="lcRevertedCount">0 applications</small></div><span class="lc-stage-tag">ACTION REQUIRED</span></div><div class="lc-column-filters"><input id="lcRevertedSearch" type="search" placeholder="Search name, mobile, app no."><select id="lcRevertedSource"><option value="">All Sources</option><option>CSC Hafrada</option><option>CSC Budnambal</option><option>CSC Tumina</option><option>Future Point Computers</option><option>CSC Marsary</option><option>Iris Computers</option><option>Quadri 2.0</option><option>CSC Trehgam</option><option>CSC Dhani</option><option>CSC Hirri</option><option>CSC Manzgam</option><option>Talib Computers</option><option>Other Cyber Cafe</option></select><select id="lcRevertedPayment"><option value="">All Payments</option><option>Received</option><option>Pending</option><option>Exempted</option></select><select id="lcRevertedYear" aria-label="Year filter"><option value="">All Years</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option><option value="2027">2027</option><option value="2028">2028</option><option value="2029">2029</option><option value="2030">2030</option><option value="2031">2031</option><option value="2032">2032</option><option value="2033">2033</option><option value="2034">2034</option><option value="2035">2035</option></select><label class="lc-date-filter">From Date<input id="lcRevertedFrom" type="date"></label><label class="lc-date-filter">To Date<input id="lcRevertedTo" type="date"></label><div class="lc-column-actions"><button type="button" class="back" data-lc-clear="Reverted">Clear</button><button type="button" class="back" data-lc-select-all="Reverted" id="lcRevertedSelectAllBtn">Select All</button><button type="button" class="bulk-del-btn" data-lc-bulk-del="Reverted" id="lcRevertedDeleteSelected" disabled>🗑️ Delete Selected (<span id="lcRevertedSelectedCount">0</span>)</button><button type="button" class="dbms-import-btn" data-open-import="nlc">📥 Import Excel</button><button type="button" data-lc-excel="Reverted">Excel</button><button type="button" data-lc-pdf="Reverted">PDF</button></div></div><div class="lc-table-wrap"><table class="lc-data-table"><thead><tr><th class="sel-col"><input type="checkbox" id="lcRevertedSelectAll" aria-label="Select all"></th><th>S.No.</th><th>Photo</th><th>Worker Name</th><th>Parentage</th><th>Address</th><th>Mobile</th><th>Application No.</th><th>Application Status</th><th>Received From</th><th>Payment</th><th>Sub. / Entry Date</th><th>Last Updated</th><th class="lc-reverted-only">Reverted Reason</th><th>Actions</th></tr></thead><tbody id="lcRevertedCards"></tbody></table></div><div class="lc-column-summary" id="lcRevertedSummary"></div></article>
-  <article class="lc-process-column atalcpanel-column hidden"><div class="lc-column-head"><div><span class="lc-stage-icon">🏛️</span><h3>at ALC Panel</h3><small id="lcAtAlcPanelCount">0 applications</small></div><span class="lc-stage-tag">AT ALC PANEL</span></div><div class="lc-column-filters"><input id="lcAtAlcPanelSearch" type="search" placeholder="Search name, mobile, app no."><select id="lcAtAlcPanelSource"><option value="">All Sources</option><option>CSC Hafrada</option><option>CSC Budnambal</option><option>CSC Tumina</option><option>Future Point Computers</option><option>CSC Marsary</option><option>Iris Computers</option><option>Quadri 2.0</option><option>CSC Trehgam</option><option>CSC Dhani</option><option>CSC Hirri</option><option>CSC Manzgam</option><option>Talib Computers</option><option>Other Cyber Cafe</option></select><select id="lcAtAlcPanelPayment"><option value="">All Payments</option><option>Received</option><option>Pending</option><option>Exempted</option></select><select id="lcAtAlcPanelYear" aria-label="Year filter"><option value="">All Years</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option><option value="2027">2027</option><option value="2028">2028</option><option value="2029">2029</option><option value="2030">2030</option><option value="2031">2031</option><option value="2032">2032</option><option value="2033">2033</option><option value="2034">2034</option><option value="2035">2035</option></select><label class="lc-date-filter">From Date<input id="lcAtAlcPanelFrom" type="date"></label><label class="lc-date-filter">To Date<input id="lcAtAlcPanelTo" type="date"></label><div class="lc-column-actions"><button type="button" class="back" data-lc-clear="at ALC Panel">Clear</button><button type="button" class="back" data-lc-select-all="at ALC Panel" id="lcAtAlcPanelSelectAllBtn">Select All</button><button type="button" class="bulk-del-btn" data-lc-bulk-del="at ALC Panel" id="lcAtAlcPanelDeleteSelected" disabled>🗑️ Delete Selected (<span id="lcAtAlcPanelSelectedCount">0</span>)</button><button type="button" class="dbms-import-btn" data-open-import="nlc">📥 Import Excel</button><button type="button" data-lc-excel="at ALC Panel">Excel</button><button type="button" data-lc-pdf="at ALC Panel">PDF</button></div></div><div class="lc-table-wrap"><table class="lc-data-table"><thead><tr><th class="sel-col"><input type="checkbox" id="lcAtAlcPanelSelectAll" aria-label="Select all"></th><th>S.No.</th><th>Photo</th><th>Worker Name</th><th>Parentage</th><th>Address</th><th>Mobile</th><th>Application No.</th><th>Application Status</th><th>Received From</th><th>Payment</th><th>Sub. / Entry Date</th><th>Last Updated</th><th class="lc-reverted-only">Reverted Reason</th><th>Actions</th></tr></thead><tbody id="lcAtAlcPanelCards"></tbody></table></div><div class="lc-column-summary" id="lcAtAlcPanelSummary"></div></article>
-  <article class="lc-process-column pendingli-column hidden"><div class="lc-column-head"><div><span class="lc-stage-icon">🔎</span><h3>Pending at LI</h3><small id="lcPendingLICount">0 applications</small></div><span class="lc-stage-tag">PENDING AT LI</span></div><div class="lc-column-filters"><input id="lcPendingLISearch" type="search" placeholder="Search name, mobile, app no."><select id="lcPendingLISource"><option value="">All Sources</option><option>CSC Hafrada</option><option>CSC Budnambal</option><option>CSC Tumina</option><option>Future Point Computers</option><option>CSC Marsary</option><option>Iris Computers</option><option>Quadri 2.0</option><option>CSC Trehgam</option><option>CSC Dhani</option><option>CSC Hirri</option><option>CSC Manzgam</option><option>Talib Computers</option><option>Other Cyber Cafe</option></select><select id="lcPendingLIPayment"><option value="">All Payments</option><option>Received</option><option>Pending</option><option>Exempted</option></select><select id="lcPendingLIYear" aria-label="Year filter"><option value="">All Years</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option><option value="2027">2027</option><option value="2028">2028</option><option value="2029">2029</option><option value="2030">2030</option><option value="2031">2031</option><option value="2032">2032</option><option value="2033">2033</option><option value="2034">2034</option><option value="2035">2035</option></select><label class="lc-date-filter">From Date<input id="lcPendingLIFrom" type="date"></label><label class="lc-date-filter">To Date<input id="lcPendingLITo" type="date"></label><div class="lc-column-actions"><button type="button" class="back" data-lc-clear="Pending at LI">Clear</button><button type="button" class="back" data-lc-select-all="Pending at LI" id="lcPendingLISelectAllBtn">Select All</button><button type="button" class="bulk-del-btn" data-lc-bulk-del="Pending at LI" id="lcPendingLIDeleteSelected" disabled>🗑️ Delete Selected (<span id="lcPendingLISelectedCount">0</span>)</button><button type="button" class="dbms-import-btn" data-open-import="nlc">📥 Import Excel</button><button type="button" data-lc-excel="Pending at LI">Excel</button><button type="button" data-lc-pdf="Pending at LI">PDF</button></div></div><div class="lc-table-wrap"><table class="lc-data-table"><thead><tr><th class="sel-col"><input type="checkbox" id="lcPendingLISelectAll" aria-label="Select all"></th><th>S.No.</th><th>Photo</th><th>Worker Name</th><th>Parentage</th><th>Address</th><th>Mobile</th><th>Application No.</th><th>Application Status</th><th>Received From</th><th>Payment</th><th>Sub. / Entry Date</th><th>Last Updated</th><th class="lc-reverted-only">Reverted Reason</th><th>Actions</th></tr></thead><tbody id="lcPendingLICards"></tbody></table></div><div class="lc-column-summary" id="lcPendingLISummary"></div></article>
-  <article class="lc-process-column pendinglo-column hidden"><div class="lc-column-head"><div><span class="lc-stage-icon">📋</span><h3>Pending at LO</h3><small id="lcPendingLOCount">0 applications</small></div><span class="lc-stage-tag">PENDING AT LO</span></div><div class="lc-column-filters"><input id="lcPendingLOSearch" type="search" placeholder="Search name, mobile, app no."><select id="lcPendingLOSource"><option value="">All Sources</option><option>CSC Hafrada</option><option>CSC Budnambal</option><option>CSC Tumina</option><option>Future Point Computers</option><option>CSC Marsary</option><option>Iris Computers</option><option>Quadri 2.0</option><option>CSC Trehgam</option><option>CSC Dhani</option><option>CSC Hirri</option><option>CSC Manzgam</option><option>Talib Computers</option><option>Other Cyber Cafe</option></select><select id="lcPendingLOPayment"><option value="">All Payments</option><option>Received</option><option>Pending</option><option>Exempted</option></select><select id="lcPendingLOYear" aria-label="Year filter"><option value="">All Years</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option><option value="2027">2027</option><option value="2028">2028</option><option value="2029">2029</option><option value="2030">2030</option><option value="2031">2031</option><option value="2032">2032</option><option value="2033">2033</option><option value="2034">2034</option><option value="2035">2035</option></select><label class="lc-date-filter">From Date<input id="lcPendingLOFrom" type="date"></label><label class="lc-date-filter">To Date<input id="lcPendingLOTo" type="date"></label><div class="lc-column-actions"><button type="button" class="back" data-lc-clear="Pending at LO">Clear</button><button type="button" class="back" data-lc-select-all="Pending at LO" id="lcPendingLOSelectAllBtn">Select All</button><button type="button" class="bulk-del-btn" data-lc-bulk-del="Pending at LO" id="lcPendingLODeleteSelected" disabled>🗑️ Delete Selected (<span id="lcPendingLOSelectedCount">0</span>)</button><button type="button" class="dbms-import-btn" data-open-import="nlc">📥 Import Excel</button><button type="button" data-lc-excel="Pending at LO">Excel</button><button type="button" data-lc-pdf="Pending at LO">PDF</button></div></div><div class="lc-table-wrap"><table class="lc-data-table"><thead><tr><th class="sel-col"><input type="checkbox" id="lcPendingLOSelectAll" aria-label="Select all"></th><th>S.No.</th><th>Photo</th><th>Worker Name</th><th>Parentage</th><th>Address</th><th>Mobile</th><th>Application No.</th><th>Application Status</th><th>Received From</th><th>Payment</th><th>Sub. / Entry Date</th><th>Last Updated</th><th class="lc-reverted-only">Reverted Reason</th><th>Actions</th></tr></thead><tbody id="lcPendingLOCards"></tbody></table></div><div class="lc-column-summary" id="lcPendingLOSummary"></div></article>
-  <article class="lc-process-column pendingalc-column hidden"><div class="lc-column-head"><div><span class="lc-stage-icon">⚖️</span><h3>Pending at ALC</h3><small id="lcPendingALCCount">0 applications</small></div><span class="lc-stage-tag">PENDING AT ALC</span></div><div class="lc-column-filters"><input id="lcPendingALCSearch" type="search" placeholder="Search name, mobile, app no."><select id="lcPendingALCSource"><option value="">All Sources</option><option>CSC Hafrada</option><option>CSC Budnambal</option><option>CSC Tumina</option><option>Future Point Computers</option><option>CSC Marsary</option><option>Iris Computers</option><option>Quadri 2.0</option><option>CSC Trehgam</option><option>CSC Dhani</option><option>CSC Hirri</option><option>CSC Manzgam</option><option>Talib Computers</option><option>Other Cyber Cafe</option></select><select id="lcPendingALCPayment"><option value="">All Payments</option><option>Received</option><option>Pending</option><option>Exempted</option></select><select id="lcPendingALCYear" aria-label="Year filter"><option value="">All Years</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option><option value="2027">2027</option><option value="2028">2028</option><option value="2029">2029</option><option value="2030">2030</option><option value="2031">2031</option><option value="2032">2032</option><option value="2033">2033</option><option value="2034">2034</option><option value="2035">2035</option></select><label class="lc-date-filter">From Date<input id="lcPendingALCFrom" type="date"></label><label class="lc-date-filter">To Date<input id="lcPendingALCTo" type="date"></label><div class="lc-column-actions"><button type="button" class="back" data-lc-clear="Pending at ALC">Clear</button><button type="button" class="back" data-lc-select-all="Pending at ALC" id="lcPendingALCSelectAllBtn">Select All</button><button type="button" class="bulk-del-btn" data-lc-bulk-del="Pending at ALC" id="lcPendingALCDeleteSelected" disabled>🗑️ Delete Selected (<span id="lcPendingALCSelectedCount">0</span>)</button><button type="button" class="dbms-import-btn" data-open-import="nlc">📥 Import Excel</button><button type="button" data-lc-excel="Pending at ALC">Excel</button><button type="button" data-lc-pdf="Pending at ALC">PDF</button></div></div><div class="lc-table-wrap"><table class="lc-data-table"><thead><tr><th class="sel-col"><input type="checkbox" id="lcPendingALCSelectAll" aria-label="Select all"></th><th>S.No.</th><th>Photo</th><th>Worker Name</th><th>Parentage</th><th>Address</th><th>Mobile</th><th>Application No.</th><th>Application Status</th><th>Received From</th><th>Payment</th><th>Sub. / Entry Date</th><th>Last Updated</th><th class="lc-reverted-only">Reverted Reason</th><th>Actions</th></tr></thead><tbody id="lcPendingALCCards"></tbody></table></div><div class="lc-column-summary" id="lcPendingALCSummary"></div></article>
+  <article class="lc-process-column notsubmitted-column"><div class="lc-column-head"><div><span class="lc-stage-icon">📄</span><h3>Not Submitted</h3><small id="lcNotSubmittedCount">0 applications</small></div><span class="lc-stage-tag">NOT SUBMITTED</span></div><div class="lc-column-filters"><input id="lcNotSubmittedSearch" type="search" placeholder="Search name, mobile, app no."><select id="lcNotSubmittedSource"><option value="">All Sources</option><option>CSC Hafrada</option><option>CSC Budnambal</option><option>CSC Tumina</option><option>Future Point Computers</option><option>CSC Marsary</option><option>Iris Computers</option><option>Quadri 2.0</option><option>CSC Trehgam</option><option>CSC Dhani</option><option>CSC Hirri</option><option>CSC Manzgam</option><option>Talib Computers</option><option>Other Cyber Cafe</option></select><select id="lcNotSubmittedPayment"><option value="">All Payments</option><option>Received</option><option>Pending</option><option>Exempted</option></select><select id="lcNotSubmittedYear" aria-label="Year filter"><option value="">All Years</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option><option value="2027">2027</option><option value="2028">2028</option><option value="2029">2029</option><option value="2030">2030</option><option value="2031">2031</option><option value="2032">2032</option><option value="2033">2033</option><option value="2034">2034</option><option value="2035">2035</option></select><label class="lc-date-filter">From Date<input id="lcNotSubmittedFrom" type="date"></label><label class="lc-date-filter">To Date<input id="lcNotSubmittedTo" type="date"></label><div class="lc-column-actions"><button type="button" class="back" data-lc-clear="Not Submitted">Clear</button><button type="button" class="back" data-lc-select-all="Not Submitted" id="lcNotSubmittedSelectAllBtn">Select All</button><button type="button" class="bulk-del-btn" data-lc-bulk-del="Not Submitted" id="lcNotSubmittedDeleteSelected" disabled>🗑️ Delete Selected (<span id="lcNotSubmittedSelectedCount">0</span>)</button><button type="button" class="dbms-import-btn" data-open-import="nlc">📥 Import Excel</button><button type="button" data-lc-excel="Not Submitted">Excel</button><button type="button" data-lc-pdf="Not Submitted">PDF</button></div></div><div class="lc-table-wrap"><table class="lc-data-table"><thead><tr><th class="sel-col"><input type="checkbox" id="lcNotSubmittedSelectAll" aria-label="Select all"></th><th>S.No.</th><th>Worker Name</th><th>Parentage</th><th>Address</th><th>Mobile</th><th>Application No.</th><th>Application Status</th><th>Received From</th><th>Payment</th><th>Sub. / Entry Date</th><th>Last Updated</th><th class="lc-reverted-only">Reverted Reason</th><th>Actions</th></tr></thead><tbody id="lcNotSubmittedCards"></tbody></table></div><div class="lc-column-summary" id="lcNotSubmittedSummary"></div></article>
+  <article class="lc-process-column reverted-column hidden"><div class="lc-column-head"><div><span class="lc-stage-icon">↩️</span><h3>Reverted</h3><small id="lcRevertedCount">0 applications</small></div><span class="lc-stage-tag">ACTION REQUIRED</span></div><div class="lc-column-filters"><input id="lcRevertedSearch" type="search" placeholder="Search name, mobile, app no."><select id="lcRevertedSource"><option value="">All Sources</option><option>CSC Hafrada</option><option>CSC Budnambal</option><option>CSC Tumina</option><option>Future Point Computers</option><option>CSC Marsary</option><option>Iris Computers</option><option>Quadri 2.0</option><option>CSC Trehgam</option><option>CSC Dhani</option><option>CSC Hirri</option><option>CSC Manzgam</option><option>Talib Computers</option><option>Other Cyber Cafe</option></select><select id="lcRevertedPayment"><option value="">All Payments</option><option>Received</option><option>Pending</option><option>Exempted</option></select><select id="lcRevertedYear" aria-label="Year filter"><option value="">All Years</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option><option value="2027">2027</option><option value="2028">2028</option><option value="2029">2029</option><option value="2030">2030</option><option value="2031">2031</option><option value="2032">2032</option><option value="2033">2033</option><option value="2034">2034</option><option value="2035">2035</option></select><label class="lc-date-filter">From Date<input id="lcRevertedFrom" type="date"></label><label class="lc-date-filter">To Date<input id="lcRevertedTo" type="date"></label><div class="lc-column-actions"><button type="button" class="back" data-lc-clear="Reverted">Clear</button><button type="button" class="back" data-lc-select-all="Reverted" id="lcRevertedSelectAllBtn">Select All</button><button type="button" class="bulk-del-btn" data-lc-bulk-del="Reverted" id="lcRevertedDeleteSelected" disabled>🗑️ Delete Selected (<span id="lcRevertedSelectedCount">0</span>)</button><button type="button" class="dbms-import-btn" data-open-import="nlc">📥 Import Excel</button><button type="button" data-lc-excel="Reverted">Excel</button><button type="button" data-lc-pdf="Reverted">PDF</button></div></div><div class="lc-table-wrap"><table class="lc-data-table"><thead><tr><th class="sel-col"><input type="checkbox" id="lcRevertedSelectAll" aria-label="Select all"></th><th>S.No.</th><th>Worker Name</th><th>Parentage</th><th>Address</th><th>Mobile</th><th>Application No.</th><th>Application Status</th><th>Received From</th><th>Payment</th><th>Sub. / Entry Date</th><th>Last Updated</th><th class="lc-reverted-only">Reverted Reason</th><th>Actions</th></tr></thead><tbody id="lcRevertedCards"></tbody></table></div><div class="lc-column-summary" id="lcRevertedSummary"></div></article>
+  <article class="lc-process-column atalcpanel-column hidden"><div class="lc-column-head"><div><span class="lc-stage-icon">🏛️</span><h3>at ALC Panel</h3><small id="lcAtAlcPanelCount">0 applications</small></div><span class="lc-stage-tag">AT ALC PANEL</span></div><div class="lc-column-filters"><input id="lcAtAlcPanelSearch" type="search" placeholder="Search name, mobile, app no."><select id="lcAtAlcPanelSource"><option value="">All Sources</option><option>CSC Hafrada</option><option>CSC Budnambal</option><option>CSC Tumina</option><option>Future Point Computers</option><option>CSC Marsary</option><option>Iris Computers</option><option>Quadri 2.0</option><option>CSC Trehgam</option><option>CSC Dhani</option><option>CSC Hirri</option><option>CSC Manzgam</option><option>Talib Computers</option><option>Other Cyber Cafe</option></select><select id="lcAtAlcPanelPayment"><option value="">All Payments</option><option>Received</option><option>Pending</option><option>Exempted</option></select><select id="lcAtAlcPanelYear" aria-label="Year filter"><option value="">All Years</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option><option value="2027">2027</option><option value="2028">2028</option><option value="2029">2029</option><option value="2030">2030</option><option value="2031">2031</option><option value="2032">2032</option><option value="2033">2033</option><option value="2034">2034</option><option value="2035">2035</option></select><label class="lc-date-filter">From Date<input id="lcAtAlcPanelFrom" type="date"></label><label class="lc-date-filter">To Date<input id="lcAtAlcPanelTo" type="date"></label><div class="lc-column-actions"><button type="button" class="back" data-lc-clear="at ALC Panel">Clear</button><button type="button" class="back" data-lc-select-all="at ALC Panel" id="lcAtAlcPanelSelectAllBtn">Select All</button><button type="button" class="bulk-del-btn" data-lc-bulk-del="at ALC Panel" id="lcAtAlcPanelDeleteSelected" disabled>🗑️ Delete Selected (<span id="lcAtAlcPanelSelectedCount">0</span>)</button><button type="button" class="dbms-import-btn" data-open-import="nlc">📥 Import Excel</button><button type="button" data-lc-excel="at ALC Panel">Excel</button><button type="button" data-lc-pdf="at ALC Panel">PDF</button></div></div><div class="lc-table-wrap"><table class="lc-data-table"><thead><tr><th class="sel-col"><input type="checkbox" id="lcAtAlcPanelSelectAll" aria-label="Select all"></th><th>S.No.</th><th>Worker Name</th><th>Parentage</th><th>Address</th><th>Mobile</th><th>Application No.</th><th>Application Status</th><th>Received From</th><th>Payment</th><th>Sub. / Entry Date</th><th>Last Updated</th><th class="lc-reverted-only">Reverted Reason</th><th>Actions</th></tr></thead><tbody id="lcAtAlcPanelCards"></tbody></table></div><div class="lc-column-summary" id="lcAtAlcPanelSummary"></div></article>
+  <article class="lc-process-column pendingli-column hidden"><div class="lc-column-head"><div><span class="lc-stage-icon">🔎</span><h3>Pending at LI</h3><small id="lcPendingLICount">0 applications</small></div><span class="lc-stage-tag">PENDING AT LI</span></div><div class="lc-column-filters"><input id="lcPendingLISearch" type="search" placeholder="Search name, mobile, app no."><select id="lcPendingLISource"><option value="">All Sources</option><option>CSC Hafrada</option><option>CSC Budnambal</option><option>CSC Tumina</option><option>Future Point Computers</option><option>CSC Marsary</option><option>Iris Computers</option><option>Quadri 2.0</option><option>CSC Trehgam</option><option>CSC Dhani</option><option>CSC Hirri</option><option>CSC Manzgam</option><option>Talib Computers</option><option>Other Cyber Cafe</option></select><select id="lcPendingLIPayment"><option value="">All Payments</option><option>Received</option><option>Pending</option><option>Exempted</option></select><select id="lcPendingLIYear" aria-label="Year filter"><option value="">All Years</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option><option value="2027">2027</option><option value="2028">2028</option><option value="2029">2029</option><option value="2030">2030</option><option value="2031">2031</option><option value="2032">2032</option><option value="2033">2033</option><option value="2034">2034</option><option value="2035">2035</option></select><label class="lc-date-filter">From Date<input id="lcPendingLIFrom" type="date"></label><label class="lc-date-filter">To Date<input id="lcPendingLITo" type="date"></label><div class="lc-column-actions"><button type="button" class="back" data-lc-clear="Pending at LI">Clear</button><button type="button" class="back" data-lc-select-all="Pending at LI" id="lcPendingLISelectAllBtn">Select All</button><button type="button" class="bulk-del-btn" data-lc-bulk-del="Pending at LI" id="lcPendingLIDeleteSelected" disabled>🗑️ Delete Selected (<span id="lcPendingLISelectedCount">0</span>)</button><button type="button" class="dbms-import-btn" data-open-import="nlc">📥 Import Excel</button><button type="button" data-lc-excel="Pending at LI">Excel</button><button type="button" data-lc-pdf="Pending at LI">PDF</button></div></div><div class="lc-table-wrap"><table class="lc-data-table"><thead><tr><th class="sel-col"><input type="checkbox" id="lcPendingLISelectAll" aria-label="Select all"></th><th>S.No.</th><th>Worker Name</th><th>Parentage</th><th>Address</th><th>Mobile</th><th>Application No.</th><th>Application Status</th><th>Received From</th><th>Payment</th><th>Sub. / Entry Date</th><th>Last Updated</th><th class="lc-reverted-only">Reverted Reason</th><th>Actions</th></tr></thead><tbody id="lcPendingLICards"></tbody></table></div><div class="lc-column-summary" id="lcPendingLISummary"></div></article>
+  <article class="lc-process-column pendinglo-column hidden"><div class="lc-column-head"><div><span class="lc-stage-icon">📋</span><h3>Pending at LO</h3><small id="lcPendingLOCount">0 applications</small></div><span class="lc-stage-tag">PENDING AT LO</span></div><div class="lc-column-filters"><input id="lcPendingLOSearch" type="search" placeholder="Search name, mobile, app no."><select id="lcPendingLOSource"><option value="">All Sources</option><option>CSC Hafrada</option><option>CSC Budnambal</option><option>CSC Tumina</option><option>Future Point Computers</option><option>CSC Marsary</option><option>Iris Computers</option><option>Quadri 2.0</option><option>CSC Trehgam</option><option>CSC Dhani</option><option>CSC Hirri</option><option>CSC Manzgam</option><option>Talib Computers</option><option>Other Cyber Cafe</option></select><select id="lcPendingLOPayment"><option value="">All Payments</option><option>Received</option><option>Pending</option><option>Exempted</option></select><select id="lcPendingLOYear" aria-label="Year filter"><option value="">All Years</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option><option value="2027">2027</option><option value="2028">2028</option><option value="2029">2029</option><option value="2030">2030</option><option value="2031">2031</option><option value="2032">2032</option><option value="2033">2033</option><option value="2034">2034</option><option value="2035">2035</option></select><label class="lc-date-filter">From Date<input id="lcPendingLOFrom" type="date"></label><label class="lc-date-filter">To Date<input id="lcPendingLOTo" type="date"></label><div class="lc-column-actions"><button type="button" class="back" data-lc-clear="Pending at LO">Clear</button><button type="button" class="back" data-lc-select-all="Pending at LO" id="lcPendingLOSelectAllBtn">Select All</button><button type="button" class="bulk-del-btn" data-lc-bulk-del="Pending at LO" id="lcPendingLODeleteSelected" disabled>🗑️ Delete Selected (<span id="lcPendingLOSelectedCount">0</span>)</button><button type="button" class="dbms-import-btn" data-open-import="nlc">📥 Import Excel</button><button type="button" data-lc-excel="Pending at LO">Excel</button><button type="button" data-lc-pdf="Pending at LO">PDF</button></div></div><div class="lc-table-wrap"><table class="lc-data-table"><thead><tr><th class="sel-col"><input type="checkbox" id="lcPendingLOSelectAll" aria-label="Select all"></th><th>S.No.</th><th>Worker Name</th><th>Parentage</th><th>Address</th><th>Mobile</th><th>Application No.</th><th>Application Status</th><th>Received From</th><th>Payment</th><th>Sub. / Entry Date</th><th>Last Updated</th><th class="lc-reverted-only">Reverted Reason</th><th>Actions</th></tr></thead><tbody id="lcPendingLOCards"></tbody></table></div><div class="lc-column-summary" id="lcPendingLOSummary"></div></article>
+  <article class="lc-process-column pendingalc-column hidden"><div class="lc-column-head"><div><span class="lc-stage-icon">⚖️</span><h3>Pending at ALC</h3><small id="lcPendingALCCount">0 applications</small></div><span class="lc-stage-tag">PENDING AT ALC</span></div><div class="lc-column-filters"><input id="lcPendingALCSearch" type="search" placeholder="Search name, mobile, app no."><select id="lcPendingALCSource"><option value="">All Sources</option><option>CSC Hafrada</option><option>CSC Budnambal</option><option>CSC Tumina</option><option>Future Point Computers</option><option>CSC Marsary</option><option>Iris Computers</option><option>Quadri 2.0</option><option>CSC Trehgam</option><option>CSC Dhani</option><option>CSC Hirri</option><option>CSC Manzgam</option><option>Talib Computers</option><option>Other Cyber Cafe</option></select><select id="lcPendingALCPayment"><option value="">All Payments</option><option>Received</option><option>Pending</option><option>Exempted</option></select><select id="lcPendingALCYear" aria-label="Year filter"><option value="">All Years</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option><option value="2027">2027</option><option value="2028">2028</option><option value="2029">2029</option><option value="2030">2030</option><option value="2031">2031</option><option value="2032">2032</option><option value="2033">2033</option><option value="2034">2034</option><option value="2035">2035</option></select><label class="lc-date-filter">From Date<input id="lcPendingALCFrom" type="date"></label><label class="lc-date-filter">To Date<input id="lcPendingALCTo" type="date"></label><div class="lc-column-actions"><button type="button" class="back" data-lc-clear="Pending at ALC">Clear</button><button type="button" class="back" data-lc-select-all="Pending at ALC" id="lcPendingALCSelectAllBtn">Select All</button><button type="button" class="bulk-del-btn" data-lc-bulk-del="Pending at ALC" id="lcPendingALCDeleteSelected" disabled>🗑️ Delete Selected (<span id="lcPendingALCSelectedCount">0</span>)</button><button type="button" class="dbms-import-btn" data-open-import="nlc">📥 Import Excel</button><button type="button" data-lc-excel="Pending at ALC">Excel</button><button type="button" data-lc-pdf="Pending at ALC">PDF</button></div></div><div class="lc-table-wrap"><table class="lc-data-table"><thead><tr><th class="sel-col"><input type="checkbox" id="lcPendingALCSelectAll" aria-label="Select all"></th><th>S.No.</th><th>Worker Name</th><th>Parentage</th><th>Address</th><th>Mobile</th><th>Application No.</th><th>Application Status</th><th>Received From</th><th>Payment</th><th>Sub. / Entry Date</th><th>Last Updated</th><th class="lc-reverted-only">Reverted Reason</th><th>Actions</th></tr></thead><tbody id="lcPendingALCCards"></tbody></table></div><div class="lc-column-summary" id="lcPendingALCSummary"></div></article>
  </div>
- <div class="bottom"><span>Database Management System 2.0 · Under Process Cards</span><button class="back" id="lcProcessBack">← Back to New Labour Cards</button></div>
+ <div class="bottom"><span>Database Management System 2.0 · Under Process Cards</span></div>
 </section>
 <section id="labourApprovedScreen" class="hidden">
+ <div class="top-back-bar"><button class="back" id="lcApprovedBack">← Back to New Labour Cards</button></div>
  <div class="welcome"><div><div class="eyebrow">New Labour Cards</div><h2>Approved Cards</h2><p>Applications approved by the department.</p></div></div>
  <div class="record-toolbar">
   <div class="filter-grid">
@@ -1095,11 +1162,12 @@ main{max-width:1200px;margin:30px auto;padding:0 22px}
   </div>
   <div class="toolbar-actions"><button type="button" class="back" id="lcApprovedClear">Clear Filters</button><button type="button" class="back" id="lcApprovedSelectAllBtn">Select All</button><button type="button" class="bulk-del-btn" id="lcApprovedDeleteSelected" disabled>🗑️ Delete Selected (<span id="lcApprovedSelectedCount">0</span>)</button><button type="button" class="dbms-import-btn" data-open-import="nlc">📥 Import Excel</button><button type="button" id="lcApprovedExcel">Export Excel</button><button type="button" id="lcApprovedPdf">Export PDF</button></div>
  </div>
- <div class="table-wrap"><table class="records-table lc-approved-data"><thead><tr><th class="sel-col"><input type="checkbox" id="lcApprovedSelectAll" aria-label="Select all approved"></th><th>S.No.</th><th>Worker Photograph</th><th>Worker Name</th><th>Parentage</th><th>Full Address</th><th>Mobile Number</th><th>Application No.</th><th>Application Status</th><th>Registration No.</th><th>Date of Approval</th><th>Received From</th><th>Payment Status</th><th>Actions</th></tr></thead><tbody id="lcApprovedRows"></tbody></table></div>
+ <div class="table-wrap"><table class="records-table lc-approved-data"><thead><tr><th class="sel-col"><input type="checkbox" id="lcApprovedSelectAll" aria-label="Select all approved"></th><th>S.No.</th><th>Worker Name</th><th>Parentage</th><th>Full Address</th><th>Mobile Number</th><th>Application No.</th><th>Application Status</th><th>Registration No.</th><th>Date of Approval</th><th>Received From</th><th>Payment Status</th><th>Actions</th></tr></thead><tbody id="lcApprovedRows"></tbody></table></div>
  <div class="records-summary" id="lcApprovedSummary"></div>
- <div class="bottom"><span>Database Management System 2.0 · Approved Cards</span><button class="back" id="lcApprovedBack">← Back to New Labour Cards</button></div>
+ <div class="bottom"><span>Database Management System 2.0 · Approved Cards</span></div>
 </section>
 <section id="renewalLabourCardsScreen" class="hidden">
+ <div class="top-back-bar"><button type="button" class="back" id="rlBackDepartment">← Back to Labour Department</button></div>
  <div class="welcome"><div><div class="eyebrow">Data Manager · Labour Department</div><h2>Renewal Labour Cards</h2><p>Manage labour card renewal applications and renewed records.</p></div><div class="user-pill"><strong>LABOUR CARD RENEWAL</strong><small>Renewal application tracking</small></div></div>
  <div class="section-head"><div><h3>Renewal Labour Cards</h3><p>Select an action to continue.</p></div></div>
  <div class="cards">
@@ -1107,14 +1175,13 @@ main{max-width:1200px;margin:30px auto;padding:0 22px}
   <button type="button" class="card" id="rlOpenProcess"><span class="ico">⏳</span><strong>2. Under Process Cards</strong><small>View applications at different renewal stages</small></button>
   <button type="button" class="card" id="rlOpenRenewed"><span class="ico">✅</span><strong>3. Renewed Cards</strong><small>View successfully renewed labour cards</small></button>
  </div>
- <div class="bottom"><span>Database Management System 2.0 · Renewal Labour Cards</span><button type="button" class="back" id="rlBackDepartment">← Back to Labour Department</button></div>
+ <div class="bottom"><span>Database Management System 2.0 · Renewal Labour Cards</span></div>
 </section>
 <section id="renewalEntryScreen" class="hidden">
  <div class="welcome"><div><div class="eyebrow">Renewal Labour Cards · Application Form</div><h2 id="rlFormHeading">Add New Entry</h2><p>Enter worker details and renewal application information.</p></div></div>
  <div class="panel" style="padding:22px;margin-top:18px">
   <form id="rlEntryForm">
    <div class="filter-grid">
-    <label>Upload Worker Photograph (Max 1 MB)<input id="rlPhoto" type="file" accept="image/*"><small style="display:block;color:#64748b;font-weight:500;margin-top:5px">Photograph preview appears immediately after selecting the image.</small><div id="rlPhotoWrap" class="lc-photo-preview hidden"><img id="rlPhotoPreview" alt="Worker photograph preview"><div><strong id="rlPhotoName">No photograph selected</strong><small>Photograph preview</small><button type="button" id="rlRemovePhoto" class="back">Remove Photo</button></div></div></label>
     <label>File / S.No. (Auto)<input id="rlFileNo" readonly style="background:#eef4fc;color:#12447e;font-weight:800"></label>
     <label>Worker Name<input id="rlWorkerName" required placeholder="Enter worker name"></label>
     <label>Parentage/Spouse Name<input id="rlParentage" required placeholder="Enter parentage or spouse name"></label>
@@ -1137,6 +1204,7 @@ main{max-width:1200px;margin:30px auto;padding:0 22px}
  </div>
 </section>
 <section id="renewalUnderProcessScreen" class="hidden">
+ <div class="top-back-bar"><button type="button" class="back" id="rlProcessBack">← Back to Renewal Labour Cards</button></div>
  <div class="welcome"><div><div class="eyebrow">Renewal Labour Cards</div><h2>Under Process Cards</h2><p>Filter and manage applications by their current process stage.</p></div><div class="user-pill"><strong id="rlProcessCount">0 RECORDS</strong><small>Under process applications</small></div></div>
  <nav class="lc-stage-tabs" id="rlStageTabs" aria-label="Renewal process status tabs">
   <button type="button" class="lc-stage-tab active" data-rl-stage="Not Submitted">📄 Not Submitted <span id="rlCountNotSubmitted">0</span></button>
@@ -1149,16 +1217,18 @@ main{max-width:1200px;margin:30px auto;padding:0 22px}
  </nav>
  <input id="rlProcessFilter" type="hidden" value="Not Submitted">
  <div class="record-toolbar"><div class="filter-grid"><label>Search Records<input id="rlProcessSearch" type="search" placeholder="Worker, registration number, mobile..."></label><label>Received From<select id="rlProcessSource"><option value="">All Sources</option><option>CSC Hafrada</option><option>CSC Budnambal</option><option>CSC Tumina</option><option>Future Point Computers</option><option>CSC Marsary</option><option>Iris Computers</option><option>Quadri 2.0</option><option>CSC Trehgam</option><option>CSC Dhani</option><option>CSC Hirri</option><option>CSC Manzgam</option><option>Talib Computers</option><option>Other Cyber Cafe</option></select></label><label>Payment Status<select id="rlProcessPayment"><option value="">All Payments</option><option>Received</option><option>Pending</option><option>Exempted</option></select></label><label>Year<select id="rlProcessYear"><option value="">All Years</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option><option value="2027">2027</option><option value="2028">2028</option><option value="2029">2029</option><option value="2030">2030</option><option value="2031">2031</option><option value="2032">2032</option><option value="2033">2033</option><option value="2034">2034</option><option value="2035">2035</option></select></label></div><div class="toolbar-actions"><button type="button" class="back" id="rlProcessClear">Clear Filters</button><button type="button" class="back" id="rlProcessSelectAllBtn">Select All</button><button type="button" class="bulk-del-btn" id="rlProcessDeleteSelected" disabled>🗑️ Delete Selected (<span id="rlProcessSelectedCount">0</span>)</button><button type="button" class="dbms-import-btn" data-open-import="rlc">📥 Import Excel</button><button type="button" id="rlProcessExcel">Export Excel</button><button type="button" id="rlProcessPdf">Export PDF</button></div></div>
- <div class="table-wrap"><table class="records-table rl-data-table"><thead><tr><th class="sel-col"><input type="checkbox" id="rlProcessSelectAll" aria-label="Select all renewal under process"></th><th>S.No.</th><th>Photo</th><th>Worker Name</th><th>Parentage/Spouse</th><th>Full Address</th><th>Registration Number</th><th>Mobile</th><th>Renewal Years</th><th>Fee</th><th>Process Status</th><th>Received From</th><th>Payment</th><th>Actions</th></tr></thead><tbody id="rlProcessRows"></tbody></table></div><div class="records-summary" id="rlProcessSummary"></div>
- <div class="bottom"><span>Database Management System 2.0 · Renewal Under Process</span><button type="button" class="back" id="rlProcessBack">← Back to Renewal Labour Cards</button></div>
+ <div class="table-wrap"><table class="records-table rl-data-table"><thead><tr><th class="sel-col"><input type="checkbox" id="rlProcessSelectAll" aria-label="Select all renewal under process"></th><th>S.No.</th><th>Worker Name</th><th>Parentage/Spouse</th><th>Full Address</th><th>Registration Number</th><th>Mobile</th><th>Renewal Years</th><th>Fee</th><th>Process Status</th><th>Received From</th><th>Payment</th><th>Actions</th></tr></thead><tbody id="rlProcessRows"></tbody></table></div><div class="records-summary" id="rlProcessSummary"></div>
+ <div class="bottom"><span>Database Management System 2.0 · Renewal Under Process</span></div>
 </section>
 <section id="renewalRenewedScreen" class="hidden">
+ <div class="top-back-bar"><button type="button" class="back" id="rlRenewedBack">← Back to Renewal Labour Cards</button></div>
  <div class="welcome"><div><div class="eyebrow">Renewal Labour Cards</div><h2>Renewed Cards</h2><p>Records with successfully renewed labour cards.</p></div><div class="user-pill"><strong id="rlRenewedCount">0 RECORDS</strong><small>Renewed applications</small></div></div>
  <div class="record-toolbar"><div class="filter-grid"><label>Search Records<input id="rlRenewedSearch" type="search" placeholder="Worker, registration number, mobile..."></label><label>Received From<select id="rlRenewedSource"><option value="">All Sources</option><option>CSC Hafrada</option><option>CSC Budnambal</option><option>CSC Tumina</option><option>Future Point Computers</option><option>CSC Marsary</option><option>Iris Computers</option><option>Quadri 2.0</option><option>CSC Trehgam</option><option>CSC Dhani</option><option>CSC Hirri</option><option>CSC Manzgam</option><option>Talib Computers</option><option>Other Cyber Cafe</option></select></label><label>Payment Status<select id="rlRenewedPayment"><option value="">All Payments</option><option>Received</option><option>Pending</option><option>Exempted</option></select></label><label>Year<select id="rlRenewedYear"><option value="">All Years</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option><option value="2027">2027</option><option value="2028">2028</option><option value="2029">2029</option><option value="2030">2030</option><option value="2031">2031</option><option value="2032">2032</option><option value="2033">2033</option><option value="2034">2034</option><option value="2035">2035</option></select></label><label>Renewal Upto From<input id="rlRenewedFrom" type="date"></label><label>Renewal Upto To<input id="rlRenewedTo" type="date"></label></div><div class="toolbar-actions"><button type="button" class="back" id="rlRenewedClear">Clear Filters</button><button type="button" class="back" id="rlRenewedSelectAllBtn">Select All</button><button type="button" class="bulk-del-btn" id="rlRenewedDeleteSelected" disabled>🗑️ Delete Selected (<span id="rlRenewedSelectedCount">0</span>)</button><button type="button" class="dbms-import-btn" data-open-import="rlc">📥 Import Excel</button><button type="button" id="rlRenewedExcel">Export Excel</button><button type="button" id="rlRenewedPdf">Export PDF</button></div></div>
- <div class="table-wrap"><table class="records-table rl-data-table"><thead><tr><th class="sel-col"><input type="checkbox" id="rlRenewedSelectAll" aria-label="Select all renewed"></th><th>S.No.</th><th>Photo</th><th>Worker Name</th><th>Parentage/Spouse</th><th>Full Address</th><th>Registration Number</th><th>Mobile</th><th>Renewal Years</th><th>Fee</th><th>Application Status</th><th>Renewal Upto</th><th>Received From</th><th>Payment</th><th>Actions</th></tr></thead><tbody id="rlRenewedRows"></tbody></table></div><div class="records-summary" id="rlRenewedSummary"></div>
- <div class="bottom"><span>Database Management System 2.0 · Renewed Cards</span><button type="button" class="back" id="rlRenewedBack">← Back to Renewal Labour Cards</button></div>
+ <div class="table-wrap"><table class="records-table rl-data-table"><thead><tr><th class="sel-col"><input type="checkbox" id="rlRenewedSelectAll" aria-label="Select all renewed"></th><th>S.No.</th><th>Worker Name</th><th>Parentage/Spouse</th><th>Full Address</th><th>Registration Number</th><th>Mobile</th><th>Renewal Years</th><th>Fee</th><th>Application Status</th><th>Renewal Upto</th><th>Received From</th><th>Payment</th><th>Actions</th></tr></thead><tbody id="rlRenewedRows"></tbody></table></div><div class="records-summary" id="rlRenewedSummary"></div>
+ <div class="bottom"><span>Database Management System 2.0 · Renewed Cards</span></div>
 </section>
 <section id="socialWelfareScreen" class="hidden">
+ <div class="top-back-bar"><button class="back" id="backDashboardWelfare">← Back to Dashboard</button></div>
  <div class="welcome"><div><div class="eyebrow">Data Manager · Social Welfare Department</div><h2>Social Welfare Department</h2><p>Select the scheme category you want to manage.</p></div><div class="user-pill"><strong>3 SUB-MODULES</strong><small>Welfare schemes</small></div></div>
  <div class="section-head"><div><h3>Social Welfare Department Modules</h3><p>Choose one scheme to continue.</p></div></div>
  <div class="cards">
@@ -1166,11 +1236,12 @@ main{max-width:1200px;margin:30px auto;padding:0 22px}
   <button class="card" data-welfare-type="Old Age Pension Scheme"><span class="ico ico-labour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M5.5 21a6.5 6.5 0 0 1 13 0"/></svg></span><strong>2. Old Age Pension Scheme</strong><small>Old age pension beneficiary records</small></button>
   <button class="card" data-welfare-type="National Family Benefits Scheme"><span class="ico ico-revenue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><strong>3. National Family Benefits Scheme</strong><small>Family benefit applications and records</small></button>
  </div>
- <div class="bottom"><span>Database Management System 2.0 · Social Welfare Department</span><button class="back" id="backDashboardWelfare">← Back to Dashboard</button></div>
+ <div class="bottom"><span>Database Management System 2.0 · Social Welfare Department</span></div>
  <div class="toast" id="welfareToast" role="status"></div>
 
 </section>
 <section id="revenueScreen" class="hidden">
+ <div class="top-back-bar"><button class="back" id="backDashboardRevenue">← Back to Dashboard</button></div>
  <div class="welcome"><div><div class="eyebrow">Data Manager · Revenue Department</div><h2>Revenue Department</h2><p>Select the certificate category you want to manage.</p></div><div class="user-pill"><strong>5 SUB-MODULES</strong><small>Certificates and records</small></div></div>
  <div class="section-head"><div><h3>Revenue Department Modules</h3><p>Choose one certificate category to continue.</p></div></div>
  <div class="cards">
@@ -1180,23 +1251,25 @@ main{max-width:1200px;margin:30px auto;padding:0 22px}
   <button class="card" data-revenue-type="Income Certificates"><span class="ico ico-add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span><strong>4. Income Certificates</strong><small>Income certificate applications and records</small></button>
   <button class="card" data-revenue-type="Catagory Certificates"><span class="ico ico-tax"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg></span><strong>5. Catagory Certificates</strong><small>Catagory certificate applications and records</small></button>
  </div>
- <div class="bottom"><span>Database Management System 2.0 · Revenue Department</span><button class="back" id="backDashboardRevenue">← Back to Dashboard</button></div>
+ <div class="bottom"><span>Database Management System 2.0 · Revenue Department</span></div>
  <div class="toast" id="revenueToast" role="status"></div>
 
 </section>
 <section id="incomeTaxScreen" class="hidden">
+ <div class="top-back-bar"><button class="back" id="backDashboardIncomeTax">← Back to Dashboard</button></div>
  <div class="welcome"><div><div class="eyebrow">Data Manager · Income Tax Department</div><h2>Income Tax Department</h2><p>Select the PAN card service you want to manage.</p></div><div class="user-pill"><strong>2 SUB-MODULES</strong><small>PAN card services</small></div></div>
  <div class="section-head"><div><h3>Income Tax Department Modules</h3><p>Choose one service to continue.</p></div></div>
  <div class="cards">
   <button class="card" data-income-tax-type="New Pan Cards"><span class="ico ico-tax"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="6" y1="10" x2="14" y2="10"/><line x1="6" y1="14" x2="10" y2="14"/></svg></span><strong>1. New Pan Cards</strong><small>New PAN card applications and records</small></button>
   <button class="card" data-income-tax-type="Change/Correction Pan Cards"><span class="ico ico-proc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></span><strong>2. Change/Correction Pan Cards</strong><small>PAN card change and correction applications</small></button>
  </div>
- <div class="bottom"><span>Database Management System 2.0 · Income Tax Department</span><button class="back" id="backDashboardIncomeTax">← Back to Dashboard</button></div>
+ <div class="bottom"><span>Database Management System 2.0 · Income Tax Department</span></div>
  <div class="toast" id="incomeTaxToast" role="status"></div>
 </section>
 
 <!-- LABOUR SCHOLARSHIPS WORKSPACE -->
 <section id="labourScholarshipsScreen" class="hidden">
+ <div class="top-back-bar"><button type="button" class="back" id="lspBackDepartment">← Back to Labour Department</button></div>
  <div class="welcome">
   <div><div class="eyebrow">Data Manager · Labour Department</div><h2>Labour Scholarships</h2><p>Manage labour scholarship applications, under-process tracking, and sanctioned records.</p></div>
   <div class="user-pill"><strong id="lspHubCountPill">0 APPLICATIONS</strong><small>Scholarship Portal</small></div>
@@ -1207,7 +1280,7 @@ main{max-width:1200px;margin:30px auto;padding:0 22px}
   <button type="button" class="card" id="lspOpenProcess"><span class="ico">⏳</span><strong>2. Under Process Applications</strong><small>Track Not Submitted and Pending for Approval applications.</small></button>
   <button type="button" class="card" id="lspOpenApproved"><span class="ico">✅</span><strong>3. Approved/Sanctioned Applications</strong><small>View all approved and sanctioned scholarship applications.</small></button>
  </div>
- <div class="bottom"><span>Database Management System 2.0 · Labour Scholarships</span><button type="button" class="back" id="lspBackDepartment">← Back to Labour Department</button></div>
+ <div class="bottom"><span>Database Management System 2.0 · Labour Scholarships</span></div>
 </section>
 
 <div id="dbmsImportModal" class="am-modal hidden" role="dialog" aria-modal="true" aria-labelledby="dbmsImportTitle">
@@ -1345,6 +1418,7 @@ main{max-width:1200px;margin:30px auto;padding:0 22px}
 </section>
 
 <section id="lspUnderProcessScreen" class="hidden">
+ <div class="top-back-bar"><button type="button" class="back" id="lspBackFromProcess">← Back to Labour Scholarships</button></div>
  <div class="welcome">
   <div><div class="eyebrow">Labour Scholarships · Under Process</div><h2>Under Process Applications</h2><p>Track Not Submitted, Reverted, Pending for Approval, and Rejected scholarship applications by Session.</p></div>
   <div class="user-pill"><strong id="lspProcessTotalPill">0 FILES</strong><small>Under process files</small></div>
@@ -1378,10 +1452,11 @@ main{max-width:1200px;margin:30px auto;padding:0 22px}
    <tbody id="lspProcTableBody"></tbody>
   </table>
  </div>
- <div class="bottom"><span>Labour Scholarships · Under Process</span><button type="button" class="back" id="lspBackFromProcess">← Back to Labour Scholarships</button></div>
+ <div class="bottom"><span>Labour Scholarships · Under Process</span></div>
 </section>
 
 <section id="lspApprovedScreen" class="hidden">
+ <div class="top-back-bar"><button type="button" class="back" id="lspBackFromApproved">← Back to Labour Scholarships</button></div>
  <div class="welcome">
   <div><div class="eyebrow">Labour Scholarships · Sanctioned</div><h2>Approved/Sanctioned Applications</h2><p>All approved and sanctioned labour scholarship records by Session.</p></div>
   <div class="user-pill"><strong id="lspAppTotalPill">0 FILES</strong><small>Sanctioned scholarships</small></div>
@@ -1409,12 +1484,13 @@ main{max-width:1200px;margin:30px auto;padding:0 22px}
    <tbody id="lspAppTableBody"></tbody>
   </table>
  </div>
- <div class="bottom"><span>Labour Scholarships · Approved/Sanctioned</span><button type="button" class="back" id="lspBackFromApproved">← Back to Labour Scholarships</button></div>
+ <div class="bottom"><span>Labour Scholarships · Approved/Sanctioned</span></div>
 </section>
 
 <!-- ACCOUNTS MANAGER WORKSPACE -->
 
 <section id="labourMarriageScreen" class="hidden">
+ <div class="top-back-bar"><button type="button" class="back" id="lmaBackDepartment">← Back to Labour Department</button></div>
  <div class="welcome">
   <div><div class="eyebrow">Data Manager · Labour Department</div><h2>4. Labour Marriage Assistance Scheme</h2><p>Manage marriage assistance applications, submissions, reverts, rejections, and sanctioned cases.</p></div>
   <div class="user-pill"><strong id="lmaHubCountPill">0 FILES</strong><small>Total marriage assistance files</small></div>
@@ -1425,7 +1501,7 @@ main{max-width:1200px;margin:30px auto;padding:0 22px}
   <button type="button" class="card" id="lmaOpenProcess"><span class="ico">⏳</span><strong>2. Under Process</strong><small>Not Submitted, Reverted, Pending for Approval &amp; Rejected</small></button>
   <button type="button" class="card" id="lmaOpenApproved"><span class="ico">✅</span><strong>3. Approved / Sanctioned</strong><small>Sanctioned marriage assistance cases &amp; receipts</small></button>
  </div>
- <div class="bottom"><span>Database Management System 2.0 · Labour Marriage Assistance</span><button type="button" class="back" id="lmaBackDepartment">← Back to Labour Department</button></div>
+ <div class="bottom"><span>Database Management System 2.0 · Labour Marriage Assistance</span></div>
 </section>
 
 <section id="lmaEntryScreen" class="hidden">
@@ -1486,6 +1562,7 @@ main{max-width:1200px;margin:30px auto;padding:0 22px}
 </section>
 
 <section id="lmaUnderProcessScreen" class="hidden">
+ <div class="top-back-bar"><button type="button" class="back" id="lmaBackFromProcess">← Back to Marriage Assistance</button></div>
  <div class="welcome">
   <div><div class="eyebrow">Labour Marriage Assistance · Under Process</div><h2>Under Process Applications</h2><p>Track Not Submitted, Reverted, Pending for Approval, and Rejected applications.</p></div>
   <div class="user-pill"><strong id="lmaProcessTotalPill">0 FILES</strong><small>Under process files</small></div>
@@ -1514,10 +1591,11 @@ main{max-width:1200px;margin:30px auto;padding:0 22px}
   </div>
  </div>
  <div class="table-wrap"><table class="records-table"><thead><tr><th class="sel-col"><input type="checkbox" id="lmaProcSelectAll" aria-label="Select all"></th><th>File / S.No.</th><th>Year</th><th>Worker Name</th><th>Parentage</th><th>Reg. No.</th><th>Mobile</th><th>Applied For</th><th>Beneficiary(s)</th><th>Relation</th><th>Marriage Date</th><th>Sub. Date</th><th>Status</th><th>Payment</th><th>Renewal Upto</th><th>Actions</th></tr></thead><tbody id="lmaProcTableBody"></tbody></table></div>
- <div class="bottom"><span>Database Management System 2.0 · Marriage Assistance Under Process</span><button type="button" class="back" id="lmaBackFromProcess">← Back to Marriage Assistance</button></div>
+ <div class="bottom"><span>Database Management System 2.0 · Marriage Assistance Under Process</span></div>
 </section>
 
 <section id="lmaApprovedScreen" class="hidden">
+ <div class="top-back-bar"><button type="button" class="back" id="lmaBackFromApproved">← Back to Marriage Assistance</button></div>
  <div class="welcome">
   <div><div class="eyebrow">Labour Marriage Assistance · Sanctioned</div><h2>Approved / Sanctioned Cases</h2><p>Successfully approved marriage assistance applications and receipts.</p></div>
   <div class="user-pill"><strong id="lmaAppTotalPill">0 FILES</strong><small>Approved cases</small></div>
@@ -1540,7 +1618,7 @@ main{max-width:1200px;margin:30px auto;padding:0 22px}
   </div>
  </div>
  <div class="table-wrap"><table class="records-table"><thead><tr><th class="sel-col"><input type="checkbox" id="lmaAppSelectAll" aria-label="Select all"></th><th>File / S.No.</th><th>Year</th><th>Worker Name</th><th>Parentage</th><th>Reg. No.</th><th>Mobile</th><th>Applied For</th><th>Beneficiary(s)</th><th>Relation</th><th>Marriage Date</th><th>Approval Date</th><th>Status</th><th>Payment</th><th>Renewal Upto</th><th>Actions</th></tr></thead><tbody id="lmaAppTableBody"></tbody></table></div>
- <div class="bottom"><span>Database Management System 2.0 · Marriage Assistance Approved</span><button type="button" class="back" id="lmaBackFromApproved">← Back to Marriage Assistance</button></div>
+ <div class="bottom"><span>Database Management System 2.0 · Marriage Assistance Approved</span></div>
 </section>
 
 <div id="lmaSubmitModal" class="am-modal hidden" role="dialog" aria-modal="true">
@@ -1609,6 +1687,7 @@ main{max-width:1200px;margin:30px auto;padding:0 22px}
 
 
 <section id="smasHubScreen" class="hidden">
+ <div class="top-back-bar"><button type="button" class="back" id="smasBackWelfare">← Back to Social Welfare Department</button></div>
  <div class="welcome">
   <div><div class="eyebrow">Data Manager · Social Welfare Department</div><h2>1. Marriage Assistance Scheme (SMAS)</h2><p>State Marriage Assistance Scheme — TSWO, DSWO, DDC, Director SWD Finance &amp; Disbursement workflow.</p></div>
   <div class="user-pill"><strong id="smasHubCountPill">0 FILES</strong><small>Total SMAS applications</small></div>
@@ -1619,7 +1698,7 @@ main{max-width:1200px;margin:30px auto;padding:0 22px}
   <button type="button" class="card" id="smasOpenProcess"><span class="ico ico-proc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg></span><strong>2. Under Process Applications</strong><small>Not Submitted, TSWO, DSWO, DDC, Director Finance &amp; Pool Director</small></button>
   <button type="button" class="card" id="smasOpenApproved"><span class="ico ico-app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span><strong>3. Approved / Sanctioned Applications</strong><small>Sanctioned, Disbursed Cases &amp; Payment Failed Cases</small></button>
  </div>
- <div class="bottom"><span>Database Management System 2.0 · Social Welfare Marriage Assistance</span><button type="button" class="back" id="smasBackWelfare">← Back to Social Welfare Department</button></div>
+ <div class="bottom"><span>Database Management System 2.0 · Social Welfare Marriage Assistance</span></div>
 </section>
 
 <section id="smasEntryScreen" class="hidden">
@@ -1661,6 +1740,7 @@ main{max-width:1200px;margin:30px auto;padding:0 22px}
 </section>
 
 <section id="smasUnderProcessScreen" class="hidden">
+ <div class="top-back-bar"><button type="button" class="back" id="smasBackFromProcess">← Back to SMAS</button></div>
  <div class="welcome">
   <div><div class="eyebrow">Social Welfare · SMAS Under Process</div><h2>Under Process Applications</h2><p>Track applications across Not Submitted, TSWO, DSWO, Reverted, Rejected, DDC &amp; Finance levels.</p></div>
   <div class="user-pill"><strong id="smasProcessTotalPill">0 FILES</strong><small>Under process files</small></div>
@@ -1692,10 +1772,11 @@ main{max-width:1200px;margin:30px auto;padding:0 22px}
   </div>
  </div>
  <div class="table-wrap"><table class="records-table"><thead><tr><th class="sel-col"><input type="checkbox" id="smasProcSelectAll" aria-label="Select all"></th><th>File / S.No.</th><th>Year</th><th>App. No.</th><th>Applicant (Bride)</th><th>Father's Name</th><th>Full Address</th><th>Marriage Date</th><th>Bank Account</th><th>Sub. / Resub. Date</th><th>Status</th><th>Actions</th></tr></thead><tbody id="smasProcTableBody"></tbody></table></div>
- <div class="bottom"><span>Database Management System 2.0 · SMAS Under Process</span><button type="button" class="back" id="smasBackFromProcess">← Back to SMAS</button></div>
+ <div class="bottom"><span>Database Management System 2.0 · SMAS Under Process</span></div>
 </section>
 
 <section id="smasApprovedScreen" class="hidden">
+ <div class="top-back-bar"><button type="button" class="back" id="smasBackFromApproved">← Back to SMAS</button></div>
  <div class="welcome">
   <div><div class="eyebrow">Social Welfare · SMAS Approved / Sanctioned</div><h2>Approved / Sanctioned Applications</h2><p>Manage Sanctioned cases, Payment Disbursed cases, and Payment Failed cases.</p></div>
   <div class="user-pill"><strong id="smasAppTotalPill">0 FILES</strong><small>Sanctioned / Disbursed / Failed</small></div>
@@ -1722,7 +1803,7 @@ main{max-width:1200px;margin:30px auto;padding:0 22px}
   </div>
  </div>
  <div class="table-wrap"><table class="records-table"><thead><tr><th class="sel-col"><input type="checkbox" id="smasAppSelectAll" aria-label="Select all"></th><th>File / S.No.</th><th>Year</th><th>App. No.</th><th>Applicant (Bride)</th><th>Father's Name</th><th>Full Address</th><th>Marriage Date</th><th>Bank Account</th><th>Sanction / Disbursed</th><th>Status</th><th>Actions</th></tr></thead><tbody id="smasAppTableBody"></tbody></table></div>
- <div class="bottom"><span>Database Management System 2.0 · SMAS Sanctioned &amp; Disbursed</span><button type="button" class="back" id="smasBackFromApproved">← Back to SMAS</button></div>
+ <div class="bottom"><span>Database Management System 2.0 · SMAS Sanctioned &amp; Disbursed</span></div>
 </section>
 
 <div id="smasSubmitModal" class="am-modal hidden" role="dialog" aria-modal="true">
@@ -1794,6 +1875,7 @@ main{max-width:1200px;margin:30px auto;padding:0 22px}
 
 
 <section id="oapHubScreen" class="hidden">
+ <div class="top-back-bar"><button type="button" class="back" id="oapBackWelfare">← Back to Social Welfare Department</button></div>
  <div class="welcome">
   <div><div class="eyebrow">Data Manager · Social Welfare Department</div><h2>2. Old Age Pension Scheme (OAP)</h2><p>Manage Old Age Pension, Disability, and Widow/Divorced pension applications and sanctions.</p></div>
   <div class="user-pill"><strong id="oapHubCountPill">0 FILES</strong><small>Total OAP applications</small></div>
@@ -1804,7 +1886,7 @@ main{max-width:1200px;margin:30px auto;padding:0 22px}
   <button type="button" class="card" id="oapOpenProcess"><span class="ico ico-proc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg></span><strong>2. Under Process Applications</strong><small>Not Submitted, TSWO, DSWO, Reverted, Rejected &amp; Push to Pool DSWO</small></button>
   <button type="button" class="card" id="oapOpenApproved"><span class="ico ico-app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span><strong>3. Approved / Sanctioned Applications</strong><small>Sanctioned pension cases &amp; printable sanction receipts</small></button>
  </div>
- <div class="bottom"><span>Database Management System 2.0 · Old Age Pension Scheme</span><button type="button" class="back" id="oapBackWelfare">← Back to Social Welfare Department</button></div>
+ <div class="bottom"><span>Database Management System 2.0 · Old Age Pension Scheme</span></div>
 </section>
 
 <section id="oapEntryScreen" class="hidden">
@@ -1845,6 +1927,7 @@ main{max-width:1200px;margin:30px auto;padding:0 22px}
 </section>
 
 <section id="oapUnderProcessScreen" class="hidden">
+ <div class="top-back-bar"><button type="button" class="back" id="oapBackFromProcess">← Back to Old Age Pension</button></div>
  <div class="welcome">
   <div><div class="eyebrow">Social Welfare · OAP Under Process</div><h2>Under Process Applications</h2><p>Track Not Submitted, TSWO, DSWO, Reverted, Rejected &amp; Push to Pool DSWO cases.</p></div>
   <div class="user-pill"><strong id="oapProcessTotalPill">0 FILES</strong><small>Under process files</small></div>
@@ -1875,10 +1958,11 @@ main{max-width:1200px;margin:30px auto;padding:0 22px}
   </div>
  </div>
  <div class="table-wrap"><table class="records-table"><thead><tr><th class="sel-col"><input type="checkbox" id="oapProcSelectAll" aria-label="Select all"></th><th>File / S.No.</th><th>Year</th><th>Reference No.</th><th>Name of Applicant</th><th>Parentage / Spouse</th><th>Full Address</th><th>Category</th><th>Sub. / Resub. Date</th><th>Status</th><th>Actions</th></tr></thead><tbody id="oapProcTableBody"></tbody></table></div>
- <div class="bottom"><span>Database Management System 2.0 · OAP Under Process</span><button type="button" class="back" id="oapBackFromProcess">← Back to Old Age Pension</button></div>
+ <div class="bottom"><span>Database Management System 2.0 · OAP Under Process</span></div>
 </section>
 
 <section id="oapApprovedScreen" class="hidden">
+ <div class="top-back-bar"><button type="button" class="back" id="oapBackFromApproved">← Back to Old Age Pension</button></div>
  <div class="welcome">
   <div><div class="eyebrow">Social Welfare · OAP Sanctioned</div><h2>Approved / Sanctioned Applications</h2><p>Successfully verified and sanctioned pension applications.</p></div>
   <div class="user-pill"><strong id="oapAppTotalPill">0 FILES</strong><small>Sanctioned cases</small></div>
@@ -1901,7 +1985,7 @@ main{max-width:1200px;margin:30px auto;padding:0 22px}
   </div>
  </div>
  <div class="table-wrap"><table class="records-table"><thead><tr><th class="sel-col"><input type="checkbox" id="oapAppSelectAll" aria-label="Select all"></th><th>File / S.No.</th><th>Year</th><th>Reference No.</th><th>Name of Applicant</th><th>Parentage / Spouse</th><th>Full Address</th><th>Category</th><th>Sanction Date</th><th>Status</th><th>Actions</th></tr></thead><tbody id="oapAppTableBody"></tbody></table></div>
- <div class="bottom"><span>Database Management System 2.0 · OAP Sanctioned</span><button type="button" class="back" id="oapBackFromApproved">← Back to Old Age Pension</button></div>
+ <div class="bottom"><span>Database Management System 2.0 · OAP Sanctioned</span></div>
 </section>
 
 <div id="oapSubmitModal" class="am-modal hidden" role="dialog" aria-modal="true">
@@ -1972,6 +2056,7 @@ main{max-width:1200px;margin:30px auto;padding:0 22px}
 </div>
 
 <section id="amDashboard" class="hidden">
+ <div class="top-back-bar"><button type="button" class="back" id="amBackToWelcomePortal">← Back to Welcome Portal</button></div>
  <div class="welcome">
   <div>
    <div class="eyebrow">DBMS-2.0 Accounts Flow · Kupwara</div>
@@ -2052,11 +2137,12 @@ main{max-width:1200px;margin:30px auto;padding:0 22px}
   </button>
  </div>
  <div class="toast" id="amToast" role="status"></div>
- <div class="bottom"><span>Database Management System 2.0 · Accounts Manager</span><div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="back" id="amBackToWelcomePortal">← Back to Welcome Portal</button><button type="button" class="back" id="amLogoutBtn">Log out</button></div></div>
+ <div class="bottom"><span>Database Management System 2.0 · Accounts Manager</span><div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="back" id="amLogoutBtn">Log out</button></div></div>
 </section>
 
 <!-- 1. DAILY CASHBOOK / DAYBOOK -->
 <section id="amCashbookScreen" class="hidden print-area">
+ <div class="top-back-bar"><button type="button" class="back" data-am-back="amDashboard">← Back to Accounts Dashboard</button></div>
  <div class="welcome">
   <div><div class="eyebrow">Accounts Manager · Module 1</div><h2>Daily Cashbook / Daybook</h2><p>Track every Cash In &amp; Cash Out transaction with running balance.</p></div>
   <div class="user-pill"><strong id="amCbCountPill">0 ENTRIES</strong><small id="amCbBalPill">Balance: ₹0</small></div>
@@ -2107,11 +2193,12 @@ main{max-width:1200px;margin:30px auto;padding:0 22px}
    <tbody id="amCbTableBody"></tbody>
   </table>
  </div>
- <div class="bottom"><span>Accounts Manager · Daily Cashbook</span><button type="button" class="back" data-am-back="amDashboard">← Back to Accounts Dashboard</button></div>
+ <div class="bottom"><span>Accounts Manager · Daily Cashbook</span></div>
 </section>
 
 <!-- 2. INCOME & EXPENSES LEDGER -->
 <section id="amIncomeExpenseScreen" class="hidden print-area">
+ <div class="top-back-bar"><button type="button" class="back" data-am-back="amDashboard">← Back to Accounts Dashboard</button></div>
  <div class="welcome">
   <div><div class="eyebrow">Accounts Manager · Module 2</div><h2>Income &amp; Expenses Ledger</h2><p>Categorized tracking of CSC earnings and office expenditures.</p></div>
   <div class="user-pill"><strong id="amIeCountPill">0 RECORDS</strong><small id="amIeNetPill">Net: ₹0</small></div>
@@ -2162,11 +2249,12 @@ main{max-width:1200px;margin:30px auto;padding:0 22px}
    <tbody id="amIeTableBody"></tbody>
   </table>
  </div>
- <div class="bottom"><span>Accounts Manager · Income &amp; Expenses</span><button type="button" class="back" data-am-back="amDashboard">← Back to Accounts Dashboard</button></div>
+ <div class="bottom"><span>Accounts Manager · Income &amp; Expenses</span></div>
 </section>
 
 <!-- 3. PENDING DUES / UDHAAR REGISTER -->
 <section id="amDuesScreen" class="hidden print-area">
+ <div class="top-back-bar"><button type="button" class="back" data-am-back="amDashboard">← Back to Accounts Dashboard</button></div>
  <div class="welcome">
   <div><div class="eyebrow">Accounts Manager · Module 3</div><h2>Pending Dues / Udhaar Register</h2><p>Manage customer credit balances, partial recoveries, and settlements.</p></div>
   <div class="user-pill"><strong id="amDueCountPill">0 ACCOUNTS</strong><small id="amDueBalPill">Receivable: ₹0</small></div>
@@ -2216,11 +2304,12 @@ main{max-width:1200px;margin:30px auto;padding:0 22px}
    <tbody id="amDueTableBody"></tbody>
   </table>
  </div>
- <div class="bottom"><span>Accounts Manager · Pending Dues</span><button type="button" class="back" data-am-back="amDashboard">← Back to Accounts Dashboard</button></div>
+ <div class="bottom"><span>Accounts Manager · Pending Dues</span></div>
 </section>
 
 <!-- 4. REPORTS & PROFIT/LOSS SUMMARY -->
 <section id="amReportsScreen" class="hidden print-area">
+ <div class="top-back-bar"><button type="button" class="back" data-am-back="amDashboard">← Back to Accounts Dashboard</button></div>
  <div class="welcome">
   <div><div class="eyebrow">Accounts Manager · Module 4</div><h2>Reports &amp; Profit/Loss Summary</h2><p>Unified financial overview across Cashbook, Income/Expenses, and Dues.</p></div>
   <div class="user-pill"><strong id="amRepRangePill">ALL TIME</strong><small id="amRepMarginPill">Margin: 0%</small></div>
@@ -2258,7 +2347,7 @@ main{max-width:1200px;margin:30px auto;padding:0 22px}
    <div id="amRepCatBars"></div>
   </div>
  </div>
- <div class="bottom"><span>Accounts Manager · Financial Reports</span><button type="button" class="back" data-am-back="amDashboard">← Back to Accounts Dashboard</button></div>
+ <div class="bottom"><span>Accounts Manager · Financial Reports</span></div>
 </section>
 
 <!-- In-Page Receive Payment Modal for Dues -->
@@ -2394,6 +2483,7 @@ main{max-width:1200px;margin:30px auto;padding:0 22px}
 
 <!-- INCOME TAX DEPARTMENT: 1. NEW PAN CARDS -->
 <section id="panNewHubScreen" class="hidden">
+ <div class="top-back-bar"><button type="button" class="back" id="panNewBackIT">← Back to Income Tax Department</button></div>
  <div class="welcome">
   <div><div class="eyebrow">Data Manager · Income Tax Department</div><h2>1. New PAN Cards</h2><p>Manage new PAN card applications (NSDL / UTIITSL), objections, and allotted PAN records.</p></div>
   <div class="user-pill"><strong id="panNewHubCountPill">0 FILES</strong><small>Total New PAN files</small></div>
@@ -2404,7 +2494,7 @@ main{max-width:1200px;margin:30px auto;padding:0 22px}
   <button type="button" class="card" id="panNewOpenProcess"><span class="ico ico-proc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg></span><strong>2. Under Process Applications</strong><small>Not Submitted, Pending at NSDL/UTIITSL, Objection/Reverted &amp; Rejected</small></button>
   <button type="button" class="card" id="panNewOpenApproved"><span class="ico ico-app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span><strong>3. Approved / Allotted PAN Cards</strong><small>Allotted PAN numbers, dispatch status &amp; printable receipts</small></button>
  </div>
- <div class="bottom"><span>Database Management System 2.0 · Income Tax · New PAN Cards</span><button type="button" class="back" id="panNewBackIT">← Back to Income Tax Department</button></div>
+ <div class="bottom"><span>Database Management System 2.0 · Income Tax · New PAN Cards</span></div>
 </section>
 
 <section id="panNewEntryScreen" class="hidden">
@@ -2461,6 +2551,7 @@ main{max-width:1200px;margin:30px auto;padding:0 22px}
 </section>
 
 <section id="panNewUnderProcessScreen" class="hidden">
+ <div class="top-back-bar"><button type="button" class="back" id="panNewBackFromProcess">← Back to New PAN Cards</button></div>
  <div class="welcome">
   <div><div class="eyebrow">Income Tax · New PAN Under Process</div><h2>Under Process Applications</h2><p>Track Not Submitted, Pending at NSDL/UTIITSL, Objection/Reverted, and Rejected PAN applications.</p></div>
   <div class="user-pill"><strong id="panNewProcTotalPill">0 FILES</strong><small>Under process files</small></div>
@@ -2489,10 +2580,11 @@ main{max-width:1200px;margin:30px auto;padding:0 22px}
   </div>
  </div>
  <div class="table-wrap"><table class="records-table"><thead><tr><th class="sel-col"><input type="checkbox" id="panNewProcSelectAll" aria-label="Select all"></th><th>File / S.No.</th><th>Year</th><th>Ack. / Coupon No.</th><th>Applicant Name</th><th>Father's Name</th><th>Mother's Name</th><th>DOB</th><th>Aadhar Number</th><th>Mobile</th><th>Portal &amp; Category</th><th>Sub. / Resub. Date</th><th>Status</th><th>Actions</th></tr></thead><tbody id="panNewProcTableBody"></tbody></table></div>
- <div class="bottom"><span>Database Management System 2.0 · New PAN Under Process</span><button type="button" class="back" id="panNewBackFromProcess">← Back to New PAN Cards</button></div>
+ <div class="bottom"><span>Database Management System 2.0 · New PAN Under Process</span></div>
 </section>
 
 <section id="panNewApprovedScreen" class="hidden">
+ <div class="top-back-bar"><button type="button" class="back" id="panNewBackFromApproved">← Back to New PAN Cards</button></div>
  <div class="welcome">
   <div><div class="eyebrow">Income Tax · New PAN Approved</div><h2>Approved / Allotted PAN Cards</h2><p>Successfully allotted PAN numbers and printable acknowledgment receipts.</p></div>
   <div class="user-pill"><strong id="panNewAppTotalPill">0 FILES</strong><small>Allotted PAN cards</small></div>
@@ -2522,7 +2614,7 @@ main{max-width:1200px;margin:30px auto;padding:0 22px}
   </div>
  </div>
  <div class="table-wrap"><table class="records-table"><thead><tr><th class="sel-col"><input type="checkbox" id="panNewAppSelectAll" aria-label="Select all"></th><th>File / S.No.</th><th>Year</th><th>Ack. / Coupon No.</th><th>Allotted PAN No.</th><th>Applicant Name</th><th>Father's Name</th><th>Mother's Name</th><th>DOB</th><th>Aadhar Number</th><th>Mobile</th><th>Portal &amp; Category</th><th>Allotment Date</th><th>Status</th><th>Actions</th></tr></thead><tbody id="panNewAppTableBody"></tbody></table></div>
- <div class="bottom"><span>Database Management System 2.0 · Approved New PAN Cards</span><button type="button" class="back" id="panNewBackFromApproved">← Back to New PAN Cards</button></div>
+ <div class="bottom"><span>Database Management System 2.0 · Approved New PAN Cards</span></div>
 </section>
 
 <div id="panNewSubmitModal" class="am-modal hidden" role="dialog" aria-modal="true"><div class="am-modal-box"><h3>Submit New PAN Application</h3><p id="panNewSubmitMeta" style="margin:0 0 14px;font-size:13.5px;color:#475569"></p><form id="panNewSubmitModalForm"><label style="display:flex;flex-direction:column;gap:7px;font-size:13px;font-weight:800;color:#1e3a5f;margin-bottom:12px">Acknowledgement / Coupon Number<input type="text" id="panNewModalAckNo" required placeholder="Enter NSDL/UTIITSL Ack. Number" style="min-height:44px;border:1px solid #cdd8e6;border-radius:10px;padding:10px 12px;font-size:14px"></label><label style="display:flex;flex-direction:column;gap:7px;font-size:13px;font-weight:800;color:#1e3a5f;margin-bottom:16px">Date of Submission<input type="date" id="panNewModalSubDate" required style="min-height:44px;border:1px solid #cdd8e6;border-radius:10px;padding:10px 12px;font-size:14px"></label><div style="display:flex;gap:10px;justify-content:flex-end"><button type="button" class="back" id="panNewSubmitCancel">Cancel</button><button type="submit">Confirm &amp; Submit</button></div></form></div></div>
@@ -2536,6 +2628,7 @@ main{max-width:1200px;margin:30px auto;padding:0 22px}
 
 <!-- INCOME TAX DEPARTMENT: 2. CHANGE / CORRECTION PAN CARDS -->
 <section id="panCorrHubScreen" class="hidden">
+ <div class="top-back-bar"><button type="button" class="back" id="panCorrBackIT">← Back to Income Tax Department</button></div>
  <div class="welcome">
   <div><div class="eyebrow">Data Manager · Income Tax Department</div><h2>2. Change / Correction PAN Cards</h2><p>Manage PAN correction, reprint, and update applications across NSDL / UTIITSL.</p></div>
   <div class="user-pill"><strong id="panCorrHubCountPill">0 FILES</strong><small>Total PAN Correction files</small></div>
@@ -2546,7 +2639,7 @@ main{max-width:1200px;margin:30px auto;padding:0 22px}
   <button type="button" class="card" id="panCorrOpenProcess"><span class="ico ico-proc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg></span><strong>2. Under Process Applications</strong><small>Not Submitted, Pending at NSDL/UTIITSL, Objection/Reverted &amp; Rejected</small></button>
   <button type="button" class="card" id="panCorrOpenApproved"><span class="ico ico-app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span><strong>3. Approved / Updated PAN Cards</strong><small>Completed PAN corrections &amp; printable receipts</small></button>
  </div>
- <div class="bottom"><span>Database Management System 2.0 · Income Tax · PAN Correction</span><button type="button" class="back" id="panCorrBackIT">← Back to Income Tax Department</button></div>
+ <div class="bottom"><span>Database Management System 2.0 · Income Tax · PAN Correction</span></div>
 </section>
 
 <section id="panCorrEntryScreen" class="hidden">
@@ -2597,6 +2690,7 @@ main{max-width:1200px;margin:30px auto;padding:0 22px}
 </section>
 
 <section id="panCorrUnderProcessScreen" class="hidden">
+ <div class="top-back-bar"><button type="button" class="back" id="panCorrBackFromProcess">← Back to PAN Correction</button></div>
  <div class="welcome">
   <div><div class="eyebrow">Income Tax · PAN Correction Under Process</div><h2>Under Process Applications</h2><p>Track Not Submitted, Pending at NSDL/UTIITSL, Objection/Reverted, and Rejected PAN corrections.</p></div>
   <div class="user-pill"><strong id="panCorrProcTotalPill">0 FILES</strong><small>Under process files</small></div>
@@ -2625,10 +2719,11 @@ main{max-width:1200px;margin:30px auto;padding:0 22px}
   </div>
  </div>
  <div class="table-wrap"><table class="records-table"><thead><tr><th class="sel-col"><input type="checkbox" id="panCorrProcSelectAll" aria-label="Select all"></th><th>File / S.No.</th><th>Year</th><th>Ack. / Coupon No.</th><th>Existing PAN</th><th>Applicant Name</th><th>Father's Name</th><th>Mother's Name</th><th>DOB</th><th>Aadhar Number</th><th>Correction &amp; Category</th><th>Mobile &amp; Portal</th><th>Sub. / Resub. Date</th><th>Status</th><th>Actions</th></tr></thead><tbody id="panCorrProcTableBody"></tbody></table></div>
- <div class="bottom"><span>Database Management System 2.0 · PAN Correction Under Process</span><button type="button" class="back" id="panCorrBackFromProcess">← Back to PAN Correction</button></div>
+ <div class="bottom"><span>Database Management System 2.0 · PAN Correction Under Process</span></div>
 </section>
 
 <section id="panCorrApprovedScreen" class="hidden">
+ <div class="top-back-bar"><button type="button" class="back" id="panCorrBackFromApproved">← Back to PAN Correction</button></div>
  <div class="welcome">
   <div><div class="eyebrow">Income Tax · PAN Correction Approved</div><h2>Approved / Updated PAN Cards</h2><p>Completed PAN card corrections and printable acknowledgment receipts.</p></div>
   <div class="user-pill"><strong id="panCorrAppTotalPill">0 FILES</strong><small>Updated PAN cards</small></div>
@@ -2651,7 +2746,7 @@ main{max-width:1200px;margin:30px auto;padding:0 22px}
   </div>
  </div>
  <div class="table-wrap"><table class="records-table"><thead><tr><th class="sel-col"><input type="checkbox" id="panCorrAppSelectAll" aria-label="Select all"></th><th>File / S.No.</th><th>Year</th><th>Ack. / Coupon No.</th><th>PAN Number</th><th>Applicant Name</th><th>Father's Name</th><th>Mother's Name</th><th>DOB</th><th>Aadhar Number</th><th>Correction &amp; Category</th><th>Mobile &amp; Portal</th><th>Updated Date</th><th>Status</th><th>Actions</th></tr></thead><tbody id="panCorrAppTableBody"></tbody></table></div>
- <div class="bottom"><span>Database Management System 2.0 · Approved PAN Corrections</span><button type="button" class="back" id="panCorrBackFromApproved">← Back to PAN Correction</button></div>
+ <div class="bottom"><span>Database Management System 2.0 · Approved PAN Corrections</span></div>
 </section>
 
 <div id="panCorrSubmitModal" class="am-modal hidden" role="dialog" aria-modal="true"><div class="am-modal-box"><h3>Submit PAN Correction Application</h3><p id="panCorrSubmitMeta" style="margin:0 0 14px;font-size:13.5px;color:#475569"></p><form id="panCorrSubmitModalForm"><label style="display:flex;flex-direction:column;gap:7px;font-size:13px;font-weight:800;color:#1e3a5f;margin-bottom:12px">Acknowledgement / Coupon Number<input type="text" id="panCorrModalAckNo" required placeholder="Enter NSDL/UTIITSL Ack. Number" style="min-height:44px;border:1px solid #cdd8e6;border-radius:10px;padding:10px 12px;font-size:14px"></label><label style="display:flex;flex-direction:column;gap:7px;font-size:13px;font-weight:800;color:#1e3a5f;margin-bottom:16px">Date of Submission<input type="date" id="panCorrModalSubDate" required style="min-height:44px;border:1px solid #cdd8e6;border-radius:10px;padding:10px 12px;font-size:14px"></label><div style="display:flex;gap:10px;justify-content:flex-end"><button type="button" class="back" id="panCorrSubmitCancel">Cancel</button><button type="submit">Confirm &amp; Submit</button></div></form></div></div>
@@ -2665,6 +2760,7 @@ main{max-width:1200px;margin:30px auto;padding:0 22px}
 
 <!-- REVENUE DEPARTMENT CERTIFICATE WORKSPACE (5 SUB-MODULES) -->
 <section id="revHubScreen" class="hidden">
+ <div class="top-back-bar"><button type="button" class="back" id="revBackDept">← Back to Revenue Department</button></div>
  <div class="welcome">
   <div><div class="eyebrow">Data Manager · Revenue Department</div><h2 id="revHubTitle">1. Domicile Certificates</h2><p id="revHubDesc">Manage certificate entries, JanSugam submissions, Revenue stages, and issued certificates.</p></div>
   <div class="user-pill"><strong id="revHubCountPill">0 FILES</strong><small id="revHubPillSub">Total certificate files</small></div>
@@ -2675,7 +2771,7 @@ main{max-width:1200px;margin:30px auto;padding:0 22px}
   <button type="button" class="card" id="revOpenProcess"><span class="ico ico-proc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg></span><strong>2. Under Process Applications</strong><small>Not Submitted, Dealing Assistant, Patwari, Naib Tehsildar, Issuing Authority &amp; Reverted</small></button>
   <button type="button" class="card" id="revOpenApproved"><span class="ico ico-app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span><strong>3. Approved and Issued</strong><small>Issued certificates, Excel/PDF export &amp; printable CSC receipts</small></button>
  </div>
- <div class="bottom"><span id="revHubFooter">Database Management System 2.0 · Revenue Department</span><button type="button" class="back" id="revBackDept">← Back to Revenue Department</button></div>
+ <div class="bottom"><span id="revHubFooter">Database Management System 2.0 · Revenue Department</span></div>
 </section>
 
 <section id="revEntryScreen" class="hidden">
@@ -2732,6 +2828,7 @@ main{max-width:1200px;margin:30px auto;padding:0 22px}
 </section>
 
 <section id="revUnderProcessScreen" class="hidden">
+ <div class="top-back-bar"><button type="button" class="back" id="revBackFromProcess">← Back</button></div>
  <div class="welcome">
   <div><div class="eyebrow" id="revProcEyebrow">Revenue Department · Under Process</div><h2 id="revProcHeading">Under Process Applications</h2><p>Track Not Submitted, Dealing Assistant, Patwari, Naib Tehsildar, Issuing Authority, and Reverted applications.</p></div>
   <div class="user-pill"><strong id="revProcTotalPill">0 FILES</strong><small>Under process files</small></div>
@@ -2782,10 +2879,11 @@ main{max-width:1200px;margin:30px auto;padding:0 22px}
    <tbody id="revProcTableBody"></tbody>
   </table>
  </div>
- <div class="bottom"><span>Revenue Department · Under Process</span><button type="button" class="back" id="revBackFromProcess">← Back</button></div>
+ <div class="bottom"><span>Revenue Department · Under Process</span></div>
 </section>
 
 <section id="revApprovedScreen" class="hidden">
+ <div class="top-back-bar"><button type="button" class="back" id="revBackFromApproved">← Back</button></div>
  <div class="welcome">
   <div><div class="eyebrow" id="revAppEyebrow">Revenue Department · Approved &amp; Issued</div><h2 id="revAppHeading">Approved and Issued</h2><p>View all approved and issued certificates, filter by Tehsil/Village, export Excel/PDF, and print CSC receipts.</p></div>
   <div class="user-pill"><strong id="revAppTotalPill">0 ISSUED</strong><small>Approved &amp; issued certificates</small></div>
@@ -2828,7 +2926,7 @@ main{max-width:1200px;margin:30px auto;padding:0 22px}
    <tbody id="revAppTableBody"></tbody>
   </table>
  </div>
- <div class="bottom"><span>Revenue Department · Approved &amp; Issued</span><button type="button" class="back" id="revBackFromApproved">← Back</button></div>
+ <div class="bottom"><span>Revenue Department · Approved &amp; Issued</span></div>
 </section>
 
 <div id="revSubmitModal" class="am-modal hidden" role="dialog" aria-modal="true">
@@ -2936,9 +3034,7 @@ function lcGet(){try{return JSON.parse(localStorage.getItem(lcStoreKey)||'[]')}c
 function lcSave(rows){localStorage.setItem(lcStoreKey,JSON.stringify(rows))}
 const LC_PORTAL_URL='https://portal.jkbocw.gov.in/LoginGuest.aspx';
 function lcRegNo(){return 'JK01170'+$('lcRegistrationNo').value.trim()}
-function lcShowPhotoPreview(src,name){const wrap=$('lcPhotoPreviewWrap');if(src){$('lcPhotoPreview').src=src;$('lcPhotoPreviewName').textContent=name||'Worker photograph';wrap.classList.remove('hidden')}else{ $('lcPhotoPreview').removeAttribute('src');$('lcPhotoPreviewName').textContent='No photograph selected';wrap.classList.add('hidden')}}
-$('lcPhotograph').addEventListener('change',()=>{const f=$('lcPhotograph').files[0];if(!f){lcShowPhotoPreview('','');return}if(!f.type.startsWith('image/')||f.size>1024*1024){$('lcFormMessage').textContent=!f.type.startsWith('image/')?'Please select a valid image file.':'Photograph size must be 1 MB or less.';$('lcFormMessage').style.display='block';$('lcPhotograph').value='';return}const reader=new FileReader();reader.onload=()=>lcShowPhotoPreview(reader.result,f.name);reader.onerror=()=>{ $('lcFormMessage').textContent='Could not preview photograph.';$('lcFormMessage').style.display='block'};reader.readAsDataURL(f)});
-$('lcRemovePhoto').addEventListener('click',()=>{$('lcPhotograph').value='';lcShowPhotoPreview('','')});
+function lcShowPhotoPreview(){}
 function lcToggleFields(){
  const st=$('lcApplicationStatus').value;
  $('lcProcessOptionWrap').classList.add('hidden');
@@ -2964,14 +3060,9 @@ function lcResetForm(){lcEditingId=null;$('labourNewEntryForm').reset();$('lcFil
 $('lcClearButton').addEventListener('click',lcResetForm);
 $('labourNewEntryForm').addEventListener('submit',async e=>{
  e.preventDefault();const status=$('lcApplicationStatus').value, opt=$('lcProcessOption').value;
- const photoFile=$('lcPhotograph').files[0];
- if(photoFile && !photoFile.type.startsWith('image/')){$('lcFormMessage').textContent='Please select a valid image file.';$('lcFormMessage').style.display='block';return}
- if(photoFile && photoFile.size>1024*1024){$('lcFormMessage').textContent='Photograph size must be 1 MB or less.';$('lcFormMessage').style.display='block';return}
- let photoData='';
- try{photoData=photoFile?await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error('Could not read photograph'));reader.readAsDataURL(photoFile)}):''}catch(err){$('lcFormMessage').textContent='Could not read photograph.';$('lcFormMessage').style.display='block';return}
  const received=$('lcReceivedFrom').value==='Other Cyber Cafe'?'Other Cyber Cafe - '+$('lcOtherCafe').value.trim():$('lcReceivedFrom').value;
  const existing=lcEditingId?lcGet().find(x=>x.id===lcEditingId):null;
- const rec={id:existing?existing.id:Date.now(),fileNo:(existing&&existing.fileNo)||$('lcFileNo').value.trim()||lcNextFileNo(),photograph:photoData||(existing?existing.photograph:''),photographName:photoFile?photoFile.name:(existing?existing.photographName:''),workerName:$('lcWorkerName').value.trim(),parentage:$('lcParentage').value.trim(),address:$('lcAddress').value.trim(),mobile:$('lcMobile').value.trim(),applicationNo:(existing&&existing.applicationNo)||'',submissionDate:(existing&&existing.submissionDate)||'',receivedFrom:received,applicationStatus:status,processOption:status==='Under Process'?(existing&&existing.applicationStatus==='Under Process'&&existing.processOption?existing.processOption:'Not Submitted'):'',revertedReason:status==='Under Process'&&existing&&existing.revertedReason?existing.revertedReason:'',registrationNo:status==='Approved'?lcRegNo():'',approvalDate:status==='Approved'?$('lcApprovalDate').value:'',paymentStatus:$('lcPaymentStatus').value,createdAt:existing?existing.createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
+ const rec={id:existing?existing.id:Date.now(),fileNo:(existing&&existing.fileNo)||$('lcFileNo').value.trim()||lcNextFileNo(),photograph:(existing?existing.photograph:''),photographName:(existing?existing.photographName:''),workerName:$('lcWorkerName').value.trim(),parentage:$('lcParentage').value.trim(),address:$('lcAddress').value.trim(),mobile:$('lcMobile').value.trim(),applicationNo:(existing&&existing.applicationNo)||'',submissionDate:(existing&&existing.submissionDate)||'',receivedFrom:received,applicationStatus:status,processOption:status==='Under Process'?(existing&&existing.applicationStatus==='Under Process'&&existing.processOption?existing.processOption:'Not Submitted'):'',revertedReason:status==='Under Process'&&existing&&existing.revertedReason?existing.revertedReason:'',registrationNo:status==='Approved'?lcRegNo():'',approvalDate:status==='Approved'?$('lcApprovalDate').value:'',paymentStatus:$('lcPaymentStatus').value,createdAt:existing?existing.createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
  const rows=lcGet();if(rec.applicationNo && rows.some(x=>x.applicationNo && x.applicationNo.toLowerCase()===rec.applicationNo.toLowerCase()&&x.id!==rec.id)){$('lcFormMessage').textContent='This Application No. already exists. Please check it.';$('lcFormMessage').style.display='block';return}
  try{if(existing){const idx=rows.findIndex(x=>x.id===rec.id);rows[idx]=rec}else rows.push(rec);lcSave(rows)}catch(err){$('lcFormMessage').textContent='Could not save entry. Browser storage may be full; try a smaller photograph.';$('lcFormMessage').style.display='block';return}
  const wasEdit=!!existing;
@@ -3016,7 +3107,7 @@ function lcRenderProcess(){
   if(tabCount)$(tabCount).textContent=total;
   $(stage.list).innerHTML=rows.length?rows.map((r,i)=>{const isSel=set.has(r.id);const revBtn=`<button type="button" class="mini-action delete" style="background:#fff5df;color:#98620b" data-lc-action="revert" data-id="${r.id}">Revert ↩</button>`;const actHtml=stage.name==='Not Submitted'?`<button type="button" class="mini-action receipt" data-lc-action="submit" data-id="${r.id}">Submit →</button>`:stage.name==='Reverted'?`<button type="button" class="mini-action receipt" data-lc-action="advance" data-next="at ALC Panel" data-id="${r.id}">Resubmit →</button>`:stage.name==='at ALC Panel'?`<button type="button" class="mini-action receipt" data-lc-action="advance" data-next="Pending at LI" data-id="${r.id}">Forwarded to LI →</button><button type="button" class="mini-action receipt" data-lc-action="advance" data-next="Pending at LO" data-id="${r.id}">Forwarded to LO →</button>${revBtn}`:(stage.name==='Pending at LI'||stage.name==='Pending at LO')?`<button type="button" class="mini-action receipt" data-lc-action="advance" data-next="Pending at ALC" data-id="${r.id}">Forwarded to ALC →</button>${revBtn}`:stage.name==='Pending at ALC'?`<button type="button" class="mini-action receipt" data-lc-action="approve" data-id="${r.id}">Approve ✓</button>${revBtn}`:'';const subDt=r.submissionDate?r.submissionDate:(r.createdAt?new Date(r.createdAt).toLocaleDateString('en-GB'):'—');return `<tr class="${isSel?'row-selected':''}">
    <td class="sel-col"><input type="checkbox" class="lc-row-cb" data-lc-key="${stage.key}" data-id="${r.id}"${isSel?' checked':''} aria-label="Select ${lcEsc(r.workerName)}"></td>
-   <td><strong>${i+1}</strong><div style="margin-top:4px"><span class="lc-data-code" style="font-size:11px">${lcEsc(r.fileNo||('CSC-HAF-NLC/'+(String(r.createdAt||'').slice(0,4)||new Date().getFullYear())+'/'+String(i+1).padStart(3,'0')))}</span></div></td><td>${lcPhoto(r)}</td><td><span class="lc-cell-primary">${lcEsc(r.workerName)}</span></td><td>${lcEsc(r.parentage||'—')}</td>
+   <td><strong>${i+1}</strong><div style="margin-top:4px"><span class="lc-data-code" style="font-size:11px">${lcEsc(r.fileNo||('CSC-HAF-NLC/'+(String(r.createdAt||'').slice(0,4)||new Date().getFullYear())+'/'+String(i+1).padStart(3,'0')))}</span></div></td><td><span class="lc-cell-primary">${lcEsc(r.workerName)}</span></td><td>${lcEsc(r.parentage||'—')}</td>
    <td class="address-cell">${lcEsc(r.address||'—')}</td><td><span class="lc-cell-primary">${lcEsc(r.mobile||'—')}</span></td><td><span class="lc-data-code">${lcEsc(r.applicationNo||'—')}</span></td><td><span class="lc-data-chip ${stage.name==='Reverted'?'status-reverted':stage.name==='Not Submitted'?'status-not-submitted':'status-pending'}">${lcEsc(lcNormStage(r.processOption)||stage.name)}</span></td>
    <td>${lcEsc(r.receivedFrom||'—')}</td><td><span class="lc-data-chip payment-${String(r.paymentStatus||'').toLowerCase()}">${lcEsc(r.paymentStatus||'—')}</span></td>
    <td><span class="lc-data-date">${lcEsc(subDt)}</span></td>
@@ -3028,12 +3119,12 @@ function lcRenderProcess(){
  });
 }
 function lcApprovedFiltered(){const q=$('lcApprovedSearch').value.trim().toLowerCase(),source=$('lcApprovedSource').value,payment=$('lcApprovedPayment').value,yr=$('lcApprovedYear').value,from=$('lcApprovedFrom').value,to=$('lcApprovedTo').value;return lcGet().filter(r=>r.applicationStatus==='Approved').filter(r=>{const hay=[r.fileNo,r.workerName,r.parentage,r.address,r.mobile,r.applicationNo,r.registrationNo,r.receivedFrom,r.paymentStatus].join(' ').toLowerCase(),srcOk=!source||(source==='Other Cyber Cafe'?String(r.receivedFrom||'').startsWith('Other Cyber Cafe'):r.receivedFrom===source),day=String(r.approvalDate||''),rYear=(r.fileNo&&r.fileNo.split('/')[1])||day.slice(0,4)||String(r.createdAt||'').slice(0,4);return(!q||hay.includes(q))&&srcOk&&(!payment||r.paymentStatus===payment)&&(!yr||rYear===yr)&&(!from||day>=from)&&(!to||day<=to)})}
-function lcRender(status){const rows=lcGet().filter(r=>r.applicationStatus===status),filtered=lcApprovedFiltered(),set=lcSelections.Approved;$('lcApprovedRows').innerHTML=filtered.length?filtered.map((r,i)=>{const isSel=set.has(r.id);return `<tr class="${isSel?'row-selected':''}"><td class="sel-col"><input type="checkbox" class="lc-row-cb" data-lc-key="Approved" data-id="${r.id}"${isSel?' checked':''} aria-label="Select ${lcEsc(r.workerName)}"></td><td><strong>${i+1}</strong><div style="margin-top:4px"><span class="lc-data-code" style="font-size:11px">${lcEsc(r.fileNo||('CSC-HAF-NLC/'+(String(r.createdAt||'').slice(0,4)||new Date().getFullYear())+'/'+String(i+1).padStart(3,'0')))}</span></div></td><td>${lcPhoto(r)}</td><td><span class="lc-cell-primary">${lcEsc(r.workerName)}</span></td><td>${lcEsc(r.parentage)}</td><td style="white-space:normal;min-width:180px">${lcEsc(r.address)}</td><td>${lcEsc(r.mobile)}</td><td><span class="lc-data-code">${lcEsc(r.applicationNo)}</span></td><td><span class="lc-data-chip status-approved">Approved</span></td><td><span class="lc-data-code">${lcEsc(r.registrationNo)}</span></td><td><span class="lc-data-date">${lcEsc(r.approvalDate)}</span></td><td>${lcEsc(r.receivedFrom)}</td><td><span class="lc-data-chip payment-${String(r.paymentStatus||'').toLowerCase()}">${lcEsc(r.paymentStatus)}</span></td><td><div class="row-actions"><button type="button" class="mini-action edit" data-lc-approved-action="edit" data-id="${r.id}">Edit</button><button type="button" class="mini-action delete" data-lc-approved-action="delete" data-id="${r.id}">Delete</button></div></td></tr>`}).join(''):'<tr><td colspan="14" class="lc-table-empty">No approved applications found. Approved entries will appear here automatically.</td></tr>';$('lcApprovedSummary').textContent=`Showing ${filtered.length} of ${rows.length} approved applications.`;syncLcSelectionUI('Approved',filtered.map(r=>r.id))}
+function lcRender(status){const rows=lcGet().filter(r=>r.applicationStatus===status),filtered=lcApprovedFiltered(),set=lcSelections.Approved;$('lcApprovedRows').innerHTML=filtered.length?filtered.map((r,i)=>{const isSel=set.has(r.id);return `<tr class="${isSel?'row-selected':''}"><td class="sel-col"><input type="checkbox" class="lc-row-cb" data-lc-key="Approved" data-id="${r.id}"${isSel?' checked':''} aria-label="Select ${lcEsc(r.workerName)}"></td><td><strong>${i+1}</strong><div style="margin-top:4px"><span class="lc-data-code" style="font-size:11px">${lcEsc(r.fileNo||('CSC-HAF-NLC/'+(String(r.createdAt||'').slice(0,4)||new Date().getFullYear())+'/'+String(i+1).padStart(3,'0')))}</span></div></td><td><span class="lc-cell-primary">${lcEsc(r.workerName)}</span></td><td>${lcEsc(r.parentage)}</td><td style="white-space:normal;min-width:180px">${lcEsc(r.address)}</td><td>${lcEsc(r.mobile)}</td><td><span class="lc-data-code">${lcEsc(r.applicationNo)}</span></td><td><span class="lc-data-chip status-approved">Approved</span></td><td><span class="lc-data-code">${lcEsc(r.registrationNo)}</span></td><td><span class="lc-data-date">${lcEsc(r.approvalDate)}</span></td><td>${lcEsc(r.receivedFrom)}</td><td><span class="lc-data-chip payment-${String(r.paymentStatus||'').toLowerCase()}">${lcEsc(r.paymentStatus)}</span></td><td><div class="row-actions"><button type="button" class="mini-action edit" data-lc-approved-action="edit" data-id="${r.id}">Edit</button><button type="button" class="mini-action delete" data-lc-approved-action="delete" data-id="${r.id}">Delete</button></div></td></tr>`}).join(''):'<tr><td colspan="14" class="lc-table-empty">No approved applications found. Approved entries will appear here automatically.</td></tr>';$('lcApprovedSummary').textContent=`Showing ${filtered.length} of ${rows.length} approved applications.`;syncLcSelectionUI('Approved',filtered.map(r=>r.id))}
 function lcApprovedExportData(){return lcApprovedFiltered().map((r,i)=>({'S.No.':i+1,'Worker Name':r.workerName,'Parentage':r.parentage,'Full Address':r.address,'Mobile Number':r.mobile,'Application No.':r.applicationNo,'Application Status':r.applicationStatus||'Approved','Registration No.':r.registrationNo,'Date of Approval':r.approvalDate,'Received From':r.receivedFrom,'Payment Status':r.paymentStatus,'Entry Date':r.createdAt?new Date(r.createdAt).toLocaleDateString('en-GB'):'','Last Updated':r.updatedAt?new Date(r.updatedAt).toLocaleDateString('en-GB'):'','Photograph File':r.photographName||(r.photograph?'Uploaded':'Not uploaded')}))}
 function lcDownloadCsv(data,name){const keys=Object.keys(data[0]),csv=[keys.join(','),...data.map(o=>keys.map(k=>'"'+String(o[k]??'').replace(/"/g,'""')+'"').join(','))].join('\r\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=name+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
-$('lcApprovedRows').addEventListener('click',e=>{const btn=e.target.closest('[data-lc-approved-action]');if(!btn)return;const id=Number(btn.dataset.id),rows=lcGet(),r=rows.find(x=>x.id===id);if(!r)return;if(btn.dataset.lcApprovedAction==='delete'){if(!confirm('Delete this approved labour card record? This action cannot be undone.'))return;lcSave(rows.filter(x=>x.id!==id));lcRender('Approved');return}if(btn.dataset.lcApprovedAction==='edit'){lcEditingId=id;$('lcFileNo').value=r.fileNo||lcNextFileNo();$('lcWorkerName').value=r.workerName||'';$('lcParentage').value=r.parentage||'';$('lcAddress').value=r.address||'';$('lcMobile').value=r.mobile||'';const recFrom=String(r.receivedFrom||'');if(recFrom.startsWith('Other Cyber Cafe')){$('lcReceivedFrom').value='Other Cyber Cafe';$('lcOtherCafeWrap').classList.remove('hidden');$('lcOtherCafe').value=recFrom.replace(/^Other Cyber Cafe\s*-\s*/,'')}else{$('lcReceivedFrom').value=recFrom;$('lcOtherCafeWrap').classList.add('hidden')}$('lcApplicationStatus').value='Approved';$('lcProcessOption').value='';$('lcRevertedReason').value='';$('lcRegistrationNo').value=String(r.registrationNo||'').replace(/^JK01170/i,'');$('lcApprovalDate').value=r.approvalDate||'';$('lcPaymentStatus').value=r.paymentStatus||'';$('lcPhotograph').value='';lcShowPhotoPreview(r.photograph||'',r.photographName||'Existing worker photograph');lcToggleFields();$('lcSaveButton').textContent='Update Entry';$('lcFormMessage').textContent='Editing approved record. Leave photograph empty to keep the current photograph.';$('lcFormMessage').style.display='block';show('labourEntryScreen')}});
+$('lcApprovedRows').addEventListener('click',e=>{const btn=e.target.closest('[data-lc-approved-action]');if(!btn)return;const id=Number(btn.dataset.id),rows=lcGet(),r=rows.find(x=>x.id===id);if(!r)return;if(btn.dataset.lcApprovedAction==='delete'){if(!confirm('Delete this approved labour card record? This action cannot be undone.'))return;lcSave(rows.filter(x=>x.id!==id));lcRender('Approved');return}if(btn.dataset.lcApprovedAction==='edit'){lcEditingId=id;$('lcFileNo').value=r.fileNo||lcNextFileNo();$('lcWorkerName').value=r.workerName||'';$('lcParentage').value=r.parentage||'';$('lcAddress').value=r.address||'';$('lcMobile').value=r.mobile||'';const recFrom=String(r.receivedFrom||'');if(recFrom.startsWith('Other Cyber Cafe')){$('lcReceivedFrom').value='Other Cyber Cafe';$('lcOtherCafeWrap').classList.remove('hidden');$('lcOtherCafe').value=recFrom.replace(/^Other Cyber Cafe\s*-\s*/,'')}else{$('lcReceivedFrom').value=recFrom;$('lcOtherCafeWrap').classList.add('hidden')}$('lcApplicationStatus').value='Approved';$('lcProcessOption').value='';$('lcRevertedReason').value='';$('lcRegistrationNo').value=String(r.registrationNo||'').replace(/^JK01170/i,'');$('lcApprovalDate').value=r.approvalDate||'';$('lcPaymentStatus').value=r.paymentStatus||'';lcShowPhotoPreview(r.photograph||'',r.photographName||'Existing worker photograph');lcToggleFields();$('lcSaveButton').textContent='Update Entry';$('lcFormMessage').textContent='Editing approved record. Leave photograph empty to keep the current photograph.';$('lcFormMessage').style.display='block';show('labourEntryScreen')}});
 $('lcApprovedExcel').addEventListener('click',()=>{const data=lcApprovedExportData();if(!data.length){alert('No approved records to export with the current filters.');return}if(window.XLSX){const ws=XLSX.utils.json_to_sheet(data),wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Approved Cards');XLSX.writeFile(wb,'Labour_Approved_Cards.xlsx')}else lcDownloadCsv(data,'Labour_Approved_Cards')});
-$('lcApprovedPdf').addEventListener('click',()=>{const rows=lcApprovedFiltered();if(!rows.length){alert('No approved records to export with the current filters.');return}const w=window.open('','_blank');if(!w){alert('Please allow pop-ups to export PDF.');return}const body=rows.map((r,i)=>`<tr><td>${i+1}</td><td>${r.photograph?`<img src="${r.photograph}" style="width:38px;height:38px;object-fit:cover">`:'No Photo'}</td><td>${lcEsc(r.workerName)}</td><td>${lcEsc(r.parentage)}</td><td>${lcEsc(r.address)}</td><td>${lcEsc(r.mobile)}</td><td><span class="lc-data-code">${lcEsc(r.applicationNo)}</span></td><td><span class="lc-data-chip status-approved">Approved</span></td><td><span class="lc-data-code">${lcEsc(r.registrationNo)}</span></td><td><span class="lc-data-date">${lcEsc(r.approvalDate)}</span></td><td>${lcEsc(r.receivedFrom)}</td><td>${lcEsc(r.paymentStatus)}</td></tr>`).join('');w.document.write(`<!doctype html><html><head><title>Approved Labour Cards</title><style>body{font-family:Arial;padding:18px;color:#17243a}h2{margin:0 0 6px}p{margin:0 0 16px;color:#64748b;font-size:12px}table{width:100%;border-collapse:collapse;font-size:9px}th,td{border:1px solid #cbd5e1;padding:5px;text-align:left;vertical-align:middle}th{background:#eef2f7}img{border-radius:4px}@page{size:landscape;margin:10mm}
+$('lcApprovedPdf').addEventListener('click',()=>{const rows=lcApprovedFiltered();if(!rows.length){alert('No approved records to export with the current filters.');return}const w=window.open('','_blank');if(!w){alert('Please allow pop-ups to export PDF.');return}const body=rows.map((r,i)=>`<tr><td>${i+1}</td><td>${lcEsc(r.workerName)}</td><td>${lcEsc(r.parentage)}</td><td>${lcEsc(r.address)}</td><td>${lcEsc(r.mobile)}</td><td><span class="lc-data-code">${lcEsc(r.applicationNo)}</span></td><td><span class="lc-data-chip status-approved">Approved</span></td><td><span class="lc-data-code">${lcEsc(r.registrationNo)}</span></td><td><span class="lc-data-date">${lcEsc(r.approvalDate)}</span></td><td>${lcEsc(r.receivedFrom)}</td><td>${lcEsc(r.paymentStatus)}</td></tr>`).join('');w.document.write(`<!doctype html><html><head><title>Approved Labour Cards</title><style>body{font-family:Arial;padding:18px;color:#17243a}h2{margin:0 0 6px}p{margin:0 0 16px;color:#64748b;font-size:12px}table{width:100%;border-collapse:collapse;font-size:9px}th,td{border:1px solid #cbd5e1;padding:5px;text-align:left;vertical-align:middle}th{background:#eef2f7}img{border-radius:4px}@page{size:landscape;margin:10mm}
 /* Renewal Labour Cards: same premium data presentation as New Labour Cards */
 #renewalUnderProcessScreen .rl-data-table,#renewalRenewedScreen .rl-data-table{font-family:Inter,Arial,sans-serif;font-size:12px;color:#26364d;letter-spacing:.08px;width:max-content;min-width:100%;table-layout:auto;border-collapse:collapse}
 #renewalUnderProcessScreen .rl-data-table th,#renewalRenewedScreen .rl-data-table th{font-size:10px;text-transform:uppercase;letter-spacing:.045em;color:#52647c;background:linear-gradient(180deg,#f5f8fc,#eaf0f7);padding:10px 8px;border-bottom:1px solid #d9e3ef;white-space:nowrap}
@@ -3051,14 +3142,14 @@ $('lcApprovedPdf').addEventListener('click',()=>{const rows=lcApprovedFiltered()
 #renewalUnderProcessScreen .lc-stage-tab.active{box-shadow:0 5px 15px #183b6526}
 @media(max-width:650px){#renewalUnderProcessScreen .rl-data-table td,#renewalRenewedScreen .rl-data-table td{padding:10px 9px}}
 
-</style></head><body><h2>New Labour Cards – Approved Cards</h2><p>Exported on ${new Date().toLocaleDateString('en-GB')} · ${rows.length} records</p><table><thead><tr><th>S.No.</th><th>Photograph</th><th>Worker Name</th><th>Parentage</th><th>Address</th><th>Mobile</th><th>Application No.</th><th>Application Status</th><th>Registration No.</th><th>Approval Date</th><th>Received From</th><th>Payment Status</th></tr></thead><tbody>${body}</tbody></table><script>window.onload=()=>window.print()<\/script>
+</style></head><body><h2>New Labour Cards – Approved Cards</h2><p>Exported on ${new Date().toLocaleDateString('en-GB')} · ${rows.length} records</p><table><thead><tr><th>S.No.</th><th>Worker Name</th><th>Parentage</th><th>Address</th><th>Mobile</th><th>Application No.</th><th>Application Status</th><th>Registration No.</th><th>Approval Date</th><th>Received From</th><th>Payment Status</th></tr></thead><tbody>${body}</tbody></table><script>window.onload=()=>window.print()<\/script>
 </body></html>`);w.document.close()});
 function lcActivateProcessStage(name){const stageName=name||'Not Submitted';lcActiveProcessOption=stageName;document.querySelectorAll('[data-lc-stage]').forEach(t=>t.classList.toggle('active',t.dataset.lcStage===stageName));document.querySelectorAll('.lc-process-column').forEach(col=>col.classList.add('hidden'));const clsMap={'Not Submitted':'.notsubmitted-column','Reverted':'.reverted-column','at ALC Panel':'.atalcpanel-column','Pending at LI':'.pendingli-column','Pending at LO':'.pendinglo-column','Pending at ALC':'.pendingalc-column'};const el=document.querySelector(clsMap[stageName]||'.notsubmitted-column');if(el)el.classList.remove('hidden')}
 document.querySelectorAll('[data-lc-stage]').forEach(tab=>tab.addEventListener('click',()=>lcActivateProcessStage(tab.dataset.lcStage)));
 lcProcessStages.forEach(stage=>{[stage.search,stage.source,stage.payment,stage.from,stage.to].forEach(id=>$(id).addEventListener(id===stage.search?'input':'change',lcRenderProcess))});
 document.querySelectorAll('[data-lc-clear]').forEach(b=>b.addEventListener('click',()=>{const st=lcProcessStages.find(x=>x.name===b.dataset.lcClear);[st.search,st.source,st.payment,st.from,st.to].forEach(id=>$(id).value='');lcRenderProcess()}));
 document.querySelectorAll('[data-lc-excel]').forEach(b=>b.addEventListener('click',()=>{const st=lcProcessStages.find(x=>x.name===b.dataset.lcExcel),data=lcProcessExport(st);if(!data.length){alert('No records to export in this column.');return}if(window.XLSX){const ws=XLSX.utils.json_to_sheet(data),wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,st.name.slice(0,31));XLSX.writeFile(wb,'Labour_'+st.key+'.xlsx')}else lcDownloadCsv(data,'Labour_'+st.key)}));
-document.querySelectorAll('[data-lc-pdf]').forEach(b=>b.addEventListener('click',()=>{const st=lcProcessStages.find(x=>x.name===b.dataset.lcPdf),rows=lcProcessFilteredFor(st);if(!rows.length){alert('No records to export in this column.');return}const w=window.open('','_blank');if(!w){alert('Please allow pop-ups to export PDF.');return}const body=rows.map((r,i)=>`<tr><td>${i+1}</td><td>${r.photograph?`<img src="${r.photograph}" style="width:38px;height:38px;object-fit:cover">`:'No Photo'}</td><td>${lcEsc(r.workerName)}</td><td>${lcEsc(r.parentage)}</td><td>${lcEsc(r.address)}</td><td>${lcEsc(r.mobile)}</td><td>${lcEsc(r.applicationNo)}</td><td>${lcEsc(r.processOption||st.name)}</td><td>${lcEsc(r.receivedFrom)}</td>${st.name==='Reverted'?`<td>${lcEsc(r.revertedReason||'—')}</td>`:''}<td>${lcEsc(r.paymentStatus)}</td></tr>`).join('');w.document.write(`<!doctype html><html><head><title>${lcEsc(st.name)}</title><style>body{font-family:Arial;padding:18px}table{width:100%;border-collapse:collapse;font-size:9px}th,td{border:1px solid #ccd5e1;padding:5px;text-align:left}th{background:#eef2f7}@page{size:landscape;margin:10mm}
+document.querySelectorAll('[data-lc-pdf]').forEach(b=>b.addEventListener('click',()=>{const st=lcProcessStages.find(x=>x.name===b.dataset.lcPdf),rows=lcProcessFilteredFor(st);if(!rows.length){alert('No records to export in this column.');return}const w=window.open('','_blank');if(!w){alert('Please allow pop-ups to export PDF.');return}const body=rows.map((r,i)=>`<tr><td>${i+1}</td><td>${lcEsc(r.workerName)}</td><td>${lcEsc(r.parentage)}</td><td>${lcEsc(r.address)}</td><td>${lcEsc(r.mobile)}</td><td>${lcEsc(r.applicationNo)}</td><td>${lcEsc(r.processOption||st.name)}</td><td>${lcEsc(r.receivedFrom)}</td>${st.name==='Reverted'?`<td>${lcEsc(r.revertedReason||'—')}</td>`:''}<td>${lcEsc(r.paymentStatus)}</td></tr>`).join('');w.document.write(`<!doctype html><html><head><title>${lcEsc(st.name)}</title><style>body{font-family:Arial;padding:18px}table{width:100%;border-collapse:collapse;font-size:9px}th,td{border:1px solid #ccd5e1;padding:5px;text-align:left}th{background:#eef2f7}@page{size:landscape;margin:10mm}
 /* Renewal Labour Cards: same premium data presentation as New Labour Cards */
 #renewalUnderProcessScreen .rl-data-table,#renewalRenewedScreen .rl-data-table{font-family:Inter,Arial,sans-serif;font-size:12px;color:#26364d;letter-spacing:.08px;width:max-content;min-width:100%;table-layout:auto;border-collapse:collapse}
 #renewalUnderProcessScreen .rl-data-table th,#renewalRenewedScreen .rl-data-table th{font-size:10px;text-transform:uppercase;letter-spacing:.045em;color:#52647c;background:linear-gradient(180deg,#f5f8fc,#eaf0f7);padding:10px 8px;border-bottom:1px solid #d9e3ef;white-space:nowrap}
@@ -3076,8 +3167,8 @@ document.querySelectorAll('[data-lc-pdf]').forEach(b=>b.addEventListener('click'
 #renewalUnderProcessScreen .lc-stage-tab.active{box-shadow:0 5px 15px #183b6526}
 @media(max-width:650px){#renewalUnderProcessScreen .rl-data-table td,#renewalRenewedScreen .rl-data-table td{padding:10px 9px}}
 
-</style></head><body><h2>New Labour Cards – ${lcEsc(st.name)}</h2><p>Exported ${new Date().toLocaleDateString('en-GB')} · ${rows.length} records</p><table><thead><tr><th>S.No.</th><th>Photo</th><th>Worker</th><th>Parentage</th><th>Address</th><th>Mobile</th><th>Application No.</th><th>Application Status</th><th>Received From</th>${st.name==='Reverted'?'<th>Reverted Reason</th>':''}<th>Payment</th></tr></thead><tbody>${body}</tbody></table><script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close()}));
-document.querySelector('.lc-process-board').addEventListener('click',e=>{const btn=e.target.closest('[data-lc-action]');if(!btn)return;const id=Number(btn.dataset.id),rows=lcGet(),r=rows.find(x=>x.id===id);if(!r)return;if(btn.dataset.lcAction==='delete'){if(!confirm('Delete this labour card application? This action cannot be undone.'))return;lcSave(rows.filter(x=>x.id!==id));lcRenderProcess();return}if(btn.dataset.lcAction==='submit'){window.open(LC_PORTAL_URL,'_blank','noopener');window.lcPendingSubmitId=id;$('lcSubmitInfo').innerHTML=`<strong>${lcEsc(r.fileNo||'')}</strong> · ${lcEsc(r.workerName)}<div style="margin-top:6px"><a href="${LC_PORTAL_URL}" target="_blank" rel="noopener" style="color:#12447e;font-weight:700">Open JKBOCW Portal ↗</a></div>`;$('lcSubmitAppSuffix').value=String(r.applicationNo||'').replace(/^APPN(?:170)?/i,'');$('lcSubmitDate').value=r.submissionDate||new Date().toISOString().slice(0,10);$('lcSubmitModal').classList.remove('hidden');$('lcSubmitAppSuffix').focus();return}if(btn.dataset.lcAction==='advance'){r.processOption=btn.dataset.next||'at ALC Panel';r.applicationStatus='Under Process';r.updatedAt=new Date().toISOString();lcSave(rows);lcRenderProcess();return}if(btn.dataset.lcAction==='revert'){window.lcPendingRevertId=id;$('lcRevertInfo').textContent=`${r.workerName} (${r.applicationNo})`;$('lcRevertReasonInput').value=r.revertedReason||'';$('lcRevertModal').classList.remove('hidden');$('lcRevertReasonInput').focus();return}if(btn.dataset.lcAction==='approve'){window.lcPendingApproveId=id;$('lcApproveInfo').textContent=`${r.workerName} (${r.applicationNo})`;$('lcApproveRegSuffix').value=String(r.registrationNo||'').replace(/^JK01170/i,'');$('lcApproveDate').value=r.approvalDate||new Date().toISOString().slice(0,10);$('lcApproveModal').classList.remove('hidden');$('lcApproveRegSuffix').focus();return}if(btn.dataset.lcAction==='edit'){lcEditingId=id;$('lcWorkerName').value=r.workerName||'';$('lcParentage').value=r.parentage||'';$('lcAddress').value=r.address||'';$('lcMobile').value=r.mobile||'';const recFrom=String(r.receivedFrom||'');if(recFrom.startsWith('Other Cyber Cafe')){$('lcReceivedFrom').value='Other Cyber Cafe';$('lcOtherCafeWrap').classList.remove('hidden');$('lcOtherCafe').value=recFrom.replace(/^Other Cyber Cafe\s*-\s*/,'')}else{$('lcReceivedFrom').value=recFrom;$('lcOtherCafeWrap').classList.add('hidden')}$('lcApplicationStatus').value=r.applicationStatus;$('lcProcessOption').value=r.processOption||'';$('lcRevertedReason').value=r.revertedReason||'';$('lcRegistrationNo').value=String(r.registrationNo||'').replace(/^JK01170/i,'');$('lcApprovalDate').value=r.approvalDate||'';$('lcPaymentStatus').value=r.paymentStatus||'';$('lcPhotograph').value='';lcShowPhotoPreview(r.photograph||'',r.photographName||'Existing worker photograph');lcToggleFields();$('lcSaveButton').textContent='Update Entry';$('lcFormMessage').textContent='Editing existing application. Leave photograph empty to keep the current photograph.';$('lcFormMessage').style.display='block';show('labourEntryScreen')}});
+</style></head><body><h2>New Labour Cards – ${lcEsc(st.name)}</h2><p>Exported ${new Date().toLocaleDateString('en-GB')} · ${rows.length} records</p><table><thead><tr><th>S.No.</th><th>Worker</th><th>Parentage</th><th>Address</th><th>Mobile</th><th>Application No.</th><th>Application Status</th><th>Received From</th>${st.name==='Reverted'?'<th>Reverted Reason</th>':''}<th>Payment</th></tr></thead><tbody>${body}</tbody></table><script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close()}));
+document.querySelector('.lc-process-board').addEventListener('click',e=>{const btn=e.target.closest('[data-lc-action]');if(!btn)return;const id=Number(btn.dataset.id),rows=lcGet(),r=rows.find(x=>x.id===id);if(!r)return;if(btn.dataset.lcAction==='delete'){if(!confirm('Delete this labour card application? This action cannot be undone.'))return;lcSave(rows.filter(x=>x.id!==id));lcRenderProcess();return}if(btn.dataset.lcAction==='submit'){window.open(LC_PORTAL_URL,'_blank','noopener');window.lcPendingSubmitId=id;$('lcSubmitInfo').innerHTML=`<strong>${lcEsc(r.fileNo||'')}</strong> · ${lcEsc(r.workerName)}<div style="margin-top:6px"><a href="${LC_PORTAL_URL}" target="_blank" rel="noopener" style="color:#12447e;font-weight:700">Open JKBOCW Portal ↗</a></div>`;$('lcSubmitAppSuffix').value=String(r.applicationNo||'').replace(/^APPN(?:170)?/i,'');$('lcSubmitDate').value=r.submissionDate||new Date().toISOString().slice(0,10);$('lcSubmitModal').classList.remove('hidden');$('lcSubmitAppSuffix').focus();return}if(btn.dataset.lcAction==='advance'){r.processOption=btn.dataset.next||'at ALC Panel';r.applicationStatus='Under Process';r.updatedAt=new Date().toISOString();lcSave(rows);lcRenderProcess();return}if(btn.dataset.lcAction==='revert'){window.lcPendingRevertId=id;$('lcRevertInfo').textContent=`${r.workerName} (${r.applicationNo})`;$('lcRevertReasonInput').value=r.revertedReason||'';$('lcRevertModal').classList.remove('hidden');$('lcRevertReasonInput').focus();return}if(btn.dataset.lcAction==='approve'){window.lcPendingApproveId=id;$('lcApproveInfo').textContent=`${r.workerName} (${r.applicationNo})`;$('lcApproveRegSuffix').value=String(r.registrationNo||'').replace(/^JK01170/i,'');$('lcApproveDate').value=r.approvalDate||new Date().toISOString().slice(0,10);$('lcApproveModal').classList.remove('hidden');$('lcApproveRegSuffix').focus();return}if(btn.dataset.lcAction==='edit'){lcEditingId=id;$('lcWorkerName').value=r.workerName||'';$('lcParentage').value=r.parentage||'';$('lcAddress').value=r.address||'';$('lcMobile').value=r.mobile||'';const recFrom=String(r.receivedFrom||'');if(recFrom.startsWith('Other Cyber Cafe')){$('lcReceivedFrom').value='Other Cyber Cafe';$('lcOtherCafeWrap').classList.remove('hidden');$('lcOtherCafe').value=recFrom.replace(/^Other Cyber Cafe\s*-\s*/,'')}else{$('lcReceivedFrom').value=recFrom;$('lcOtherCafeWrap').classList.add('hidden')}$('lcApplicationStatus').value=r.applicationStatus;$('lcProcessOption').value=r.processOption||'';$('lcRevertedReason').value=r.revertedReason||'';$('lcRegistrationNo').value=String(r.registrationNo||'').replace(/^JK01170/i,'');$('lcApprovalDate').value=r.approvalDate||'';$('lcPaymentStatus').value=r.paymentStatus||'';lcShowPhotoPreview(r.photograph||'',r.photographName||'Existing worker photograph');lcToggleFields();$('lcSaveButton').textContent='Update Entry';$('lcFormMessage').textContent='Editing existing application. Leave photograph empty to keep the current photograph.';$('lcFormMessage').style.display='block';show('labourEntryScreen')}});
 ['lcApprovedSearch','lcApprovedSource','lcApprovedPayment','lcApprovedFrom','lcApprovedTo'].forEach(id=>$(id).addEventListener(id==='lcApprovedSearch'?'input':'change',()=>lcRender('Approved')));
 $('lcApprovedClear').addEventListener('click',()=>{['lcApprovedSearch','lcApprovedSource','lcApprovedPayment','lcApprovedFrom','lcApprovedTo'].forEach(id=>$(id).value='');lcRender('Approved')});
 
@@ -3141,24 +3232,22 @@ $('lcApprovedDeleteSelected').addEventListener('click',()=>{
  function syncUpto(){if($r('rlStatus').value==='Renewed'){const auto=calcUpto($r('rlRenewalFrom').value,$r('rlYears').value);if(auto)$r('rlRenewalUpto').value=auto}}
  function toggle(){const renewed=$r('rlStatus').value==='Renewed';$r('rlRenewalUptoWrap').classList.toggle('hidden',!renewed);$r('rlProcessOptionWrap').classList.add('hidden');$r('rlRenewalUpto').required=renewed;$r('rlProcessOption').required=false;if(renewed)syncUpto();else $r('rlRenewalUpto').value=''}
  function fee(){const y=Number($r('rlYears').value);$r('rlFee').value=y?y*120:''}
- function preview(src,name){const wrap=$r('rlPhotoWrap');if(src){$r('rlPhotoPreview').src=src;$r('rlPhotoName').textContent=name||'Worker photograph';wrap.classList.remove('hidden')}else{$r('rlPhotoPreview').removeAttribute('src');$r('rlPhotoName').textContent='No photograph selected';wrap.classList.add('hidden')}}
- $r('rlPhoto').addEventListener('change',()=>{const f=$r('rlPhoto').files[0];if(!f)return;if(!f.type.startsWith('image/')||f.size>1048576){alert(!f.type.startsWith('image/')?'Please select a valid image.':'Photograph must be 1 MB or less.');$r('rlPhoto').value='';return}const rd=new FileReader();rd.onload=()=>{photoData=rd.result;preview(photoData,f.name)};rd.readAsDataURL(f)});
- $r('rlRemovePhoto').addEventListener('click',()=>{photoData='';$r('rlPhoto').value='';preview('','')});
+ function preview(){}
  $r('rlReceivedFrom').addEventListener('change',()=>{$r('rlOtherCafeWrap').classList.toggle('hidden',$r('rlReceivedFrom').value!=='Other Cyber Cafe');$r('rlOtherCafe').required=$r('rlReceivedFrom').value==='Other Cyber Cafe';if($r('rlReceivedFrom').value!=='Other Cyber Cafe')$r('rlOtherCafe').value=''});
  $r('rlStatus').addEventListener('change',toggle);$r('rlYears').addEventListener('change',()=>{fee();syncUpto()});$r('rlRenewalFrom').addEventListener('change',syncUpto);
  function rlNextFileNo(){const y=new Date().getFullYear(),p=`CSC-HAF-RLC/${y}/`;let m=0;get().forEach(r=>{const f=String(r.fileNo||'');if(f.startsWith(p)){const n=parseInt(f.slice(p.length),10)||0;if(n>m)m=n}});return p+String(m+1).padStart(3,'0')}
 function reset(){editing=null;photoData='';$r('rlEntryForm').reset();$r('rlFileNo').value=rlNextFileNo();$r('rlSave').textContent='Save Entry';$r('rlFormHeading').textContent='Add New Entry';$r('rlMessage').style.display='none';$r('rlOtherCafeWrap').classList.add('hidden');preview('','');fee();toggle()}
  function openEdit(r){editing=r.id;$r('rlFileNo').value=r.fileNo||rlNextFileNo();$r('rlWorkerName').value=r.workerName||'';$r('rlParentage').value=r.parentage||'';$r('rlAddress').value=r.address||'';$r('rlRegistration').value=String(r.registration||'').replace(/^JK01170/i,'');$r('rlMobile').value=r.mobile||'';$r('rlRenewalFrom').value=r.renewalFrom||'';$r('rlYears').value=String(r.years||'');fee();let source=r.receivedFrom||'';if(source.startsWith('Other Cyber Cafe - ')){$r('rlReceivedFrom').value='Other Cyber Cafe';$r('rlOtherCafeWrap').classList.remove('hidden');$r('rlOtherCafe').value=source.slice(19)}else{$r('rlReceivedFrom').value=source;$r('rlOtherCafeWrap').classList.add('hidden')}$r('rlStatus').value=r.status||'';toggle();$r('rlProcessOption').value=r.processOption||'';$r('rlRenewalUpto').value=r.renewalUpto||'';$r('rlPayment').value=r.payment||'';photoData=r.photo||'';preview(photoData,r.photoName||'Existing worker photograph');$r('rlSave').textContent='Update Entry';$r('rlFormHeading').textContent='Update Renewal Entry';$r('rlMessage').style.display='none';show('renewalEntryScreen')}
- $r('rlEntryForm').addEventListener('submit',e=>{e.preventDefault();const status=$r('rlStatus').value,years=Number($r('rlYears').value),mobile=$r('rlMobile').value.trim(),reg=$r('rlRegistration').value.trim();if(!/^[0-9]{10}$/.test(mobile)){msg('Please enter a valid 10-digit registered mobile number.');return}if(!years||years<1||years>12){msg('Please select renewal years from 1 to 12.');return}if(status==='Renewed'&&!$r('rlRenewalUpto').value){msg('Please select Renewal Upto date.');return}if(!reg){msg('Please enter the registration number after JK01170.');return}const source=$r('rlReceivedFrom').value==='Other Cyber Cafe'?'Other Cyber Cafe - '+$r('rlOtherCafe').value.trim():$r('rlReceivedFrom').value;if(!source||source==='Other Cyber Cafe - '){msg('Please select or enter Received From.');return}const old=get().find(x=>x.id===editing);const row={id:editing||Date.now(),fileNo:(old&&old.fileNo)||$r('rlFileNo').value.trim()||rlNextFileNo(),workerName:$r('rlWorkerName').value.trim(),parentage:$r('rlParentage').value.trim(),address:$r('rlAddress').value.trim(),registration:'JK01170'+reg,mobile,renewalFrom:$r('rlRenewalFrom').value,years,fee:years*120,receivedFrom:source,status,processOption:status==='Under Process'?(old&&old.status==='Under Process'&&old.processOption?old.processOption:'Not Submitted'):'',renewalUpto:status==='Renewed'?($r('rlRenewalUpto').value||calcUpto($r('rlRenewalFrom').value,years)):'',payment:$r('rlPayment').value,photo:photoData||old?.photo||'',photoName:$r('rlPhoto').files[0]?.name||old?.photoName||'',createdAt:old?.createdAt||new Date().toISOString(),updatedAt:new Date().toISOString()};const rows=get();if(!editing&&rows.some(x=>String(x.registration).toLowerCase()===row.registration.toLowerCase())){msg('This registration number already exists. Please check the record.');return}const wasEdit=!!editing;const next=wasEdit?rows.map(x=>x.id===editing?row:x):[row,...rows];save(next);reset();savedMessage(wasEdit);setTimeout(()=>{$r('rlMessage').style.display='none';$r('rlMessage').classList.remove('rl-success')},3500)});
+ $r('rlEntryForm').addEventListener('submit',e=>{e.preventDefault();const status=$r('rlStatus').value,years=Number($r('rlYears').value),mobile=$r('rlMobile').value.trim(),reg=$r('rlRegistration').value.trim();if(!/^[0-9]{10}$/.test(mobile)){msg('Please enter a valid 10-digit registered mobile number.');return}if(!years||years<1||years>12){msg('Please select renewal years from 1 to 12.');return}if(status==='Renewed'&&!$r('rlRenewalUpto').value){msg('Please select Renewal Upto date.');return}if(!reg){msg('Please enter the registration number after JK01170.');return}const source=$r('rlReceivedFrom').value==='Other Cyber Cafe'?'Other Cyber Cafe - '+$r('rlOtherCafe').value.trim():$r('rlReceivedFrom').value;if(!source||source==='Other Cyber Cafe - '){msg('Please select or enter Received From.');return}const old=get().find(x=>x.id===editing);const row={id:editing||Date.now(),fileNo:(old&&old.fileNo)||$r('rlFileNo').value.trim()||rlNextFileNo(),workerName:$r('rlWorkerName').value.trim(),parentage:$r('rlParentage').value.trim(),address:$r('rlAddress').value.trim(),registration:'JK01170'+reg,mobile,renewalFrom:$r('rlRenewalFrom').value,years,fee:years*120,receivedFrom:source,status,processOption:status==='Under Process'?(old&&old.status==='Under Process'&&old.processOption?old.processOption:'Not Submitted'):'',renewalUpto:status==='Renewed'?($r('rlRenewalUpto').value||calcUpto($r('rlRenewalFrom').value,years)):'',payment:$r('rlPayment').value,photo:old?.photo||'',photoName:old?.photoName||'',createdAt:old?.createdAt||new Date().toISOString(),updatedAt:new Date().toISOString()};const rows=get();if(!editing&&rows.some(x=>String(x.registration).toLowerCase()===row.registration.toLowerCase())){msg('This registration number already exists. Please check the record.');return}const wasEdit=!!editing;const next=wasEdit?rows.map(x=>x.id===editing?row:x):[row,...rows];save(next);reset();savedMessage(wasEdit);setTimeout(()=>{$r('rlMessage').style.display='none';$r('rlMessage').classList.remove('rl-success')},3500)});
  function filtered(kind){let a=get().filter(r=>kind==='process'?r.status==='Under Process':r.status==='Renewed');const search=$r(kind==='process'?'rlProcessSearch':'rlRenewedSearch').value.trim().toLowerCase(),src=$r(kind==='process'?'rlProcessSource':'rlRenewedSource').value,pay=$r(kind==='process'?'rlProcessPayment':'rlRenewedPayment').value,yr=$r(kind==='process'?'rlProcessYear':'rlRenewedYear').value;if(search)a=a.filter(r=>[r.fileNo,r.workerName,r.parentage,r.registration,r.mobile,r.address,r.processOption].join(' ').toLowerCase().includes(search));if(src)a=a.filter(r=>r.receivedFrom===src||r.receivedFrom.startsWith(src+' - '));if(pay)a=a.filter(r=>r.payment===pay);if(yr)a=a.filter(r=>{const y=(r.fileNo&&r.fileNo.split('/')[1])||String(r.renewalFrom||r.createdAt||'').slice(0,4);return y===yr});if(kind==='process'){const st=$r('rlProcessFilter').value;if(st)a=a.filter(r=>r.processOption===st)}else{const from=$r('rlRenewedFrom').value,to=$r('rlRenewedTo').value;if(from)a=a.filter(r=>r.renewalUpto>=from);if(to)a=a.filter(r=>r.renewalUpto<=to)}return a}
  const rlSelections={process:new Set(),renewed:new Set()};
  function syncRlSelectionUI(kind,visibleIds){const prefix=kind==='process'?'rlProcess':'rlRenewed',set=rlSelections[kind],valid=new Set(visibleIds);[...set].forEach(id=>{if(!valid.has(id))set.delete(id)});const count=set.size,delBtn=$r(prefix+'DeleteSelected'),countEl=$r(prefix+'SelectedCount'),hdrCb=$r(prefix+'SelectAll'),allBtn=$r(prefix+'SelectAllBtn');if(countEl)countEl.textContent=count;if(delBtn)delBtn.disabled=(count===0);const allSel=visibleIds.length>0&&count===visibleIds.length;if(hdrCb){hdrCb.checked=allSel;hdrCb.indeterminate=count>0&&!allSel}if(allBtn)allBtn.textContent=allSel?'Deselect All':'Select All'}
- function tableRow(r,i,kind){const stageClass=({'Not Submitted':'status-not-submitted','Reverted':'status-reverted','At ALC Panel':'status-pending','Pending at LI':'status-pending','Pending at LO':'status-pending','Pending at ALC':'status-pending','Pay Fee':'status-pending'})[r.processOption]||'status-pending';const paymentClass=r.payment==='Received'?'payment-received':r.payment==='Pending'?'payment-pending':'payment-exempted';const isSel=rlSelections[kind].has(r.id);return `<tr class="${isSel?'row-selected':''}"><td class="sel-col"><input type="checkbox" class="rl-row-cb" data-rl-kind="${kind}" data-id="${r.id}"${isSel?' checked':''} aria-label="Select ${esc(r.workerName)}"></td><td><strong>${i+1}</strong><div style="margin-top:4px"><span class="lc-data-code" style="font-size:11px">${esc(r.fileNo||('CSC-HAF-RLC/'+(String(r.createdAt||'').slice(0,4)||new Date().getFullYear())+'/'+String(i+1).padStart(3,'0')))}</span></div></td><td>${r.photo?`<img class="lc-worker-photo" src="${r.photo}" alt="Worker photo">`:'<span class="lc-no-photo">No Photo</span>'}</td><td><span class="lc-cell-primary">${esc(r.workerName)}</span></td><td>${esc(r.parentage)}</td><td class="address-cell">${esc(r.address)}</td><td><span class="lc-data-code">${esc(r.registration)}</span></td><td>${esc(r.mobile)}</td><td>${r.years} ${r.years===1?'Year':'Years'}</td><td><strong class="lc-cell-primary">₹${r.fee}</strong></td>${kind==='process'?`<td><span class="lc-data-chip ${stageClass}">${esc(r.processOption)}</span>${r.processOption==='Reverted'&&r.revertedReason?`<div style="font-size:10px;color:#b45309;margin-top:3px;white-space:normal;max-width:170px">Reason: ${esc(r.revertedReason)}</div>`:''}</td>`:`<td><span class="lc-data-chip status-approved">Renewed</span></td><td><span class="lc-data-date">${dateFmt(r.renewalUpto)}</span></td>`}<td>${esc(r.receivedFrom)}</td><td><span class="lc-data-chip ${paymentClass}">${esc(r.payment)}</span></td><td><div class="row-actions">${kind==='process'?(r.processOption==='Not Submitted'?`<button type="button" class="mini-action receipt" data-rl-submit="${r.id}">Submit →</button>`:r.processOption==='At ALC Panel'?`<button type="button" class="mini-action receipt" data-rl-advance="Pending at LI" data-id="${r.id}">Forward to LI →</button><button type="button" class="mini-action receipt" data-rl-advance="Pending at LO" data-id="${r.id}">Forward to LO →</button><button type="button" class="mini-action delete" style="background:#fff5df;color:#98620b" data-rl-revert="${r.id}">Revert ↩</button>`:r.processOption==='Reverted'?`<button type="button" class="mini-action receipt" data-rl-submit="${r.id}">Resubmit →</button>`:(r.processOption==='Pending at LO'||r.processOption==='Pending at LI')?`<button type="button" class="mini-action receipt" data-rl-advance="Pending at ALC" data-id="${r.id}">Forward to ALC →</button><button type="button" class="mini-action delete" style="background:#fff5df;color:#98620b" data-rl-revert="${r.id}">Revert ↩</button>`:r.processOption==='Pending at ALC'?`<button type="button" class="mini-action receipt" data-rl-advance="Pay Fee" data-id="${r.id}">Verified &amp; Pay Fee →</button>`:r.processOption==='Pay Fee'?`<button type="button" class="mini-action receipt" data-rl-renew="${r.id}">Fee Paid &amp; Renewed ✓</button>`:''):''}${kind==='renewed'?`<button type="button" class="mini-action receipt" data-rl-receipt="${r.id}">Receipt</button>`:''}<button type="button" class="mini-action edit" data-rl-edit="${r.id}">Edit</button><button type="button" class="mini-action delete" data-rl-delete="${r.id}">Delete</button></div></td></tr>`}
+ function tableRow(r,i,kind){const stageClass=({'Not Submitted':'status-not-submitted','Reverted':'status-reverted','At ALC Panel':'status-pending','Pending at LI':'status-pending','Pending at LO':'status-pending','Pending at ALC':'status-pending','Pay Fee':'status-pending'})[r.processOption]||'status-pending';const paymentClass=r.payment==='Received'?'payment-received':r.payment==='Pending'?'payment-pending':'payment-exempted';const isSel=rlSelections[kind].has(r.id);return `<tr class="${isSel?'row-selected':''}"><td class="sel-col"><input type="checkbox" class="rl-row-cb" data-rl-kind="${kind}" data-id="${r.id}"${isSel?' checked':''} aria-label="Select ${esc(r.workerName)}"></td><td><strong>${i+1}</strong><div style="margin-top:4px"><span class="lc-data-code" style="font-size:11px">${esc(r.fileNo||('CSC-HAF-RLC/'+(String(r.createdAt||'').slice(0,4)||new Date().getFullYear())+'/'+String(i+1).padStart(3,'0')))}</span></div></td><td><span class="lc-cell-primary">${esc(r.workerName)}</span></td><td>${esc(r.parentage)}</td><td class="address-cell">${esc(r.address)}</td><td><span class="lc-data-code">${esc(r.registration)}</span></td><td>${esc(r.mobile)}</td><td>${r.years} ${r.years===1?'Year':'Years'}</td><td><strong class="lc-cell-primary">₹${r.fee}</strong></td>${kind==='process'?`<td><span class="lc-data-chip ${stageClass}">${esc(r.processOption)}</span>${r.processOption==='Reverted'&&r.revertedReason?`<div style="font-size:10px;color:#b45309;margin-top:3px;white-space:normal;max-width:170px">Reason: ${esc(r.revertedReason)}</div>`:''}</td>`:`<td><span class="lc-data-chip status-approved">Renewed</span></td><td><span class="lc-data-date">${dateFmt(r.renewalUpto)}</span></td>`}<td>${esc(r.receivedFrom)}</td><td><span class="lc-data-chip ${paymentClass}">${esc(r.payment)}</span></td><td><div class="row-actions">${kind==='process'?(r.processOption==='Not Submitted'?`<button type="button" class="mini-action receipt" data-rl-submit="${r.id}">Submit →</button>`:r.processOption==='At ALC Panel'?`<button type="button" class="mini-action receipt" data-rl-advance="Pending at LI" data-id="${r.id}">Forward to LI →</button><button type="button" class="mini-action receipt" data-rl-advance="Pending at LO" data-id="${r.id}">Forward to LO →</button><button type="button" class="mini-action delete" style="background:#fff5df;color:#98620b" data-rl-revert="${r.id}">Revert ↩</button>`:r.processOption==='Reverted'?`<button type="button" class="mini-action receipt" data-rl-submit="${r.id}">Resubmit →</button>`:(r.processOption==='Pending at LO'||r.processOption==='Pending at LI')?`<button type="button" class="mini-action receipt" data-rl-advance="Pending at ALC" data-id="${r.id}">Forward to ALC →</button><button type="button" class="mini-action delete" style="background:#fff5df;color:#98620b" data-rl-revert="${r.id}">Revert ↩</button>`:r.processOption==='Pending at ALC'?`<button type="button" class="mini-action receipt" data-rl-advance="Pay Fee" data-id="${r.id}">Verified &amp; Pay Fee →</button>`:r.processOption==='Pay Fee'?`<button type="button" class="mini-action receipt" data-rl-renew="${r.id}">Fee Paid &amp; Renewed ✓</button>`:''):''}${kind==='renewed'?`<button type="button" class="mini-action receipt" data-rl-receipt="${r.id}">Receipt</button>`:''}<button type="button" class="mini-action edit" data-rl-edit="${r.id}">Edit</button><button type="button" class="mini-action delete" data-rl-delete="${r.id}">Delete</button></div></td></tr>`}
  function render(kind){const rows=filtered(kind),body=$r(kind==='process'?'rlProcessRows':'rlRenewedRows');body.innerHTML=rows.length?rows.map((r,i)=>tableRow(r,i,kind)).join(''):`<tr><td colspan="15" style="text-align:center;padding:24px;color:#64748b">No ${kind==='process'?'under process':'renewed'} records found.</td></tr>`;$r(kind==='process'?'rlProcessCount':'rlRenewedCount').textContent=rows.length+' RECORDS';$r(kind==='process'?'rlProcessSummary':'rlRenewedSummary').textContent=`Showing ${rows.length} record(s)`;syncRlSelectionUI(kind,rows.map(r=>r.id));if(kind==='process'){const all=get().filter(r=>r.status==='Under Process');const map={'Not Submitted':'rlCountNotSubmitted','Reverted':'rlCountReverted','At ALC Panel':'rlCountALCPanel','Pending at LI':'rlCountLI','Pending at LO':'rlCountLO','Pending at ALC':'rlCountALC','Pay Fee':'rlCountPayFee'};Object.entries(map).forEach(([stage,id])=>$r(id).textContent=all.filter(r=>r.processOption===stage).length);document.querySelectorAll('[data-rl-stage]').forEach(b=>b.classList.toggle('active',b.dataset.rlStage===$r('rlProcessFilter').value));}}
  async function csv(kind){
   const rows=filtered(kind);if(!rows.length){alert('No records to export with current filters.');return}
   const name=kind==='process'?'Renewal_Under_Process':'Renewed_Labour_Cards';
-  const headers=['S.No.','Worker Photograph','Worker Name','Parentage/Spouse Name','Full Address','Registration Number','Registered Mobile Number','Renewal Years','Renewal Fee (₹)','Application Status','Process Status','Renewal Upto','Received From','Payment Status'];
+  const headers=['S.No.','Worker Name','Parentage/Spouse Name','Full Address','Registration Number','Registered Mobile Number','Renewal Years','Renewal Fee (₹)','Application Status','Process Status','Renewal Upto','Received From','Payment Status'];
   if(window.ExcelJS){
    try{
     const wb=new ExcelJS.Workbook(),ws=wb.addWorksheet(kind==='process'?'Under Process':'Renewed Cards');
@@ -3169,10 +3258,10 @@ function reset(){editing=null;photoData='';$r('rlEntryForm').reset();$r('rlFileN
     const buf=await wb.xlsx.writeBuffer(),blob=new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name+'.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);return;
    }catch(err){console.error('Photo Excel export failed',err);alert('Photo-enabled Excel export could not be generated. Please use Export PDF for photographs.');}
   }
-  if(window.XLSX){const data=rows.map((r,i)=>({'S.No.':i+1,'Photograph':r.photoName||(r.photo?'Photo attached in PDF':'No Photo'),'Worker Name':r.workerName,'Parentage/Spouse Name':r.parentage,'Full Address':r.address,'Registration Number':r.registration,'Registered Mobile Number':r.mobile,'Renewal Years':r.years,'Renewal Fee':r.fee,'Application Status':r.status,'Process Status':r.processOption,'Renewal Upto':dateFmt(r.renewalUpto),'Received From':r.receivedFrom,'Payment Status':r.payment}));const ws=XLSX.utils.json_to_sheet(data),wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,kind==='process'?'Under Process':'Renewed Cards');XLSX.writeFile(wb,name+'.xlsx');return}
+  if(window.XLSX){const data=rows.map((r,i)=>({'S.No.':i+1,'Worker Name':r.workerName,'Parentage/Spouse Name':r.parentage,'Full Address':r.address,'Registration Number':r.registration,'Registered Mobile Number':r.mobile,'Renewal Years':r.years,'Renewal Fee':r.fee,'Application Status':r.status,'Process Status':r.processOption,'Renewal Upto':dateFmt(r.renewalUpto),'Received From':r.receivedFrom,'Payment Status':r.payment}));const ws=XLSX.utils.json_to_sheet(data),wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,kind==='process'?'Under Process':'Renewed Cards');XLSX.writeFile(wb,name+'.xlsx');return}
   alert('Excel export library is not available. Please check internet connection.');
  }
- function pdf(kind){const rows=filtered(kind);if(!rows.length){alert('No records to export with current filters.');return}const w=window.open('','_blank');if(!w){alert('Please allow pop-ups to export PDF.');return}const head=kind==='process'?'Process Status':'Renewal Upto';const body=rows.map((r,i)=>`<tr><td>${i+1}</td><td>${r.photo?`<img class="worker" src="${r.photo}" alt="Worker photograph">`:'<span class="nophoto">No Photo</span>'}</td><td>${esc(r.workerName)}</td><td>${esc(r.parentage)}</td><td>${esc(r.address)}</td><td>${esc(r.registration)}</td><td>${esc(r.mobile)}</td><td>${r.years}</td><td>₹${r.fee}</td><td>${esc(kind==='process'?r.processOption:dateFmt(r.renewalUpto))}</td><td>${esc(r.receivedFrom)}</td><td>${esc(r.payment)}</td></tr>`).join('');w.document.write(`<!doctype html><html><head><title>Renewal Labour Cards</title><style>body{font-family:Arial;padding:18px;color:#17243a}h2{margin:0 0 5px}p{font-size:11px;color:#64748b;margin:0 0 16px}table{width:100%;border-collapse:collapse;font-size:8px}th,td{border:1px solid #ccd5e1;padding:5px;text-align:left;vertical-align:middle}th{background:#eef2f7}.worker{width:48px;height:54px;object-fit:cover;border-radius:5px}.nophoto{color:#94a3b8;font-size:7px}@page{size:landscape;margin:8mm}tr{page-break-inside:avoid}
+ function pdf(kind){const rows=filtered(kind);if(!rows.length){alert('No records to export with current filters.');return}const w=window.open('','_blank');if(!w){alert('Please allow pop-ups to export PDF.');return}const head=kind==='process'?'Process Status':'Renewal Upto';const body=rows.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.workerName)}</td><td>${esc(r.parentage)}</td><td>${esc(r.address)}</td><td>${esc(r.registration)}</td><td>${esc(r.mobile)}</td><td>${r.years}</td><td>₹${r.fee}</td><td>${esc(kind==='process'?r.processOption:dateFmt(r.renewalUpto))}</td><td>${esc(r.receivedFrom)}</td><td>${esc(r.payment)}</td></tr>`).join('');w.document.write(`<!doctype html><html><head><title>Renewal Labour Cards</title><style>body{font-family:Arial;padding:18px;color:#17243a}h2{margin:0 0 5px}p{font-size:11px;color:#64748b;margin:0 0 16px}table{width:100%;border-collapse:collapse;font-size:8px}th,td{border:1px solid #ccd5e1;padding:5px;text-align:left;vertical-align:middle}th{background:#eef2f7}.worker{width:48px;height:54px;object-fit:cover;border-radius:5px}.nophoto{color:#94a3b8;font-size:7px}@page{size:landscape;margin:8mm}tr{page-break-inside:avoid}
 /* Renewal Labour Cards: same premium data presentation as New Labour Cards */
 #renewalUnderProcessScreen .rl-data-table,#renewalRenewedScreen .rl-data-table{font-family:Inter,Arial,sans-serif;font-size:12px;color:#26364d;letter-spacing:.08px;width:max-content;min-width:100%;table-layout:auto;border-collapse:collapse}
 #renewalUnderProcessScreen .rl-data-table th,#renewalRenewedScreen .rl-data-table th{font-size:10px;text-transform:uppercase;letter-spacing:.045em;color:#52647c;background:linear-gradient(180deg,#f5f8fc,#eaf0f7);padding:10px 8px;border-bottom:1px solid #d9e3ef;white-space:nowrap}
@@ -3190,7 +3279,7 @@ function reset(){editing=null;photoData='';$r('rlEntryForm').reset();$r('rlFileN
 #renewalUnderProcessScreen .lc-stage-tab.active{box-shadow:0 5px 15px #183b6526}
 @media(max-width:650px){#renewalUnderProcessScreen .rl-data-table td,#renewalRenewedScreen .rl-data-table td{padding:10px 9px}}
 
-</style></head><body><h2>Renewal Labour Cards – ${kind==='process'?'Under Process':'Renewed Cards'}</h2><p>Exported records: ${rows.length} · Worker photographs included where available</p><table><thead><tr><th>S.No.</th><th>Photograph</th><th>Worker</th><th>Parentage</th><th>Address</th><th>Registration</th><th>Mobile</th><th>Years</th><th>Fee</th><th>${head}</th><th>Received From</th><th>Payment</th></tr></thead><tbody>${body}</tbody></table><script>window.onload=()=>{setTimeout(()=>window.print(),500)}<\/script></body></html>`);w.document.close()}
+</style></head><body><h2>Renewal Labour Cards – ${kind==='process'?'Under Process':'Renewed Cards'}</h2><p>Exported records: ${rows.length} · Worker photographs included where available</p><table><thead><tr><th>S.No.</th><th>Worker</th><th>Parentage</th><th>Address</th><th>Registration</th><th>Mobile</th><th>Years</th><th>Fee</th><th>${head}</th><th>Received From</th><th>Payment</th></tr></thead><tbody>${body}</tbody></table><script>window.onload=()=>{setTimeout(()=>window.print(),500)}<\/script></body></html>`);w.document.close()}
  document.addEventListener('click',e=>{const sub=e.target.closest('[data-rl-submit]'),adv=e.target.closest('[data-rl-advance]'),rev=e.target.closest('[data-rl-revert]'),ren=e.target.closest('[data-rl-renew]'),rcp=e.target.closest('[data-rl-receipt]'),ed=e.target.closest('[data-rl-edit]'),del=e.target.closest('[data-rl-delete]');if(rcp){const r=get().find(x=>x.id===Number(rcp.dataset.rlReceipt));if(r){const w=window.open('','_blank');if(w){const recNo='CSC-RL-'+String(r.id).slice(-6);w.document.write(`<!doctype html><html><head><meta charset="UTF-8"><title>Renewal Receipt - ${esc(r.workerName)}</title><style>body{font-family:'Segoe UI',Arial,sans-serif;background:#eef3f9;margin:0;padding:24px;color:#17243a}.receipt{max-width:680px;margin:0 auto;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 16px 40px #071b3b1f;border:1px solid #d5e1ef}.top{background:linear-gradient(110deg,#071b3b,#12447e);color:#fff;padding:22px 26px;display:flex;justify-content:space-between;align-items:center}.top h1{margin:0;font-size:20px;letter-spacing:.4px}.top p{margin:4px 0 0;font-size:11px;color:#cbd5e1}.tag{background:#e9c879;color:#071b3b;padding:6px 12px;border-radius:20px;font-weight:800;font-size:11px}.body{padding:24px 26px}.hdr-row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:14px;border-bottom:2px solid #edf2f8;margin-bottom:16px}.photo{width:76px;height:76px;border-radius:12px;object-fit:cover;border:2px solid #cbd5e1}table{width:100%;border-collapse:collapse;font-size:13px}td{padding:9px 8px;border-bottom:1px solid #edf2f8}td:first-child{color:#64748b;font-weight:700;width:40%}.tot{background:#f0f6ff;border:1px solid #cfe0f5;border-radius:12px;padding:14px 18px;margin-top:16px;display:flex;justify-content:space-between;align-items:center}.tot strong{font-size:22px;color:#12447e}.sign{display:flex;justify-content:space-between;margin-top:26px;padding-top:14px;border-top:1px dashed #cbd5e1;font-size:11px;color:#475569}.foot{background:#f8fafd;padding:12px 26px;font-size:11px;color:#64748b;text-align:center;border-top:1px solid #e2e8f0}@media print{body{background:#fff;padding:0}.receipt{box-shadow:none;border:1px solid #cbd5e1}}</style></head><body><div class="receipt"><div class="top"><div><h1>CSC HAFRADA · KUPWARA</h1><p>LABOUR DEPARTMENT · RENEWAL LABOUR CARD RECEIPT</p></div><div class="tag">RENEWED</div></div><div class="body"><div class="hdr-row"><div><div style="font-size:11px;color:#64748b;font-weight:700">RECEIPT NO.</div><div style="font-size:16px;font-weight:800;color:#12447e">${esc(recNo)}</div><div style="font-size:11px;color:#64748b;margin-top:4px">Issued: ${new Date().toLocaleDateString('en-GB')}</div></div>${r.photo?`<img class="photo" src="${r.photo}" alt="Worker">`:''}</div><table><tr><td>Worker Name</td><td><b>${esc(r.workerName)}</b></td></tr><tr><td>Parentage / Spouse</td><td>${esc(r.parentage)}</td></tr><tr><td>Address</td><td>${esc(r.address)}</td></tr><tr><td>Registration Number</td><td><b>${esc(r.registration)}</b></td></tr><tr><td>Registered Mobile</td><td>${esc(r.mobile)}</td></tr><tr><td>Renewal From</td><td>${esc(r.renewalFrom?dateFmt(r.renewalFrom):'—')}</td></tr><tr><td>Renewal Period</td><td>${r.years} ${r.years===1?'Year':'Years'}</td></tr><tr><td>Renewal Upto</td><td><b style="color:#15803d">${esc(dateFmt(r.renewalUpto))}</b></td></tr><tr><td>Received From</td><td>${esc(r.receivedFrom)}</td></tr><tr><td>Payment Status</td><td><b>${esc(r.payment)}</b></td></tr></table><div class="tot"><span>TOTAL RENEWAL FEE PAID</span><strong>₹${Number(r.fee||0).toFixed(2)}</strong></div><div class="sign"><div><b>Verified By:</b><br>Operator Hilal (Data Manager)</div><div style="text-align:right"><b>Authorized Seal &amp; Signature</b><br>CSC Village Level Entrepreneur</div></div></div><div class="foot">Thank you for using CSC Hafrada Services · Computer-generated official renewal receipt.</div></div><script>window.onload=()=>setTimeout(()=>window.print(),350)<\/script></body></html>`);w.document.close()}}return}if(rev){const r=get().find(x=>x.id===Number(rev.dataset.rlRevert));if(r){window.rlPendingRevertId=r.id;$('rlRevertInfo').textContent=`${r.workerName} (${r.registration})`;$('rlRevertReasonInput').value=r.revertedReason||'';$('rlRevertModal').classList.remove('hidden');$('rlRevertReasonInput').focus()}return}if(sub){const r=get().find(x=>x.id===Number(sub.dataset.rlSubmit));if(r){const pUrl='https://portal.jkbocw.gov.in/LoginGuest.aspx';window.open(pUrl,'_blank','noopener');window.rlPendingSubmitId=r.id;$('rlSubmitInfo').innerHTML=`<strong>${esc(r.fileNo||'')}</strong> · ${esc(r.workerName)} (${esc(r.registration)})<div style="margin-top:6px"><a href="${pUrl}" target="_blank" rel="noopener" style="color:#12447e;font-weight:700">Open JKBOCW Portal ↗</a></div>`;$('rlSubmitDate').value=r.submissionDate||new Date().toISOString().slice(0,10);$('rlSubmitModal').classList.remove('hidden')}return}if(adv){const rows=get(),r=rows.find(x=>x.id===Number(adv.dataset.id));if(r){r.processOption=adv.dataset.rlAdvance;r.status='Under Process';save(rows);render('process')}return}if(ren){const r=get().find(x=>x.id===Number(ren.dataset.rlRenew));if(r){window.rlPendingRenewId=r.id;$('rlRenewInfo').textContent=`${r.workerName} (${r.registration}) · ${r.years} Year(s)`;const autoUpto=calcUpto(r.renewalFrom,r.years);const dt=new Date();dt.setFullYear(dt.getFullYear()+Number(r.years||1));$('rlRenewUptoInput').value=r.renewalUpto||autoUpto||dt.toISOString().slice(0,10);$('rlRenewModal').classList.remove('hidden');$('rlRenewUptoInput').focus()}return}if(ed){const r=get().find(x=>x.id===Number(ed.dataset.rlEdit));if(r)openEdit(r)}if(del){const id=Number(del.dataset.rlDelete);if(!confirm('Delete this renewal record? This action cannot be undone.'))return;save(get().filter(x=>x.id!==id));render('process');render('renewed')}});
  $r('rlOpenAdd').addEventListener('click',()=>{reset();show('renewalEntryScreen')});$r('rlOpenProcess').addEventListener('click',()=>{render('process');show('renewalUnderProcessScreen')});$r('rlOpenRenewed').addEventListener('click',()=>{render('renewed');show('renewalRenewedScreen')});
  $r('rlBackDepartment').addEventListener('click',()=>show('labourScreen'));$r('rlEntryBack').addEventListener('click',()=>{reset();show('renewalLabourCardsScreen')});$r('rlProcessBack').addEventListener('click',()=>show('renewalLabourCardsScreen'));$r('rlRenewedBack').addEventListener('click',()=>show('renewalLabourCardsScreen'));
@@ -3222,7 +3311,21 @@ function reset(){editing=null;photoData='';$r('rlEntryForm').reset();$r('rlFileN
 </script>
 <script>
 const role=$('role'),username=$('username');
-function show(which){['homeScreen','loginScreen','welcomePortalScreen','dashboard','amDashboard','amCashbookScreen','amIncomeExpenseScreen','amDuesScreen','amReportsScreen','labourScholarshipsScreen','lspEntryScreen','lspUnderProcessScreen','lspApprovedScreen','labourMarriageScreen','lmaEntryScreen','lmaUnderProcessScreen','lmaApprovedScreen','smasHubScreen','smasEntryScreen','smasUnderProcessScreen','smasApprovedScreen','oapHubScreen','oapEntryScreen','oapUnderProcessScreen','oapApprovedScreen','billsScreen','electricityScreen','electricityEntryScreen','paidBillsScreen','pendingBillsScreen','waterScreen','waterEntryScreen','waterPaidBillsScreen','waterPendingBillsScreen','labourScreen','newLabourCardsScreen','labourEntryScreen','labourUnderProcessScreen','labourApprovedScreen','renewalLabourCardsScreen','renewalEntryScreen','renewalUnderProcessScreen','renewalRenewedScreen','socialWelfareScreen','revenueScreen','incomeTaxScreen','panNewHubScreen','panNewEntryScreen','panNewUnderProcessScreen','panNewApprovedScreen','panCorrHubScreen','panCorrEntryScreen','panCorrUnderProcessScreen','panCorrApprovedScreen','revHubScreen','revEntryScreen','revUnderProcessScreen','revApprovedScreen'].forEach(id=>$(id).classList.toggle('hidden',id!==which));if($('topUserSessionBar'))$('topUserSessionBar').classList.toggle('hidden',which==='homeScreen'||which==='loginScreen');window.scrollTo({top:0,behavior:'smooth'})}
+window._dbmsPopping=false;
+try{if(!history.state||!history.state.screen)history.replaceState({screen:'homeScreen'},'','#homeScreen')}catch(_){}
+window.addEventListener('popstate',e=>{
+ const target=(e.state&&e.state.screen)?e.state.screen:'welcomePortalScreen';
+ const loggedIn=$('topUserSessionBar')&&!$('topUserSessionBar').classList.contains('hidden');
+ window._dbmsPopping=true;
+ if(loggedIn&&(target==='homeScreen'||target==='loginScreen')){
+  show('welcomePortalScreen');
+  try{history.pushState({screen:'welcomePortalScreen'},'','#welcomePortalScreen')}catch(_){}
+ }else{
+  show(target);
+ }
+ window._dbmsPopping=false;
+});
+function show(which){['homeScreen','loginScreen','welcomePortalScreen','dashboard','amDashboard','amCashbookScreen','amIncomeExpenseScreen','amDuesScreen','amReportsScreen','labourScholarshipsScreen','lspEntryScreen','lspUnderProcessScreen','lspApprovedScreen','labourMarriageScreen','lmaEntryScreen','lmaUnderProcessScreen','lmaApprovedScreen','smasHubScreen','smasEntryScreen','smasUnderProcessScreen','smasApprovedScreen','oapHubScreen','oapEntryScreen','oapUnderProcessScreen','oapApprovedScreen','billsScreen','electricityScreen','electricityEntryScreen','paidBillsScreen','pendingBillsScreen','waterScreen','waterEntryScreen','waterPaidBillsScreen','waterPendingBillsScreen','labourScreen','newLabourCardsScreen','labourEntryScreen','labourUnderProcessScreen','labourApprovedScreen','renewalLabourCardsScreen','renewalEntryScreen','renewalUnderProcessScreen','renewalRenewedScreen','socialWelfareScreen','revenueScreen','incomeTaxScreen','panNewHubScreen','panNewEntryScreen','panNewUnderProcessScreen','panNewApprovedScreen','panCorrHubScreen','panCorrEntryScreen','panCorrUnderProcessScreen','panCorrApprovedScreen','revHubScreen','revEntryScreen','revUnderProcessScreen','revApprovedScreen'].forEach(id=>$(id).classList.toggle('hidden',id!==which));if($('topUserSessionBar'))$('topUserSessionBar').classList.toggle('hidden',which==='homeScreen'||which==='loginScreen');if(!window._dbmsPopping){try{if(!history.state||history.state.screen!==which)history.pushState({screen:which},'','#'+which)}catch(_){}}window.scrollTo({top:0,behavior:'smooth'})}
 document.addEventListener('click',e=>{const back=e.target.closest('[data-water-back]');if(back){e.preventDefault();e.stopPropagation();show(back.dataset.waterBack)}},true);
 function syncUser(){username.value=role.value==='DM'?'DM_DBMS_KUP':'AM_DBMS_KUP'}
 window.dbmsCurrentRole='DM';
@@ -6082,7 +6185,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
         const lbl = sts.length>1 ? `S${idx+1} ` : '';
         if(s.status==='Not Submitted') return `<button type="button" class="mini-action receipt" data-lsp-advance="${esc(r.id)}:${idx}:Pending for Approval">${lbl}Submit →</button>`;
         if(s.status==='Reverted') return `<button type="button" class="mini-action receipt" data-lsp-resubmit="${esc(r.id)}:${idx}">${lbl}Resubmit →</button>`;
-        if(s.status==='Pending for Approval') return `<button type="button" class="mini-action receipt" data-lsp-advance="${esc(r.id)}:${idx}:Approved/Sanctioned">${lbl}Approve ✓</button><button type="button" class="mini-action revert" data-lsp-revert="${esc(r.id)}:${idx}">${lbl}Revert ↩</button><button type="button" class="mini-action reject" data-lsp-reject="${esc(r.id)}:${idx}">${lbl}Reject ✕</button>`;
+        if(s.status==='Pending for Approval') return `<button type="button" class="mini-action receipt" data-lsp-receipt="${esc(r.id)}:${idx}">${lbl}Receipt</button><button type="button" class="mini-action receipt" data-lsp-advance="${esc(r.id)}:${idx}:Approved/Sanctioned">${lbl}Approve ✓</button><button type="button" class="mini-action revert" data-lsp-revert="${esc(r.id)}:${idx}">${lbl}Revert ↩</button><button type="button" class="mini-action reject" data-lsp-reject="${esc(r.id)}:${idx}">${lbl}Reject ✕</button>`;
         return '';
       }).join('');
       return `<tr>
@@ -6135,7 +6238,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
         <td>${stackHtml(sts,s=>statusBadge(s))}</td>
         <td><span class="am-badge mode">${esc(r.paymentStatus)}</span></td>
         <td>${esc(r.renewalUpto||'—')}</td>
-        <td><div class="row-actions"><button type="button" class="mini-action edit" data-lsp-edit="${esc(r.id)}">Edit</button><button type="button" class="mini-action delete" data-lsp-del="${esc(r.id)}">Delete</button></div></td>
+        <td><div class="row-actions">${sts.map((s,idx)=>`<button type="button" class="mini-action receipt" data-lsp-receipt="${esc(r.id)}:${idx}">${sts.length>1?`S${idx+1} `:""}Receipt</button>`).join("")}<button type="button" class="mini-action edit" data-lsp-edit="${esc(r.id)}">Edit</button><button type="button" class="mini-action delete" data-lsp-del="${esc(r.id)}">Delete</button></div></td>
       </tr>`;
     }).join('');
     updateBulkUI('lspApp');
@@ -6322,14 +6425,79 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
     exportProPdf(rows, 'Approved/Sanctioned', $('lspAppSessionFilter').value);
   });
 
+  function printLspReceipt(rec, sIdx){
+    if(!rec) return;
+    const sts = rec.students || [];
+    const st = sts[Number(sIdx)] || sts[0];
+    if(!st) return;
+    const w = window.open('', '_blank', 'width=460,height=680');
+    if(!w){ alert('Please allow pop-ups to print the receipt.'); return; }
+    const badgeText = st.status === 'Approved/Sanctioned' ? 'SANCTIONED • RECEIPT' : 'SUBMITTED • RECEIPT';
+    const clsVal = st.category === 'Higher Education'
+      ? `${st.course || ''}${st.cls ? ' · ' + st.cls : ''}`
+      : (st.cls || '—');
+    w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(rec.fileNo)} Receipt</title><style>
+      *{box-sizing:border-box}
+      body{margin:0;padding:18px;background:#f4f6f8;font-family:Arial,sans-serif;color:#172033}
+      .receipt{width:330px;margin:auto;background:#fff;border:1px solid #bfc8d2;border-radius:8px;padding:16px}
+      .header{text-align:center;border-bottom:1px solid #d9e0e7;padding-bottom:10px;margin-bottom:11px}
+      .header h1{font-size:15px;margin:0}
+      .header h2{font-size:13px;margin:4px 0}
+      .header p{font-size:9px;margin:4px 0;color:#667085}
+      .paid{display:inline-block;margin:8px 0 4px;padding:4px 12px;border:1px solid #78a98f;border-radius:20px;color:#176044;font-size:9px;font-weight:bold}
+      .payment-id{text-align:center;font-size:10px;font-weight:bold;margin:8px 0 12px}
+      table{width:100%;border-collapse:collapse;font-size:9px}
+      td{padding:5px 0;border-bottom:1px dotted #d5dbe2}
+      td:first-child{width:43%;color:#667085;font-weight:600}
+      td:last-child{text-align:right;font-weight:600}
+      .next{font-size:10.5px;color:#173b5f}
+      .footer{text-align:center;border-top:1px solid #d9e0e7;margin-top:12px;padding-top:9px;font-size:8px;color:#7a8796}
+      @page{size:80mm auto;margin:4mm}
+      @media print{body{background:#fff;padding:0}.receipt{border:0;width:100%;padding:4px}}
+    </style></head><body><div class="receipt">
+      <div class="header">
+        <h1>LABOUR DEPARTMENT</h1>
+        <h2>LABOUR SCHOLARSHIP</h2>
+        <div class="paid">${badgeText}</div>
+      </div>
+      <div class="payment-id">File No: ${esc(rec.fileNo)}<br>
+        <span style="display:inline-block;margin-top:5px;">Paid By Operator Hilal</span>
+      </div>
+      <table>
+        <tr><td>Academic Session</td><td>${esc(rec.session || '2026-27')}</td></tr>
+        <tr><td>Worker Name</td><td>${esc(rec.workerName)}</td></tr>
+        <tr><td>Parentage</td><td>${esc(rec.parentage)}</td></tr>
+        <tr><td>Registration No.</td><td>${esc(rec.regNo)}</td></tr>
+        <tr><td>Mobile No.</td><td>${esc(rec.mobile)}</td></tr>
+        <tr><td>Student Name</td><td>${esc(st.name)}</td></tr>
+        <tr><td>Relation</td><td>${esc(st.relation)}</td></tr>
+        <tr><td>Category</td><td>${esc(st.category)}</td></tr>
+        <tr><td>Class / Course</td><td>${esc(clsVal)}</td></tr>
+        <tr><td>Payment Status</td><td>${esc(rec.paymentStatus || '—')}</td></tr>
+        <tr><td>Renewal Upto</td><td>${esc(rec.renewalUpto || '—')}</td></tr>
+        <tr><td>Submission Date</td><td class="next">${esc(st.subDate || '—')}</td></tr>
+        <tr><td>Status</td><td>${esc(st.status || 'Pending for Approval')}</td></tr>
+      </table>
+      <div class="footer">This is a computer-generated scholarship receipt.</div>
+    </div></body></html>`);
+    w.document.close();
+    w.focus();
+    setTimeout(()=>w.print(), 300);
+  }
+
   function handleTableClick(e){
+    const rcpBtn = e.target.closest('[data-lsp-receipt]');
     const adv = e.target.closest('[data-lsp-advance]');
     const resub = e.target.closest('[data-lsp-resubmit]');
     const revBtn = e.target.closest('[data-lsp-revert]');
     const rejBtn = e.target.closest('[data-lsp-reject]');
     const ed = e.target.closest('[data-lsp-edit]');
     const del = e.target.closest('[data-lsp-del]');
-    if(adv){
+    if(rcpBtn){
+      const [id, sIdx] = rcpBtn.dataset.lspReceipt.split(':');
+      const rec = loadLsp().find(x=>x.id===id);
+      if(rec) printLspReceipt(rec, Number(sIdx));
+    } else if(adv){
       const [id, sIdx, nextSt] = adv.dataset.lspAdvance.split(':');
       const list = loadLsp();
       const rec = list.find(x=>x.id===id);
@@ -6358,6 +6526,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
         st.subDate = st.subDate || todayStr();
         saveLsp(list);
         renderProcess(); renderApproved(); refreshHub();
+        printLspReceipt(rec, Number(sIdx));
       }
     } else if(revBtn){
       const [id, sIdx] = revBtn.dataset.lspRevert.split(':');
@@ -6439,9 +6608,10 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
   $('lspSubmitModalForm').addEventListener('submit', e=>{
     e.preventDefault();
     if(!pendingSubmitTarget) return;
+    const sIdx = pendingSubmitTarget.sIdx;
     const list = loadLsp();
     const rec = list.find(x=>x.id===pendingSubmitTarget.id);
-    const st = rec && rec.students && rec.students[pendingSubmitTarget.sIdx];
+    const st = rec && rec.students && rec.students[sIdx];
     if(st){
       st.subDate = $('lspModalSubDate').value || todayStr();
       st.status = 'Pending for Approval';
@@ -6450,6 +6620,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
     }
     $('lspSubmitModal').classList.add('hidden');
     pendingSubmitTarget = null;
+    if(rec && st) printLspReceipt(rec, sIdx);
   });
 
   seedLsp();
