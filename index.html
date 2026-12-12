@@ -826,6 +826,28 @@ textarea::placeholder {
  body.printing-lsp-a4 #lspReceiptsScreen .seal-sign-space{height:22mm!important}
  body.printing-lsp-a4 #lspReceiptsScreen .footer-note{bottom:2mm!important}
 }
+
+/* === FULL SCREEN DATA SCREENS === */
+body.data-fullscreen main {
+  max-width: 100% !important;
+  width: 100% !important;
+  margin: 18px auto !important;
+  padding: 0 18px !important;
+}
+body.data-fullscreen .table-wrap,
+body.data-fullscreen .lc-table-wrap {
+  max-height: 70vh !important;
+  background: #ffffff !important;
+}
+body.data-fullscreen #lspReceiptsScreen .lsr-main {
+  max-width: 100% !important;
+  padding: 0 16px 24px !important;
+}
+
+.card-count-badge{display:inline-flex;align-items:center;gap:5px;margin-top:10px;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.02em;background:#eef4fc;color:#12447e;border:1px solid #c7daf2;width:fit-content}
+.card-count-badge.warn{background:#fff7ed;color:#9a3412;border-color:#fed7aa}
+.card-count-badge.ok{background:#ecfdf5;color:#065f46;border-color:#a7f3d0}
+.card-count-badge.info{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe}
 </style></head><body>
 <header><div class="brand"><div class="logo">▦</div><div><h1>DATABASE MANAGEMENT SYSTEM 2.0</h1><p>KUPWARA · DATA MANAGEMENT PORTAL</p></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><div id="topUserSessionBar" class="hidden" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="font-size:12px;padding:7px 13px;border-radius:20px;background:#ffffff1f;border:1px solid #e9c87988;color:#fff;font-weight:700">👤 Logged in as <strong style="color:#e9c879">Mr. Hilal Ahmad Malik (Data Manager)</strong></span><button type="button" id="headerLogoutBtn" style="padding:7px 13px;font-size:12px;border-radius:8px;background:#dc2626;color:#fff;font-weight:800;border:1px solid #ffffff33;cursor:pointer">Log out</button></div><span id="cloudStatusBadge" style="font-size:11px;padding:6px 10px;border-radius:20px;background:#ffffff1a;border:1px solid #ffffff33;color:#e2edf9;font-weight:700">⚪ Local Demo Mode</span><button type="button" id="openCloudSetup" style="padding:7px 12px;font-size:11px;border-radius:8px;background:#e9c879;color:#071b3b;font-weight:800">☁️ Cloud Setup</button></div></header>
 <main>
@@ -994,8 +1016,8 @@ textarea::placeholder {
  <div class="section-head"><div><h3>Electricity Bills Modules</h3><p>Choose one module to continue.</p></div></div>
  <div class="cards">
   <button class="card" data-electricity-type="Add New Entry"><span class="ico ico-add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg></span><strong>1. Add New Entry</strong><small>Add a new electricity bill (auto → Pending Bills)</small></button>
-  <button class="card" data-electricity-type="Pending Bills"><span class="ico ico-proc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg></span><strong>2. Pending Bills</strong><small>Confirm payment &amp; move pending bills to Paid</small></button>
-  <button class="card" data-electricity-type="Paid Bills"><span class="ico ico-app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span><strong>3. Paid Bills</strong><small>View confirmed paid electricity bills &amp; receipts</small></button>
+  <button class="card" data-electricity-type="Pending Bills"><span class="ico ico-proc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg></span><strong>2. Pending Bills</strong><small>Confirm payment &amp; move pending bills to Paid</small><span class="card-count-badge warn" id="cntEbPending">Pending Bills: 0</span></button>
+  <button class="card" data-electricity-type="Paid Bills"><span class="ico ico-app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span><strong>3. Paid Bills</strong><small>View confirmed paid electricity bills &amp; receipts</small><span class="card-count-badge ok" id="cntEbPaid">Paid Bills: 0</span></button>
  </div>
  <div class="panel" style="margin:18px 0;padding:18px;border:1px solid var(--line);border-radius:16px"><h3>📥 Import Electricity Bills from Excel</h3><p>Upload your Electricity Bills workbook. Only matching Add New Entry fields will be imported.</p><button type="button" class="primary" id="ebOpenImport">Import Electricity Excel</button><div id="ebImportPanel" class="hidden" style="margin-top:14px"><input type="file" id="ebImportFile" accept=".xlsx,.xls,.csv"><div id="ebImportPreview" style="margin-top:12px"></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button type="button" id="ebImportConfirm" class="hidden">Confirm Import</button><button type="button" id="ebImportCancel" class="back">Cancel</button></div></div></div>
  <div class="bottom"><span>Database Management System 2.0 · Electricity Bills</span></div>
@@ -1098,8 +1120,8 @@ textarea::placeholder {
  <div class="section-head"><div><h3>Water Bills Modules</h3><p>Choose one module to continue.</p></div></div>
  <div class="cards">
   <button class="card" data-water-type="Add New Entry"><span class="ico ico-add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg></span><strong>1. Add New Entry</strong><small>Add a new water bill (auto → Pending Bills)</small></button>
-  <button class="card" data-water-type="Pending Bills"><span class="ico ico-proc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg></span><strong>2. Pending Bills</strong><small>Confirm payment &amp; move pending bills to Paid</small></button>
-  <button class="card" data-water-type="Paid Bills"><span class="ico ico-app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span><strong>3. Paid Bills</strong><small>View confirmed paid water bills &amp; receipts</small></button>
+  <button class="card" data-water-type="Pending Bills"><span class="ico ico-proc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg></span><strong>2. Pending Bills</strong><small>Confirm payment &amp; move pending bills to Paid</small><span class="card-count-badge warn" id="cntWbPending">Pending Bills: 0</span></button>
+  <button class="card" data-water-type="Paid Bills"><span class="ico ico-app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span><strong>3. Paid Bills</strong><small>View confirmed paid water bills &amp; receipts</small><span class="card-count-badge ok" id="cntWbPaid">Paid Bills: 0</span></button>
  </div>
  <div class="bottom"><span>Database Management System 2.0 · Water Bills</span></div>
  <div class="toast" id="waterToast" role="status"></div>
@@ -1218,8 +1240,8 @@ textarea::placeholder {
  <div class="section-head"><div><h3>New Labour Cards</h3><p>Select an action to continue.</p></div></div>
  <div class="cards">
   <button class="card" id="labourOpenAdd"><span class="ico">➕</span><strong>1. Add New Entry</strong><small>Register a new labour card application</small></button>
-  <button class="card" id="labourOpenProcess"><span class="ico">⏳</span><strong>2. Under Process Cards</strong><small>View applications awaiting approval or submission</small></button>
-  <button class="card" id="labourOpenApproved"><span class="ico">✅</span><strong>3. Approved Cards</strong><small>View approved labour card applications</small></button>
+  <button class="card" id="labourOpenProcess"><span class="ico">⏳</span><strong>2. Under Process Cards</strong><small>View applications awaiting approval or submission</small><span class="card-count-badge warn" id="cntLcProc">Under Process: 0</span></button>
+  <button class="card" id="labourOpenApproved"><span class="ico">✅</span><strong>3. Approved Cards</strong><small>View approved labour card applications</small><span class="card-count-badge ok" id="cntLcApp">Approved: 0</span></button>
  </div>
  <div class="panel" style="margin:18px 0;padding:18px;border:1px solid var(--line);border-radius:16px"><h3>📥 Import New Labour Cards from Excel</h3><p>Only fields available in the New Labour Cards form will be imported. Photograph can be uploaded later through Edit.</p><button type="button" class="primary" id="lcOpenImport">Import New Labour Cards Excel</button><div id="lcImportPanel" class="hidden" style="margin-top:14px"><input type="file" id="lcImportFile" accept=".xlsx,.xls,.csv"><div id="lcImportPreview" style="margin-top:12px"></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button type="button" id="lcImportConfirm" class="hidden">Confirm Import</button><button type="button" id="lcImportCancel" class="back">Cancel</button></div></div></div>
  <div class="bottom"><span>Database Management System 2.0 · New Labour Cards</span></div>
@@ -1293,8 +1315,8 @@ textarea::placeholder {
  <div class="section-head"><div><h3>Renewal Labour Cards</h3><p>Select an action to continue.</p></div></div>
  <div class="cards">
   <button type="button" class="card" id="rlOpenAdd"><span class="ico">➕</span><strong>1. Add New Entry</strong><small>Enter a labour card renewal application</small></button>
-  <button type="button" class="card" id="rlOpenProcess"><span class="ico">⏳</span><strong>2. Under Process Cards</strong><small>View applications at different renewal stages</small></button>
-  <button type="button" class="card" id="rlOpenRenewed"><span class="ico">✅</span><strong>3. Renewed Cards</strong><small>View successfully renewed labour cards</small></button>
+  <button type="button" class="card" id="rlOpenProcess"><span class="ico">⏳</span><strong>2. Under Process Cards</strong><small>View applications at different renewal stages</small><span class="card-count-badge warn" id="cntRlProc">Under Process: 0</span></button>
+  <button type="button" class="card" id="rlOpenRenewed"><span class="ico">✅</span><strong>3. Renewed Cards</strong><small>View successfully renewed labour cards</small><span class="card-count-badge ok" id="cntRlRen">Renewed: 0</span></button>
  </div>
  <div class="bottom"><span>Database Management System 2.0 · Renewal Labour Cards</span></div>
 </section>
@@ -1398,9 +1420,9 @@ textarea::placeholder {
  <div class="section-head"><div><h3>Labour Scholarships</h3><p>Select an action to continue.</p></div></div>
  <div class="cards">
   <button type="button" class="card" id="lspOpenAdd"><span class="ico">➕</span><strong>1. Add New Scholarship Entry</strong><small>Register 1 or 2 student scholarship applications with auto File No.</small></button>
-  <button type="button" class="card" id="lspOpenProcess"><span class="ico">⏳</span><strong>2. Under Process Applications</strong><small>Track Not Submitted and Pending for Approval applications.</small></button>
-  <button type="button" class="card" id="lspOpenApproved"><span class="ico">✅</span><strong>3. Approved/Sanctioned Applications</strong><small>View all approved and sanctioned scholarship applications.</small></button>
-  <button type="button" class="card" id="lspOpenReceipts"><span class="ico">🧾</span><strong>4. Scholarship Receipts</strong><small>Select a File No. to auto-fill details and print A4 Application Receipt.</small></button>
+  <button type="button" class="card" id="lspOpenProcess"><span class="ico">⏳</span><strong>2. Under Process Applications</strong><small>Track Not Submitted and Pending for Approval applications.</small><span class="card-count-badge warn" id="cntLspProc">Under Process: 0</span></button>
+  <button type="button" class="card" id="lspOpenApproved"><span class="ico">✅</span><strong>3. Approved/Sanctioned Applications</strong><small>View all approved and sanctioned scholarship applications.</small><span class="card-count-badge ok" id="cntLspApp">Approved: 0</span></button>
+  <button type="button" class="card" id="lspOpenReceipts"><span class="ico">🧾</span><strong>4. Scholarship Receipts</strong><small>Select a File No. to auto-fill details and print A4 Application Receipt.</small><span class="card-count-badge info" id="cntLsrSaved">Saved Receipts: 0</span></button>
  </div>
  <div class="bottom"><span>Database Management System 2.0 · Labour Scholarships</span></div>
 </section>
@@ -1775,8 +1797,8 @@ textarea::placeholder {
  <div class="section-head"><div><h3>Marriage Assistance Modules</h3><p>Select an option to add, process, or view sanctioned applications.</p></div></div>
  <div class="cards">
   <button type="button" class="card" id="lmaOpenAdd"><span class="ico">➕</span><strong>1. Add New Entry</strong><small>New marriage assistance entry (auto CSC-HAF-LMA/Year/No)</small></button>
-  <button type="button" class="card" id="lmaOpenProcess"><span class="ico">⏳</span><strong>2. Under Process</strong><small>Not Submitted, Reverted, Pending for Approval &amp; Rejected</small></button>
-  <button type="button" class="card" id="lmaOpenApproved"><span class="ico">✅</span><strong>3. Approved / Sanctioned</strong><small>Sanctioned marriage assistance cases &amp; receipts</small></button>
+  <button type="button" class="card" id="lmaOpenProcess"><span class="ico">⏳</span><strong>2. Under Process</strong><small>Not Submitted, Reverted, Pending for Approval &amp; Rejected</small><span class="card-count-badge warn" id="cntLmaProc">Under Process: 0</span></button>
+  <button type="button" class="card" id="lmaOpenApproved"><span class="ico">✅</span><strong>3. Approved / Sanctioned</strong><small>Sanctioned marriage assistance cases &amp; receipts</small><span class="card-count-badge ok" id="cntLmaApp">Approved: 0</span></button>
  </div>
  <div class="bottom"><span>Database Management System 2.0 · Labour Marriage Assistance</span></div>
 </section>
@@ -1972,8 +1994,8 @@ textarea::placeholder {
  <div class="section-head"><div><h3>SMAS Modules</h3><p>Choose an option to add, process, or manage sanctioned/disbursed cases.</p></div></div>
  <div class="cards">
   <button type="button" class="card" id="smasOpenAdd"><span class="ico ico-add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg></span><strong>1. Add New SMAS Entry</strong><small>Auto File No. (CSC-HAF-SWD-MAS/Year/No)</small></button>
-  <button type="button" class="card" id="smasOpenProcess"><span class="ico ico-proc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg></span><strong>2. Under Process Applications</strong><small>Not Submitted, TSWO, DSWO, DDC, Director Finance &amp; Pool Director</small></button>
-  <button type="button" class="card" id="smasOpenApproved"><span class="ico ico-app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span><strong>3. Approved / Sanctioned Applications</strong><small>Sanctioned, Disbursed Cases &amp; Payment Failed Cases</small></button>
+  <button type="button" class="card" id="smasOpenProcess"><span class="ico ico-proc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg></span><strong>2. Under Process Applications</strong><small>Not Submitted, TSWO, DSWO, DDC, Director Finance &amp; Pool Director</small><span class="card-count-badge warn" id="cntSmasProc">Under Process: 0</span></button>
+  <button type="button" class="card" id="smasOpenApproved"><span class="ico ico-app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span><strong>3. Approved / Sanctioned Applications</strong><small>Sanctioned, Disbursed Cases &amp; Payment Failed Cases</small><span class="card-count-badge ok" id="cntSmasApp">Approved: 0</span></button>
  </div>
  <div class="bottom"><span>Database Management System 2.0 · Social Welfare Marriage Assistance</span></div>
 </section>
@@ -2160,8 +2182,8 @@ textarea::placeholder {
  <div class="section-head"><div><h3>Old Age Pension Modules</h3><p>Choose an option to add, process, or view sanctioned pension cases.</p></div></div>
  <div class="cards">
   <button type="button" class="card" id="oapOpenAdd"><span class="ico ico-add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg></span><strong>1. Add New OAP Entry</strong><small>Auto File No. (CSC-HAF-SWD-OAP/Year/No)</small></button>
-  <button type="button" class="card" id="oapOpenProcess"><span class="ico ico-proc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg></span><strong>2. Under Process Applications</strong><small>Not Submitted, TSWO, DSWO, Reverted, Rejected &amp; Push to Pool DSWO</small></button>
-  <button type="button" class="card" id="oapOpenApproved"><span class="ico ico-app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span><strong>3. Approved / Sanctioned Applications</strong><small>Sanctioned pension cases &amp; printable sanction receipts</small></button>
+  <button type="button" class="card" id="oapOpenProcess"><span class="ico ico-proc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg></span><strong>2. Under Process Applications</strong><small>Not Submitted, TSWO, DSWO, Reverted, Rejected &amp; Push to Pool DSWO</small><span class="card-count-badge warn" id="cntOapProc">Under Process: 0</span></button>
+  <button type="button" class="card" id="oapOpenApproved"><span class="ico ico-app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span><strong>3. Approved / Sanctioned Applications</strong><small>Sanctioned pension cases &amp; printable sanction receipts</small><span class="card-count-badge ok" id="cntOapApp">Approved: 0</span></button>
  </div>
  <div class="bottom"><span>Database Management System 2.0 · Old Age Pension Scheme</span></div>
 </section>
@@ -2768,8 +2790,8 @@ textarea::placeholder {
  <div class="section-head"><div><h3>New PAN Card Modules</h3><p>Choose an option to add, process, or view allotted PAN cards.</p></div></div>
  <div class="cards">
   <button type="button" class="card" id="panNewOpenAdd"><span class="ico ico-add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg></span><strong>1. Add New PAN Entry</strong><small>Auto File No. (CSC-HAF-IT-NPAN/Year/No) → Not Submitted</small></button>
-  <button type="button" class="card" id="panNewOpenProcess"><span class="ico ico-proc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg></span><strong>2. Under Process Applications</strong><small>Not Submitted, Pending at NSDL/UTIITSL, Objection/Reverted &amp; Rejected</small></button>
-  <button type="button" class="card" id="panNewOpenApproved"><span class="ico ico-app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span><strong>3. Approved / Allotted PAN Cards</strong><small>Allotted PAN numbers, dispatch status &amp; printable receipts</small></button>
+  <button type="button" class="card" id="panNewOpenProcess"><span class="ico ico-proc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg></span><strong>2. Under Process Applications</strong><small>Not Submitted, Pending at NSDL/UTIITSL, Objection/Reverted &amp; Rejected</small><span class="card-count-badge warn" id="cntPanNewProc">Under Process: 0</span></button>
+  <button type="button" class="card" id="panNewOpenApproved"><span class="ico ico-app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span><strong>3. Approved / Allotted PAN Cards</strong><small>Allotted PAN numbers, dispatch status &amp; printable receipts</small><span class="card-count-badge ok" id="cntPanNewApp">Approved: 0</span></button>
  </div>
  <div class="bottom"><span>Database Management System 2.0 · Income Tax · New PAN Cards</span></div>
 </section>
@@ -2913,8 +2935,8 @@ textarea::placeholder {
  <div class="section-head"><div><h3>PAN Correction Modules</h3><p>Choose an option to add, process, or view completed PAN corrections.</p></div></div>
  <div class="cards">
   <button type="button" class="card" id="panCorrOpenAdd"><span class="ico ico-add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg></span><strong>1. Add New Correction Entry</strong><small>Auto File No. (CSC-HAF-IT-CPAN/Year/No) → Not Submitted</small></button>
-  <button type="button" class="card" id="panCorrOpenProcess"><span class="ico ico-proc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg></span><strong>2. Under Process Applications</strong><small>Not Submitted, Pending at NSDL/UTIITSL, Objection/Reverted &amp; Rejected</small></button>
-  <button type="button" class="card" id="panCorrOpenApproved"><span class="ico ico-app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span><strong>3. Approved / Updated PAN Cards</strong><small>Completed PAN corrections &amp; printable receipts</small></button>
+  <button type="button" class="card" id="panCorrOpenProcess"><span class="ico ico-proc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg></span><strong>2. Under Process Applications</strong><small>Not Submitted, Pending at NSDL/UTIITSL, Objection/Reverted &amp; Rejected</small><span class="card-count-badge warn" id="cntPanCorrProc">Under Process: 0</span></button>
+  <button type="button" class="card" id="panCorrOpenApproved"><span class="ico ico-app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span><strong>3. Approved / Updated PAN Cards</strong><small>Completed PAN corrections &amp; printable receipts</small><span class="card-count-badge ok" id="cntPanCorrApp">Approved: 0</span></button>
  </div>
  <div class="bottom"><span>Database Management System 2.0 · Income Tax · PAN Correction</span></div>
 </section>
@@ -3045,8 +3067,8 @@ textarea::placeholder {
  <div class="section-head"><div><h3 id="revHubSubHeading">Certificate Options</h3><p>Choose an option to add, process, or view approved &amp; issued certificates.</p></div></div>
  <div class="cards">
   <button type="button" class="card" id="revOpenAdd"><span class="ico ico-add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg></span><strong>1. Add New Entry</strong><small id="revHubAddSmall">Auto File No. (CSC-HAF-REV-DOM/Year/No)</small></button>
-  <button type="button" class="card" id="revOpenProcess"><span class="ico ico-proc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg></span><strong>2. Under Process Applications</strong><small>Not Submitted, Dealing Assistant, Patwari, Naib Tehsildar, Issuing Authority &amp; Reverted</small></button>
-  <button type="button" class="card" id="revOpenApproved"><span class="ico ico-app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span><strong>3. Approved and Issued</strong><small>Issued certificates, Excel/PDF export &amp; printable CSC receipts</small></button>
+  <button type="button" class="card" id="revOpenProcess"><span class="ico ico-proc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg></span><strong>2. Under Process Applications</strong><small>Not Submitted, Dealing Assistant, Patwari, Naib Tehsildar, Issuing Authority &amp; Reverted</small><span class="card-count-badge warn" id="cntRevProc">Under Process: 0</span></button>
+  <button type="button" class="card" id="revOpenApproved"><span class="ico ico-app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span><strong>3. Approved and Issued</strong><small>Issued certificates, Excel/PDF export &amp; printable CSC receipts</small><span class="card-count-badge ok" id="cntRevApp">Approved: 0</span></button>
  </div>
  <div class="bottom"><span id="revHubFooter">Database Management System 2.0 · Revenue Department</span></div>
 </section>
@@ -3602,7 +3624,46 @@ window.addEventListener('popstate',e=>{
  }
  window._dbmsPopping=false;
 });
-function show(which){['homeScreen','loginScreen','welcomePortalScreen','dashboard','amDashboard','amCashbookScreen','amIncomeExpenseScreen','amDuesScreen','amReportsScreen','labourScholarshipsScreen','lspEntryScreen','lspUnderProcessScreen','lspApprovedScreen','lspReceiptsScreen','labourMarriageScreen','lmaEntryScreen','lmaUnderProcessScreen','lmaApprovedScreen','smasHubScreen','smasEntryScreen','smasUnderProcessScreen','smasApprovedScreen','oapHubScreen','oapEntryScreen','oapUnderProcessScreen','oapApprovedScreen','billsScreen','electricityScreen','electricityEntryScreen','paidBillsScreen','pendingBillsScreen','waterScreen','waterEntryScreen','waterPaidBillsScreen','waterPendingBillsScreen','labourScreen','newLabourCardsScreen','labourEntryScreen','labourUnderProcessScreen','labourApprovedScreen','renewalLabourCardsScreen','renewalEntryScreen','renewalUnderProcessScreen','renewalRenewedScreen','socialWelfareScreen','revenueScreen','incomeTaxScreen','panNewHubScreen','panNewEntryScreen','panNewUnderProcessScreen','panNewApprovedScreen','panCorrHubScreen','panCorrEntryScreen','panCorrUnderProcessScreen','panCorrApprovedScreen','revHubScreen','revEntryScreen','revUnderProcessScreen','revApprovedScreen'].forEach(id=>$(id).classList.toggle('hidden',id!==which));if($('topUserSessionBar'))$('topUserSessionBar').classList.toggle('hidden',which==='homeScreen'||which==='loginScreen');if(!window._dbmsPopping){try{if(!history.state||history.state.screen!==which)history.pushState({screen:which},'','#'+which)}catch(_){}}window.scrollTo({top:0,behavior:'smooth'})}
+
+function refreshSubmoduleCounts(){
+  const rd=(k)=>{try{const v=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(v)?v:[]}catch(e){return []}};
+  const set=(id,txt)=>{const el=$(id);if(el)el.textContent=txt;};
+  const eb=rd('dbms20_electricity_entries');
+  set('cntEbPending',`Pending Bills: ${eb.filter(x=>x.status!=='Paid').length}`);
+  set('cntEbPaid',`Paid Bills: ${eb.filter(x=>x.status==='Paid').length}`);
+  const wb=rd('dbms20_water_entries');
+  set('cntWbPending',`Pending Bills: ${wb.filter(x=>x.status!=='Paid').length}`);
+  set('cntWbPaid',`Paid Bills: ${wb.filter(x=>x.status==='Paid').length}`);
+  const lc=rd('dbms20_new_labour_cards');
+  set('cntLcProc',`Under Process: ${lc.filter(x=>x.applicationStatus!=='Approved').length}`);
+  set('cntLcApp',`Approved: ${lc.filter(x=>x.applicationStatus==='Approved').length}`);
+  const rl=rd('dbms20_renewal_labour_cards');
+  set('cntRlProc',`Under Process: ${rl.filter(x=>x.status!=='Renewed').length}`);
+  set('cntRlRen',`Renewed: ${rl.filter(x=>x.status==='Renewed').length}`);
+  const lsp=rd('dbms_lsp_records_v1');
+  set('cntLspProc',`Under Process: ${lsp.filter(r=>(r.students||[]).some(s=>s.status!=='Approved/Sanctioned')).length}`);
+  set('cntLspApp',`Approved: ${lsp.filter(r=>(r.students||[]).some(s=>s.status==='Approved/Sanctioned')).length}`);
+  let lsrCnt=0;try{lsrCnt=Object.keys(JSON.parse(localStorage.getItem('csc_hafrada_v2_records')||'{}')).length;}catch(e){}
+  set('cntLsrSaved',`Saved Receipts: ${lsrCnt}`);
+  const lma=rd('dbms_lma_records_v1');
+  set('cntLmaProc',`Under Process: ${lma.filter(r=>(r.members||[]).some(m=>m.status!=='Approved/Sanctioned')).length}`);
+  set('cntLmaApp',`Approved: ${lma.filter(r=>(r.members||[]).some(m=>m.status==='Approved/Sanctioned')).length}`);
+  const smas=rd('dbms_smas_records_v1');
+  const smasAppSt=['Sanctioned','Disbursed Cases','Payment Failed Cases'];
+  set('cntSmasProc',`Under Process: ${smas.filter(r=>!smasAppSt.includes(r.status)).length}`);
+  set('cntSmasApp',`Approved: ${smas.filter(r=>smasAppSt.includes(r.status)).length}`);
+  const oap=rd('dbms_oap_records_v1');
+  set('cntOapProc',`Under Process: ${oap.filter(r=>r.status!=='Sanctioned').length}`);
+  set('cntOapApp',`Approved: ${oap.filter(r=>r.status==='Sanctioned').length}`);
+  const pnew=rd('dbms_pan_new_v1');
+  set('cntPanNewProc',`Under Process: ${pnew.filter(r=>r.status!=='Approved').length}`);
+  set('cntPanNewApp',`Approved: ${pnew.filter(r=>r.status==='Approved').length}`);
+  const pcorr=rd('dbms_pan_corr_v1');
+  set('cntPanCorrProc',`Under Process: ${pcorr.filter(r=>r.status!=='Approved').length}`);
+  set('cntPanCorrApp',`Approved: ${pcorr.filter(r=>r.status==='Approved').length}`);
+}
+
+function show(which){['homeScreen','loginScreen','welcomePortalScreen','dashboard','amDashboard','amCashbookScreen','amIncomeExpenseScreen','amDuesScreen','amReportsScreen','labourScholarshipsScreen','lspEntryScreen','lspUnderProcessScreen','lspApprovedScreen','lspReceiptsScreen','labourMarriageScreen','lmaEntryScreen','lmaUnderProcessScreen','lmaApprovedScreen','smasHubScreen','smasEntryScreen','smasUnderProcessScreen','smasApprovedScreen','oapHubScreen','oapEntryScreen','oapUnderProcessScreen','oapApprovedScreen','billsScreen','electricityScreen','electricityEntryScreen','paidBillsScreen','pendingBillsScreen','waterScreen','waterEntryScreen','waterPaidBillsScreen','waterPendingBillsScreen','labourScreen','newLabourCardsScreen','labourEntryScreen','labourUnderProcessScreen','labourApprovedScreen','renewalLabourCardsScreen','renewalEntryScreen','renewalUnderProcessScreen','renewalRenewedScreen','socialWelfareScreen','revenueScreen','incomeTaxScreen','panNewHubScreen','panNewEntryScreen','panNewUnderProcessScreen','panNewApprovedScreen','panCorrHubScreen','panCorrEntryScreen','panCorrUnderProcessScreen','panCorrApprovedScreen','revHubScreen','revEntryScreen','revUnderProcessScreen','revApprovedScreen'].forEach(id=>$(id).classList.toggle('hidden',id!==which));const _targetSec=$(which);if(_targetSec){const _isData=Boolean(_targetSec.querySelector('.table-wrap, .lc-table-wrap')||which==='lspReceiptsScreen');document.body.classList.toggle('data-fullscreen',_isData);}refreshSubmoduleCounts();if($('topUserSessionBar'))$('topUserSessionBar').classList.toggle('hidden',which==='homeScreen'||which==='loginScreen');if(!window._dbmsPopping){try{if(!history.state||history.state.screen!==which)history.pushState({screen:which},'','#'+which)}catch(_){}}window.scrollTo({top:0,behavior:'smooth'})}
 document.addEventListener('click',e=>{const back=e.target.closest('[data-water-back]');if(back){e.preventDefault();e.stopPropagation();show(back.dataset.waterBack)}},true);
 function syncUser(){username.value=role.value==='DM'?'DM_DBMS_KUP':'AM_DBMS_KUP'}
 window.dbmsCurrentRole='DM';
@@ -10228,6 +10289,10 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
     $('revHubAddSmall').textContent = `Auto File No. (${c.prefix}/Year/No)`;
     $('revHubFooter').textContent = `Database Management System 2.0 · ${c.short}`;
     $('revHubCountPill').textContent = `${list.length} FILE${list.length===1?'':'S'}`;
+    const _revApp = list.filter(r => r.status === 'Approved and Issued').length;
+    const _revProc = list.length - _revApp;
+    if($('cntRevProc')) $('cntRevProc').textContent = `Under Process: ${_revProc}`;
+    if($('cntRevApp')) $('cntRevApp').textContent = `Approved: ${_revApp}`;
     $('revFormPrefixPill').textContent = `${c.prefix} Auto Numbering`;
     $('revEntryEyebrow').textContent = `Revenue Department · ${c.short}`;
     $('revProcEyebrow').textContent = `${c.short} · Under Process`;
