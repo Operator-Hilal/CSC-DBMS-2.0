@@ -3369,7 +3369,7 @@ const $=id=>document.getElementById(id);
 // Department-specific Excel import: New Labour Cards and Electricity Bills only.
 function impNorm(v){return String(v??'').toLowerCase().replace(/[^a-z0-9]/g,'')}
 function impFind(row,aliases){const keys=Object.keys(row);for(const a of aliases){const k=keys.find(x=>impNorm(x)===impNorm(a));if(k!==undefined)return row[k]}return ''}
-function impDate(v){if(!v)return '';if(v instanceof Date&&!isNaN(v))return v.toISOString().slice(0,10);if(typeof v==='number'&&window.XLSX&&XLSX.SSF){const d=XLSX.SSF.parse_date_code(v);if(d)return `${d.y}-${String(d.m).padStart(2,'0')}-${String(d.d).padStart(2,'0')}`}const s=String(v).trim();if(/^\d{4}-\d{2}-\d{2}/.test(s))return s.slice(0,10);let m=s.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})$/);return m?`${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`:s}
+function impDate(v){if(v===null||v===undefined||v==='')return '';if(v instanceof Date&&!isNaN(v)){const d=new Date(v.getTime()+12*3600*1000);return `${d.getUTCFullYear()}-${String(d.getUTCMonth()+1).padStart(2,'0')}-${String(d.getUTCDate()).padStart(2,'0')}`}if(typeof v==='number'&&window.XLSX&&XLSX.SSF){const d=XLSX.SSF.parse_date_code(v);if(d)return `${d.y}-${String(d.m).padStart(2,'0')}-${String(d.d).padStart(2,'0')}`}const s=String(v).trim();if(!s)return '';if(/^\d{5}(\.\d+)?$/.test(s)&&Number(s)>20000&&Number(s)<80000&&window.XLSX&&XLSX.SSF){const d=XLSX.SSF.parse_date_code(Number(s));if(d)return `${d.y}-${String(d.m).padStart(2,'0')}-${String(d.d).padStart(2,'0')}`}let m=s.match(/^(\d{4})[\/-](\d{1,2})[\/-](\d{1,2})/);if(m)return `${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;m=s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})$/);if(m){const yr=m[3].length===2?('20'+m[3]):m[3];return `${yr}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`}const mons={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};m=s.match(/^(\d{1,2})[\s\/-]+([A-Za-z]{3,9})[\s,\/-]+(\d{2,4})$/);if(m){const mo=mons[m[2].slice(0,3).toLowerCase()];const yr=m[3].length===2?('20'+m[3]):m[3];if(mo)return `${yr}-${String(mo).padStart(2,'0')}-${m[1].padStart(2,'0')}`}return s}
 function impRead(file,cb){if(!window.XLSX){alert('Excel reader is unavailable. Please connect to the internet and reload the page.');return}const reader=new FileReader();reader.onload=e=>{try{const wb=XLSX.read(e.target.result,{type:'array',cellDates:true});const ws=wb.Sheets[wb.SheetNames[0]];cb(XLSX.utils.sheet_to_json(ws,{defval:'',raw:true}),wb.SheetNames[0])}catch(err){alert('Could not read this Excel file. Please check the file format.')}};reader.readAsArrayBuffer(file)}
 let lcExcelImportRows=[],ebExcelImportRows=[];
 $('lcOpenImport').addEventListener('click',()=>{$('lcImportPanel').classList.remove('hidden');$('lcImportPreview').innerHTML='';$('lcImportConfirm').classList.add('hidden')});
@@ -7619,7 +7619,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
             status: isRen ? 'Renewed' : 'Under Process',
             processOption: procOpt,
             renewalUpto: String(r['Renewal Upto']||'').trim(),
-            payment: String(r['Payment Status']||'Received').trim(),
+            payment: /^pending$/i.test(String(r['Payment Status']||'').trim()) ? 'Pending' : 'Received',
             photo:'', photoName:'', createdAt: new Date().toISOString(), updatedAt: new Date().toISOString()
           });
         });
@@ -7936,9 +7936,42 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
     const reader = new FileReader();
     reader.onload = ev => {
       try{
-        const wb = XLSX.read(new Uint8Array(ev.target.result), {type:'array'});
+        const wb = XLSX.read(new Uint8Array(ev.target.result), {type:'array', cellDates:true});
         const sheet = wb.Sheets[wb.SheetNames[0]];
-        const rows = XLSX.utils.sheet_to_json(sheet, {defval:''});
+        const rawRows = XLSX.utils.sheet_to_json(sheet, {defval:'', raw:true});
+        const normExcelDate = (v, isDateCol) => {
+          if(v===null||v===undefined||v==='') return '';
+          if(v instanceof Date && !isNaN(v)){
+            const d = new Date(v.getTime() + 12*3600*1000);
+            return `${d.getUTCFullYear()}-${String(d.getUTCMonth()+1).padStart(2,'0')}-${String(d.getUTCDate()).padStart(2,'0')}`;
+          }
+          if(typeof v === 'number' && isDateCol && v > 20000 && v < 80000 && XLSX.SSF){
+            const d = XLSX.SSF.parse_date_code(v);
+            if(d) return `${d.y}-${String(d.m).padStart(2,'0')}-${String(d.d).padStart(2,'0')}`;
+          }
+          const s = String(v).trim();
+          if(!isDateCol) return s;
+          if(/^\d{5}(\.\d+)?$/.test(s) && Number(s) > 20000 && Number(s) < 80000 && XLSX.SSF){
+            const d = XLSX.SSF.parse_date_code(Number(s));
+            if(d) return `${d.y}-${String(d.m).padStart(2,'0')}-${String(d.d).padStart(2,'0')}`;
+          }
+          let m = s.match(/^(\d{4})[\/-](\d{1,2})[\/-](\d{1,2})/);
+          if(m) return `${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;
+          m = s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})$/);
+          if(m){ const yr = m[3].length===2 ? ('20'+m[3]) : m[3]; return `${yr}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`; }
+          const mons={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+          m = s.match(/^(\d{1,2})[\s\/-]+([A-Za-z]{3,9})[\s,\/-]+(\d{2,4})$/);
+          if(m){ const mo = mons[m[2].slice(0,3).toLowerCase()]; const yr = m[3].length===2?('20'+m[3]):m[3]; if(mo) return `${yr}-${String(mo).padStart(2,'0')}-${m[1].padStart(2,'0')}`; }
+          return s;
+        };
+        const rows = rawRows.map(r => {
+          const out = {};
+          Object.keys(r).forEach(k => {
+            const isDateCol = /date|dob|renewal\s*from|from\s*date|upto|submission|approval|sanction|paid|due|bill/i.test(k);
+            out[k] = normExcelDate(r[k], isDateCol);
+          });
+          return out;
+        });
         parsedImportRows = rows;
         if(!rows.length){
           $('dbmsImportStatus').textContent = 'No data rows found in this file.';
@@ -10682,13 +10715,33 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
   }
 
   function normDate(v){
-    if(!v) return '';
-    if(v instanceof Date && !isNaN(v)) return v.toISOString().slice(0,10);
+    if(v===null||v===undefined||v==='') return '';
+    if(v instanceof Date && !isNaN(v)){
+      const d = new Date(v.getTime() + 12*3600*1000);
+      return `${d.getUTCFullYear()}-${String(d.getUTCMonth()+1).padStart(2,'0')}-${String(d.getUTCDate()).padStart(2,'0')}`;
+    }
+    if(typeof v==='number' && v>20000 && v<80000 && window.XLSX && XLSX.SSF){
+      const d = XLSX.SSF.parse_date_code(v);
+      if(d) return `${d.y}-${String(d.m).padStart(2,'0')}-${String(d.d).padStart(2,'0')}`;
+    }
     const s = String(v).trim();
-    let m = s.match(/^(\d{2})-(\d{2})-(\d{4})$/);
-    if(m) return `${m[3]}-${m[2]}-${m[1]}`;
-    m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-    if(m) return s;
+    if(!s) return '';
+    if(/^\d{5}(\.\d+)?$/.test(s) && Number(s)>20000 && Number(s)<80000 && window.XLSX && XLSX.SSF){
+      const d = XLSX.SSF.parse_date_code(Number(s));
+      if(d) return `${d.y}-${String(d.m).padStart(2,'0')}-${String(d.d).padStart(2,'0')}`;
+    }
+    let m = s.match(/^(\d{4})[\/-](\d{1,2})[\/-](\d{1,2})/);
+    if(m) return `${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;
+    m = s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})$/);
+    if(m){ const yr = m[3].length===2?('20'+m[3]):m[3]; return `${yr}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`; }
+    const mons={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+    m = s.match(/^(\d{1,2})[\s\/-]+([A-Za-z]{3,9})[\s,\/-]+(\d{2,4})$/);
+    if(m){ const mo = mons[m[2].slice(0,3).toLowerCase()]; const yr = m[3].length===2?('20'+m[3]):m[3]; if(mo) return `${yr}-${String(mo).padStart(2,'0')}-${m[1].padStart(2,'0')}`; }
+    const parsed = Date.parse(s);
+    if(!isNaN(parsed) && /[A-Za-z]{3}/.test(s)){
+      const d = new Date(parsed + 12*3600*1000);
+      return `${d.getUTCFullYear()}-${String(d.getUTCMonth()+1).padStart(2,'0')}-${String(d.getUTCDate()).padStart(2,'0')}`;
+    }
     return s;
   }
 
@@ -10912,12 +10965,16 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
         const wb = XLSX.read(ev.target.result, {type:'array', cellDates:true});
         const ws = wb.Sheets[wb.SheetNames[0]];
         const raw = XLSX.utils.sheet_to_json(ws, {defval:'', raw:true});
-        const getVal = (row, keys) => {
+        const getRaw = (row, keys) => {
           for(const k of Object.keys(row)){
             const nk = k.toLowerCase().replace(/[^a-z0-9]/g,'');
-            if(keys.includes(nk)) return String(row[k]||'').trim();
+            if(keys.includes(nk)) return row[k];
           }
           return '';
+        };
+        const getVal = (row, keys) => {
+          const v = getRaw(row, keys);
+          return v===null||v===undefined ? '' : String(v).trim();
         };
         const existing = loadRecs().slice();
         importBuffer = raw.map(row => {
@@ -10927,21 +10984,21 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
             id: 'rev_' + Date.now() + '_' + Math.random().toString(36).slice(2,7),
             fileNo: fileNo.toUpperCase(),
             year: yr,
-            entryDate: normDate(getVal(row, ['entrydate','dateofentry'])) || todayStr(),
+            entryDate: normDate(getRaw(row, ['entrydate','dateofentry'])) || todayStr(),
             receivedFrom: getVal(row, ['receivedfrom']) || 'Direct Applicant',
             tehsil: (getVal(row, ['tehsil']) || DEFAULT_TEHSIL).toUpperCase(),
             village: (getVal(row, ['village','villagehalqa','villagewardhalqa','halqa']) || 'HAFRADA').toUpperCase(),
             name: getVal(row, ['applicantname','applicantfullname','name']).toUpperCase(),
             father: getVal(row, ['fathersname','fathername','father']).toUpperCase(),
             mother: getVal(row, ['mothersname','mothername','mother']).toUpperCase(),
-            dob: normDate(getVal(row, ['dob','dateofbirth'])),
+            dob: normDate(getRaw(row, ['dob','dateofbirth'])),
             aadhar: getVal(row, ['aadharnumber','aadharno','aadhar','aadhaar']).replace(/\D/g,'').slice(0,12),
             mobile: getVal(row, ['mobilenumber','mobileno','mobile','phone']).replace(/\D/g,'').slice(0,10),
             address: getVal(row, ['fulladdress','address']).toUpperCase(),
             appNo: getVal(row, ['applicationno','appno','applicationnumber']).toUpperCase(),
-            subDate: normDate(getVal(row, ['submissiondate','subdate','dateofsubmission'])),
+            subDate: normDate(getRaw(row, ['submissiondate','subdate','dateofsubmission'])),
             certNo: getVal(row, ['certificateno','certno','certificatenumber']).toUpperCase(),
-            issueDate: normDate(getVal(row, ['issuedate','approvaldate'])),
+            issueDate: normDate(getRaw(row, ['issuedate','approvaldate'])),
             remarks: getVal(row, ['remarks','notes']).toUpperCase(),
             status: (()=>{ const s = getVal(row, ['status','stage','applicationstatus']); return /^(approved|issued|renewed|sanctioned|completed)/i.test(s) ? 'Approved and Issued' : (s || 'Not Submitted'); })()
           };
