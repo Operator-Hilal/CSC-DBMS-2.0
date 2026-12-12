@@ -1350,6 +1350,7 @@ body.data-fullscreen #lspReceiptsScreen .lsr-main {
   <button type="button" class="card" id="rlOpenAdd"><span class="ico">➕</span><strong>1. Add New Entry</strong><small>Enter a labour card renewal application</small></button>
   <button type="button" class="card" id="rlOpenProcess"><span class="ico">⏳</span><strong>2. Under Process Cards</strong><small>View applications at different renewal stages</small><span class="card-count-badge warn" id="cntRlProc">Under Process: 0</span></button>
   <button type="button" class="card" id="rlOpenRenewed"><span class="ico">✅</span><strong>3. Renewed Cards</strong><small>View successfully renewed labour cards</small><span class="card-count-badge ok" id="cntRlRen">Renewed: 0</span></button>
+  <button type="button" class="card" id="rlOpenExpired"><span class="ico">⏰</span><strong>4. Expired Labour Card Renewals</strong><small>Auto-expired Renewed cards &amp; 1-year old Approved New Cards</small><span class="card-count-badge danger" id="cntRlExp">Expired: 0</span></button>
  </div>
   <div class="panel" style="margin:18px 0;padding:18px;border:1px solid var(--line);border-radius:16px"><h3>📥 Import Renewal Labour Cards from Excel</h3><p>Upload an Excel file to import Renewal Labour Cards (supports both Not Submitted &amp; old Renewed cards).</p><button type="button" class="primary" data-open-import="rlc">Import Renewal Labour Cards Excel</button></div>
 <div class="bottom"><span>Database Management System 2.0 · Renewal Labour Cards</span></div>
@@ -1403,6 +1404,15 @@ body.data-fullscreen #lspReceiptsScreen .lsr-main {
  <div class="record-toolbar"><div class="filter-grid"><label>Search Records<input id="rlRenewedSearch" type="search" placeholder="Worker, registration number, mobile..."></label><label>Received From<select id="rlRenewedSource"><option value="">All Sources</option><option>CSC Hafrada</option><option>CSC Budnambal</option><option>CSC Tumina</option><option>Future Point Computers</option><option>CSC Marsary</option><option>Iris Computers</option><option>Quadri 2.0</option><option>CSC Trehgam</option><option>CSC Dhani</option><option>CSC Hirri</option><option>CSC Manzgam</option><option>Talib Computers</option><option>Other Cyber Cafe</option></select></label><label>Payment Status<select id="rlRenewedPayment"><option value="">All Payments</option><option>Received</option><option>Pending</option><option>Exempted</option></select></label><label>Year<select id="rlRenewedYear"><option value="">All Years</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option><option value="2027">2027</option><option value="2028">2028</option><option value="2029">2029</option><option value="2030">2030</option><option value="2031">2031</option><option value="2032">2032</option><option value="2033">2033</option><option value="2034">2034</option><option value="2035">2035</option></select></label><label>Renewal Upto From<input id="rlRenewedFrom" type="date"></label><label>Renewal Upto To<input id="rlRenewedTo" type="date"></label></div><div class="toolbar-actions"><button type="button" class="back" id="rlRenewedClear">Clear Filters</button><button type="button" class="back" id="rlRenewedSelectAllBtn">Select All</button><button type="button" class="bulk-del-btn" id="rlRenewedDeleteSelected" disabled>🗑️ Delete Selected (<span id="rlRenewedSelectedCount">0</span>)</button><button type="button" class="dbms-import-btn" data-open-import="rlc">📥 Import Excel</button><button type="button" id="rlRenewedExcel">Export Excel</button><button type="button" id="rlRenewedPdf">Export PDF</button></div></div>
  <div class="table-wrap"><table class="records-table rl-data-table"><thead><tr><th class="sel-col"><input type="checkbox" id="rlRenewedSelectAll" aria-label="Select all renewed"></th><th>S.No.</th><th>Worker Name</th><th>Parentage/Spouse</th><th>Full Address</th><th>Registration Number</th><th>Mobile</th><th>Renewal Years</th><th>Fee</th><th>Application Status</th><th>Renewal Upto</th><th>Received From</th><th>Payment</th><th>Actions</th></tr></thead><tbody id="rlRenewedRows"></tbody></table></div><div class="records-summary" id="rlRenewedSummary"></div>
  <div class="bottom"><span>Database Management System 2.0 · Renewed Cards</span></div>
+</section>
+
+<section id="renewalExpiredScreen" class="hidden">
+<div class="welcome"><div><div class="eyebrow">Renewal Labour Cards</div><h2>Expired Labour Card Renewals</h2><p>Auto-moved cards whose Renewal Upto date has passed or whose New Labour Card Approval completed 1 year.</p></div><div class="user-pill"><strong id="rlExpiredCount">0 RECORDS</strong><small>Expired cards ready for renewal</small></div></div>
+ <div class="top-back-bar"><button type="button" class="back" id="rlExpiredBack">← Back to Renewal Labour Cards</button></div>
+ <div class="record-toolbar"><div class="filter-grid"><label>Search Records<input id="rlExpiredSearch" type="search" placeholder="Worker, registration number, mobile..."></label><label>Source Type<select id="rlExpiredSourceType"><option value="">All Sources</option><option value="Renewed Card">Expired Renewed Card</option><option value="New Labour Card">New Card (1 Year Completed)</option></select></label><label>Received From<select id="rlExpiredSource"><option value="">All Centers</option><option>CSC Hafrada</option><option>CSC Budnambal</option><option>CSC Tumina</option><option>Future Point Computers</option><option>CSC Marsary</option><option>Iris Computers</option><option>Quadri 2.0</option><option>CSC Trehgam</option><option>CSC Dhani</option><option>CSC Hirri</option><option>CSC Manzgam</option><option>Talib Computers</option><option>Other Cyber Cafe</option></select></label><label>Expiry Year<select id="rlExpiredYear"><option value="">All Years</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option><option value="2027">2027</option><option value="2028">2028</option><option value="2029">2029</option><option value="2030">2030</option></select></label></div><div class="toolbar-actions"><button type="button" class="back" id="rlExpiredClear">Clear Filters</button><button type="button" id="rlExpiredExcel">Export Excel</button><button type="button" id="rlExpiredPdf">Export PDF</button></div></div>
+ <div class="toast" id="rlExpiredToast" role="status" style="margin-bottom:12px"></div>
+ <div class="table-wrap"><table class="records-table rl-data-table"><thead><tr><th>S.No.</th><th>Worker Name</th><th>Parentage/Spouse</th><th>Full Address</th><th>Registration Number</th><th>Mobile</th><th>Expired From</th><th>Expiry / Renewal Upto</th><th>Received From</th><th>Actions</th></tr></thead><tbody id="rlExpiredRows"></tbody></table></div><div class="records-summary" id="rlExpiredSummary"></div>
+ <div class="bottom"><span>Database Management System 2.0 · Expired Labour Card Renewals</span></div>
 </section>
 <section id="socialWelfareScreen" class="hidden">
 <div class="welcome"><div><div class="eyebrow">Data Manager · Social Welfare Department</div><h2>Social Welfare Department</h2><p>Select the scheme category you want to manage.</p></div><div class="user-pill"><strong>3 SUB-MODULES</strong><small>Welfare schemes</small></div></div>
@@ -3475,7 +3485,7 @@ function lcRenderProcess(){
   syncLcSelectionUI(stage.key,rows.map(r=>r.id));
  });
 }
-function lcApprovedFiltered(){const q=$('lcApprovedSearch').value.trim().toLowerCase(),source=$('lcApprovedSource').value,payment=$('lcApprovedPayment').value,yr=$('lcApprovedYear').value,from=$('lcApprovedFrom').value,to=$('lcApprovedTo').value;return lcGet().filter(r=>r.applicationStatus==='Approved').filter(r=>{const hay=[r.fileNo,r.workerName,r.parentage,r.address,r.mobile,r.applicationNo,r.registrationNo,r.receivedFrom,r.paymentStatus].join(' ').toLowerCase(),srcOk=!source||(source==='Other Cyber Cafe'?String(r.receivedFrom||'').startsWith('Other Cyber Cafe'):r.receivedFrom===source),day=String(r.approvalDate||''),rYear=(r.fileNo&&r.fileNo.split('/')[1])||day.slice(0,4)||String(r.createdAt||'').slice(0,4);return(!q||hay.includes(q))&&srcOk&&(!payment||r.paymentStatus===payment)&&(!yr||rYear===yr)&&(!from||day>=from)&&(!to||day<=to)})}
+function lcApprovedFiltered(){const q=$('lcApprovedSearch').value.trim().toLowerCase(),source=$('lcApprovedSource').value,payment=$('lcApprovedPayment').value,yr=$('lcApprovedYear').value,from=$('lcApprovedFrom').value,to=$('lcApprovedTo').value;return lcGet().filter(r=>r.applicationStatus==='Approved'&&!r.movedToRenewalExpired).filter(r=>{const hay=[r.fileNo,r.workerName,r.parentage,r.address,r.mobile,r.applicationNo,r.registrationNo,r.receivedFrom,r.paymentStatus].join(' ').toLowerCase(),srcOk=!source||(source==='Other Cyber Cafe'?String(r.receivedFrom||'').startsWith('Other Cyber Cafe'):r.receivedFrom===source),day=String(r.approvalDate||''),rYear=(r.fileNo&&r.fileNo.split('/')[1])||day.slice(0,4)||String(r.createdAt||'').slice(0,4);return(!q||hay.includes(q))&&srcOk&&(!payment||r.paymentStatus===payment)&&(!yr||rYear===yr)&&(!from||day>=from)&&(!to||day<=to)})}
 document.addEventListener('click',e=>{
  const btn=e.target.closest('[data-pay-rcv^="lc:"]');if(!btn)return;
  const id=btn.dataset.payRcv.slice(3);
@@ -3706,12 +3716,14 @@ function refreshSubmoduleCounts(){
   const wb=rd('dbms20_water_entries');
   set('cntWbPending',`Pending Bills: ${wb.filter(x=>x.status!=='Paid').length}`);
   set('cntWbPaid',`Paid Bills: ${wb.filter(x=>x.status==='Paid').length}`);
+  if(typeof window.syncExpiredLabourCards==='function') window.syncExpiredLabourCards();
   const lc=rd('dbms20_new_labour_cards');
   set('cntLcProc',`Under Process: ${lc.filter(x=>x.applicationStatus!=='Approved').length}`);
-  set('cntLcApp',`Approved: ${lc.filter(x=>x.applicationStatus==='Approved').length}`);
+  set('cntLcApp',`Approved: ${lc.filter(x=>x.applicationStatus==='Approved'&&!x.movedToRenewalExpired).length}`);
   const rl=rd('dbms20_renewal_labour_cards');
-  set('cntRlProc',`Under Process: ${rl.filter(x=>x.status!=='Renewed').length}`);
+  set('cntRlProc',`Under Process: ${rl.filter(x=>x.status==='Under Process').length}`);
   set('cntRlRen',`Renewed: ${rl.filter(x=>x.status==='Renewed').length}`);
+  set('cntRlExp',`Expired: ${rl.filter(x=>x.status==='Expired').length}`);
   const lsp=rd('dbms_lsp_records_v1');
   set('cntLspProc',`Under Process: ${lsp.filter(r=>(r.students||[]).some(s=>s.status!=='Approved/Sanctioned')).length}`);
   set('cntLspApp',`Approved: ${lsp.filter(r=>(r.students||[]).some(s=>s.status==='Approved/Sanctioned')).length}`);
@@ -3735,7 +3747,7 @@ function refreshSubmoduleCounts(){
   set('cntPanCorrApp',`Approved: ${pcorr.filter(r=>r.status==='Approved').length}`);
 }
 
-function show(which){['homeScreen','loginScreen','welcomePortalScreen','dashboard','amDashboard','amCashbookScreen','amIncomeExpenseScreen','amDuesScreen','amReportsScreen','labourScholarshipsScreen','lspEntryScreen','lspUnderProcessScreen','lspApprovedScreen','lspReceiptsScreen','labourMarriageScreen','lmaEntryScreen','lmaUnderProcessScreen','lmaApprovedScreen','smasHubScreen','smasEntryScreen','smasUnderProcessScreen','smasApprovedScreen','oapHubScreen','oapEntryScreen','oapUnderProcessScreen','oapApprovedScreen','billsScreen','electricityScreen','electricityEntryScreen','paidBillsScreen','pendingBillsScreen','waterScreen','waterEntryScreen','waterPaidBillsScreen','waterPendingBillsScreen','labourScreen','newLabourCardsScreen','labourEntryScreen','labourUnderProcessScreen','labourApprovedScreen','renewalLabourCardsScreen','renewalEntryScreen','renewalUnderProcessScreen','renewalRenewedScreen','socialWelfareScreen','revenueScreen','incomeTaxScreen','panNewHubScreen','panNewEntryScreen','panNewUnderProcessScreen','panNewApprovedScreen','panCorrHubScreen','panCorrEntryScreen','panCorrUnderProcessScreen','panCorrApprovedScreen','revHubScreen','revEntryScreen','revUnderProcessScreen','revApprovedScreen'].forEach(id=>$(id).classList.toggle('hidden',id!==which));const _targetSec=$(which);if(_targetSec){const _isData=Boolean(_targetSec.querySelector('.table-wrap, .lc-table-wrap')||which==='lspReceiptsScreen');document.body.classList.toggle('data-fullscreen',_isData);}refreshSubmoduleCounts();if($('topUserSessionBar'))$('topUserSessionBar').classList.toggle('hidden',which==='homeScreen'||which==='loginScreen');if(!window._dbmsPopping){try{if(!history.state||history.state.screen!==which)history.pushState({screen:which},'','#'+which)}catch(_){}}window.scrollTo({top:0,behavior:'smooth'})}
+function show(which){['homeScreen','loginScreen','welcomePortalScreen','dashboard','amDashboard','amCashbookScreen','amIncomeExpenseScreen','amDuesScreen','amReportsScreen','labourScholarshipsScreen','lspEntryScreen','lspUnderProcessScreen','lspApprovedScreen','lspReceiptsScreen','labourMarriageScreen','lmaEntryScreen','lmaUnderProcessScreen','lmaApprovedScreen','smasHubScreen','smasEntryScreen','smasUnderProcessScreen','smasApprovedScreen','oapHubScreen','oapEntryScreen','oapUnderProcessScreen','oapApprovedScreen','billsScreen','electricityScreen','electricityEntryScreen','paidBillsScreen','pendingBillsScreen','waterScreen','waterEntryScreen','waterPaidBillsScreen','waterPendingBillsScreen','labourScreen','newLabourCardsScreen','labourEntryScreen','labourUnderProcessScreen','labourApprovedScreen','renewalLabourCardsScreen','renewalEntryScreen','renewalUnderProcessScreen','renewalRenewedScreen','renewalExpiredScreen','socialWelfareScreen','revenueScreen','incomeTaxScreen','panNewHubScreen','panNewEntryScreen','panNewUnderProcessScreen','panNewApprovedScreen','panCorrHubScreen','panCorrEntryScreen','panCorrUnderProcessScreen','panCorrApprovedScreen','revHubScreen','revEntryScreen','revUnderProcessScreen','revApprovedScreen'].forEach(id=>$(id).classList.toggle('hidden',id!==which));const _targetSec=$(which);if(_targetSec){const _isData=Boolean(_targetSec.querySelector('.table-wrap, .lc-table-wrap')||which==='lspReceiptsScreen');document.body.classList.toggle('data-fullscreen',_isData);}refreshSubmoduleCounts();if($('topUserSessionBar'))$('topUserSessionBar').classList.toggle('hidden',which==='homeScreen'||which==='loginScreen');if(!window._dbmsPopping){try{if(!history.state||history.state.screen!==which)history.pushState({screen:which},'','#'+which)}catch(_){}}window.scrollTo({top:0,behavior:'smooth'})}
 document.addEventListener('click',e=>{const back=e.target.closest('[data-water-back]');if(back){e.preventDefault();e.stopPropagation();show(back.dataset.waterBack)}},true);
 function syncUser(){username.value=role.value==='DM'?'DM_DBMS_KUP':'AM_DBMS_KUP'}
 window.dbmsCurrentRole='DM';
@@ -11255,6 +11267,238 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
     document.querySelectorAll('main > section:not(.hidden) input[type="checkbox"]:checked').forEach(cb=>{ cb.checked = false; cb.dispatchEvent(new Event('change',{bubbles:true})); });
     setTimeout(syncAllSubmitSelected, 40);
   });
+})();
+</script>
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const RL_KEY = 'dbms20_renewal_labour_cards';
+  const LC_KEY = 'dbms20_new_labour_cards';
+
+  function localToday(){
+    const d = new Date();
+    return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  }
+  function normYmd(v){
+    if(!v) return '';
+    const s = String(v).trim();
+    if(/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+    const m = s.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})$/);
+    return m ? `${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}` : '';
+  }
+  function addOneYear(ymd){
+    const s = normYmd(ymd);
+    if(!s) return '';
+    const [y,m,d] = s.split('-').map(Number);
+    const dt = new Date(y+1, m-1, d);
+    if(dt.getMonth() !== m-1) dt.setDate(0);
+    return dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0');
+  }
+  function fmtDmy(v){
+    const s = normYmd(v);
+    if(!s) return v || '—';
+    const [y,m,d] = s.split('-');
+    return `${d}-${m}-${y}`;
+  }
+  function esc(v){ return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+  let syncing = false;
+  window.syncExpiredLabourCards = function(){
+    if(syncing) return;
+    syncing = true;
+    try{
+      const today = localToday();
+      let rl = [], lc = [];
+      try{ rl = JSON.parse(localStorage.getItem(RL_KEY)||'[]'); }catch(e){ rl=[]; }
+      try{ lc = JSON.parse(localStorage.getItem(LC_KEY)||'[]'); }catch(e){ lc=[]; }
+      let rlChanged = false, lcChanged = false;
+
+      // 1. Move Renewed Cards whose Renewal Upto date has passed (upto < today)
+      rl.forEach(r=>{
+        if(r.status === 'Renewed'){
+          const upto = normYmd(r.renewalUpto);
+          if(upto && upto < today){
+            r.status = 'Expired';
+            r.sourceType = r.sourceType || 'Renewed Card';
+            r.renewalUpto = upto;
+            r.expiredAt = today;
+            r.updatedAt = new Date().toISOString();
+            rlChanged = true;
+          }
+        }
+      });
+
+      // 2. Move Approved New Labour Cards whose Date of Approval + 1 Year <= today
+      const existingLcIds = new Set(rl.filter(r=>r.sourceLcId).map(r=>String(r.sourceLcId)));
+      lc.forEach(c=>{
+        if(c.applicationStatus === 'Approved' && !c.movedToRenewalExpired && c.approvalDate){
+          const expDate = addOneYear(c.approvalDate);
+          if(expDate && today >= expDate){
+            if(!existingLcIds.has(String(c.id))){
+              rl.unshift({
+                id: Date.now() + Math.floor(Math.random()*100000),
+                fileNo: `CSC-HAF-RLC/${today.slice(0,4)}/${String(rl.length+1).padStart(3,'0')}`,
+                sourceLcId: c.id,
+                sourceType: 'New Labour Card',
+                workerName: c.workerName || '',
+                parentage: c.parentage || '',
+                address: c.address || '',
+                registration: c.registrationNo || '',
+                mobile: c.mobile || '',
+                renewalFrom: normYmd(c.approvalDate),
+                years: 1,
+                fee: 120,
+                receivedFrom: c.receivedFrom || 'CSC Hafrada',
+                status: 'Expired',
+                processOption: '',
+                renewalUpto: expDate,
+                approvalDate: normYmd(c.approvalDate),
+                payment: c.paymentStatus || 'Received',
+                expiredAt: today,
+                createdAt: new Date().toISOString(),
+                updatedAt: new Date().toISOString()
+              });
+              existingLcIds.add(String(c.id));
+              rlChanged = true;
+            }
+            c.movedToRenewalExpired = true;
+            c.updatedAt = new Date().toISOString();
+            lcChanged = true;
+          }
+        }
+      });
+
+      if(rlChanged) localStorage.setItem(RL_KEY, JSON.stringify(rl));
+      if(lcChanged) localStorage.setItem(LC_KEY, JSON.stringify(lc));
+    } finally {
+      syncing = false;
+    }
+  };
+
+  function getFilteredExpired(){
+    window.syncExpiredLabourCards();
+    let arr = [];
+    try{ arr = JSON.parse(localStorage.getItem(RL_KEY)||'[]'); }catch(e){ arr=[]; }
+    arr = arr.filter(r=>r.status==='Expired');
+    const q = ($('rlExpiredSearch')?.value||'').trim().toLowerCase();
+    const st = $('rlExpiredSourceType')?.value||'';
+    const src = $('rlExpiredSource')?.value||'';
+    const yr = $('rlExpiredYear')?.value||'';
+    if(q) arr = arr.filter(r=>[r.fileNo,r.workerName,r.parentage,r.registration,r.mobile,r.address].join(' ').toLowerCase().includes(q));
+    if(st) arr = arr.filter(r=>(r.sourceType||'Renewed Card')===st);
+    if(src) arr = arr.filter(r=>r.receivedFrom===src || String(r.receivedFrom||'').startsWith(src+' - '));
+    if(yr) arr = arr.filter(r=>String(r.renewalUpto||'').startsWith(yr));
+    return arr;
+  }
+
+  window.renderRlExpired = function(){
+    const rows = getFilteredExpired();
+    const tbody = $('rlExpiredRows');
+    if(!tbody) return;
+    tbody.innerHTML = rows.length ? rows.map((r,i)=>`<tr>
+      <td><strong>${i+1}</strong><div style="margin-top:4px"><span class="lc-data-code" style="font-size:11px">${esc(r.fileNo||'')}</span></div></td>
+      <td><span class="lc-cell-primary">${esc(r.workerName)}</span></td>
+      <td>${esc(r.parentage)}</td>
+      <td style="white-space:normal;min-width:170px">${esc(r.address)}</td>
+      <td><span class="lc-data-code">${esc(r.registration||'—')}</span></td>
+      <td>${esc(r.mobile)}</td>
+      <td><span class="status-pill ${r.sourceType==='New Labour Card'?'submitted':'pending'}">${esc(r.sourceType==='New Labour Card'?'New Card (1 Yr)':'Renewed Card')}</span></td>
+      <td><strong style="color:#b91c1c">${esc(fmtDmy(r.renewalUpto))}</strong></td>
+      <td>${esc(r.receivedFrom)}</td>
+      <td><div class="row-actions"><button type="button" class="mini-action receipt" data-rl-send-renewal="${esc(r.id)}">Send For Renewal →</button></div></td>
+    </tr>`).join('') : `<tr><td colspan="10" style="text-align:center;padding:24px;color:#64748b">No expired labour cards found.</td></tr>`;
+
+    if($('rlExpiredCount')) $('rlExpiredCount').textContent = `${rows.length} RECORDS`;
+    if($('rlExpiredSummary')) $('rlExpiredSummary').textContent = `Showing ${rows.length} expired labour card(s).`;
+    if($('cntRlExp')){
+      let total = 0;
+      try{ total = JSON.parse(localStorage.getItem(RL_KEY)||'[]').filter(r=>r.status==='Expired').length; }catch(e){}
+      $('cntRlExp').textContent = `Expired: ${total}`;
+    }
+  };
+
+  if($('rlOpenExpired')) $('rlOpenExpired').addEventListener('click', ()=>{
+    window.renderRlExpired();
+    if(typeof show==='function') show('renewalExpiredScreen');
+  });
+  if($('rlExpiredBack')) $('rlExpiredBack').addEventListener('click', ()=>{
+    if(typeof refreshSubmoduleCounts==='function') refreshSubmoduleCounts();
+    if(typeof show==='function') show('renewalLabourCardsScreen');
+  });
+  ['rlExpiredSearch','rlExpiredSourceType','rlExpiredSource','rlExpiredYear'].forEach(id=>{
+    const el = $(id);
+    if(el) el.addEventListener(id==='rlExpiredSearch'?'input':'change', window.renderRlExpired);
+  });
+  if($('rlExpiredClear')) $('rlExpiredClear').addEventListener('click', ()=>{
+    if($('rlExpiredSearch')) $('rlExpiredSearch').value = '';
+    if($('rlExpiredSourceType')) $('rlExpiredSourceType').value = '';
+    if($('rlExpiredSource')) $('rlExpiredSource').value = '';
+    if($('rlExpiredYear')) $('rlExpiredYear').value = '';
+    window.renderRlExpired();
+  });
+
+  document.addEventListener('click', e=>{
+    const btn = e.target.closest('[data-rl-send-renewal]');
+    if(!btn) return;
+    const id = String(btn.dataset.rlSendRenewal);
+    let arr = [];
+    try{ arr = JSON.parse(localStorage.getItem(RL_KEY)||'[]'); }catch(e){ arr=[]; }
+    const rec = arr.find(r=>String(r.id)===id);
+    if(!rec) return;
+    const today = localToday();
+    rec.status = 'Under Process';
+    rec.processOption = 'Not Submitted';
+    rec.renewalFrom = today;
+    rec.renewalUpto = '';
+    rec.years = rec.years || 1;
+    rec.fee = (rec.years || 1) * 120;
+    rec.payment = 'Pending';
+    rec.updatedAt = new Date().toISOString();
+    localStorage.setItem(RL_KEY, JSON.stringify(arr));
+    window.renderRlExpired();
+    if(typeof window.rlRefreshAll==='function') window.rlRefreshAll();
+    if(typeof refreshSubmoduleCounts==='function') refreshSubmoduleCounts();
+    const t = $('rlExpiredToast');
+    if(t){
+      t.textContent = `✓ "${rec.workerName}" moved to Under Process → Not Submitted!`;
+      t.style.display = 'block';
+      setTimeout(()=>{ t.style.display = 'none'; }, 4000);
+    }
+  });
+
+  if($('rlExpiredExcel')) $('rlExpiredExcel').addEventListener('click', ()=>{
+    const rows = getFilteredExpired();
+    if(!rows.length || !window.XLSX){ alert('No expired records to export.'); return; }
+    const data = rows.map((r,i)=>({
+      'S.No.': i+1,
+      'File No': r.fileNo||'',
+      'Worker Name': r.workerName||'',
+      'Parentage/Spouse': r.parentage||'',
+      'Full Address': r.address||'',
+      'Registration Number': r.registration||'',
+      'Mobile': r.mobile||'',
+      'Expired From': r.sourceType||'Renewed Card',
+      'Expiry / Renewal Upto': fmtDmy(r.renewalUpto),
+      'Received From': r.receivedFrom||''
+    }));
+    const ws = XLSX.utils.json_to_sheet(data);
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, 'Expired Labour Cards');
+    XLSX.writeFile(wb, 'Expired_Labour_Card_Renewals.xlsx');
+  });
+
+  if($('rlExpiredPdf')) $('rlExpiredPdf').addEventListener('click', ()=>{
+    const rows = getFilteredExpired();
+    if(!rows.length){ alert('No expired records to export.'); return; }
+    const w = window.open('', '_blank', 'width=1100,height=780');
+    if(!w){ alert('Allow pop-ups to print PDF.'); return; }
+    w.document.write(`<!doctype html><html><head><title>Expired Labour Card Renewals</title><style>body{font-family:Arial,sans-serif;padding:16px}h2{margin:0 0 10px;color:#0f2b4d}table{width:100%;border-collapse:collapse;font-size:11px}th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:center}th{background:#eef2f7}@page{size:landscape;margin:8mm}</style></head><body><h2>Expired Labour Card Renewals (${rows.length})</h2><table><thead><tr><th>S.No.</th><th>Worker Name</th><th>Parentage/Spouse</th><th>Full Address</th><th>Registration No.</th><th>Mobile</th><th>Expired From</th><th>Expiry / Renewal Upto</th><th>Received From</th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.workerName)}</td><td>${esc(r.parentage)}</td><td>${esc(r.address)}</td><td>${esc(r.registration)}</td><td>${esc(r.mobile)}</td><td>${esc(r.sourceType||'Renewed Card')}</td><td>${esc(fmtDmy(r.renewalUpto))}</td><td>${esc(r.receivedFrom)}</td></tr>`).join('')}</tbody></table><script>window.onload=()=>window.print()<\/script></body></html>`);
+    w.document.close();
+  });
+
+  // Run initial expiry sync on page load
+  window.syncExpiredLabourCards();
+  if(typeof refreshSubmoduleCounts==='function') refreshSubmoduleCounts();
 })();
 </script>
 </body></html>
