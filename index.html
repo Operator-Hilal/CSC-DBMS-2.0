@@ -705,6 +705,127 @@ textarea::placeholder {
   gap: 10px;
   margin: 12px 0 14px;
 }
+
+/* === SCHOLARSHIP RECEIPTS (A4 SYSTEM) === */
+#lspReceiptsScreen .lsr-app-root{--navy:#123d63;--blue:#1d5b8e;--bg:#f2f5f8;--line:#d8e0e8;--text:#1f2937;--muted:#64748b;background:var(--bg);color:var(--text);font:14px Arial,sans-serif;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+#lspReceiptsScreen .lsr-app-root *{box-sizing:border-box}
+#lspReceiptsScreen .lsr-header{background:var(--navy);color:#fff;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+#lspReceiptsScreen .lsr-header h1{margin:0;font-size:20px;color:#fff}
+#lspReceiptsScreen .lsr-header small{opacity:.85;color:#e2e8f0}
+#lspReceiptsScreen .lsr-nav{display:flex;gap:6px;flex-wrap:wrap;background:#fff;padding:10px 18px;border-bottom:1px solid var(--line)}
+#lspReceiptsScreen .lsr-nav button{background:#eaf0f5;color:#24425e;border:0;border-radius:6px;padding:9px 12px;font-weight:700;cursor:pointer}
+#lspReceiptsScreen .lsr-nav button.active{background:var(--blue);color:#fff}
+#lspReceiptsScreen .lsr-main{max-width:1400px;margin:20px auto;padding:0 16px 24px}
+#lspReceiptsScreen .lsr-tab{display:none}#lspReceiptsScreen .lsr-tab.active{display:block}
+#lspReceiptsScreen .layout{display:grid;grid-template-columns:minmax(310px,440px) minmax(0,1fr);gap:18px;align-items:start}
+#lspReceiptsScreen .panel{background:#fff;border:1px solid var(--line);border-radius:11px;padding:17px;box-shadow:0 2px 10px #0f29400a}
+#lspReceiptsScreen .panel h2{font-size:16px;color:var(--navy);margin:0 0 14px}
+#lspReceiptsScreen .panel h3{font-size:14px;margin:0 0 10px;color:var(--navy)}
+#lspReceiptsScreen .section{border-top:1px solid #e7edf2;margin-top:16px;padding-top:14px}
+#lspReceiptsScreen .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#lspReceiptsScreen .field{display:flex;flex-direction:column;gap:4px}
+#lspReceiptsScreen .field.full{grid-column:1/-1}
+#lspReceiptsScreen .lsr-app-root label{font-size:12px;font-weight:700;color:#475569}
+#lspReceiptsScreen .lsr-app-root input,#lspReceiptsScreen .lsr-app-root select{width:100%;min-width:0;padding:9px;border:1px solid #cbd5e1;border-radius:6px;font:14px Arial;background:#fff;color:#1f2937}
+#lspReceiptsScreen .lsr-app-root input:focus,#lspReceiptsScreen .lsr-app-root select:focus{outline:2px solid #bfdbfe;border-color:#60a5fa}
+#lspReceiptsScreen .lsr-app-root button{border:0;border-radius:6px;padding:9px 12px;background:var(--blue);color:#fff;font-weight:700;cursor:pointer}
+#lspReceiptsScreen .lsr-app-root button.secondary{background:#e8eef4;color:#24425e}
+#lspReceiptsScreen .lsr-app-root button.danger{background:#a83232;color:#fff}
+#lspReceiptsScreen .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+#lspReceiptsScreen .hint{color:var(--muted);font-size:12px;line-height:1.5}
+#lspReceiptsScreen .member{display:grid;grid-template-columns:1.5fr 1fr .65fr 32px;gap:6px;margin-bottom:7px}
+#lspReceiptsScreen .member button{padding:7px;background:#fce8e8;color:#9b2525}
+#lspReceiptsScreen .checks{display:grid;gap:7px}
+#lspReceiptsScreen .checks label{display:flex;align-items:center;gap:7px;font-weight:500}
+#lspReceiptsScreen .checks input{width:auto}
+#lspReceiptsScreen .table-wrap{overflow:auto;max-height:none}
+#lspReceiptsScreen table.list{width:100%;border-collapse:collapse;background:white;min-width:0}
+#lspReceiptsScreen table.list th,#lspReceiptsScreen table.list td{border-bottom:1px solid #e4eaf0;padding:9px;text-align:left;font-size:13px;white-space:nowrap}
+#lspReceiptsScreen table.list th{background:#f4f7fa;color:#43556a;position:static}
+#lspReceiptsScreen .searchbar{display:flex;gap:8px;margin-bottom:12px}#lspReceiptsScreen .searchbar input{flex:1}
+#lspReceiptsScreen .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+#lspReceiptsScreen .stat{background:white;border:1px solid var(--line);border-radius:10px;padding:14px}
+#lspReceiptsScreen .stat strong{display:block;font-size:24px;color:var(--navy);margin-top:5px}
+#lspReceiptsScreen .notice{padding:11px;border-radius:7px;background:#fff8e6;border:1px solid #f0d99a;color:#704f0b;font-size:12px;line-height:1.5}
+#lspReceiptsScreen .preview{overflow:auto;background:#dfe5eb;padding:12px;border-radius:8px}
+#lspReceiptsScreen .paper{background:#fff;color:#1d2939;width:210mm;min-height:297mm;margin:auto;padding:10mm 12mm;font-family:Arial,Helvetica,sans-serif;font-size:10pt;box-shadow:0 2px 10px #0002}
+#lspReceiptsScreen .paper-border{border:1.4px solid #244b6b;min-height:277mm;padding:8mm 8mm 6mm;position:relative}
+#lspReceiptsScreen .receipt-head{display:flex;justify-content:space-between;align-items:center;gap:10mm;padding:1mm 1mm 4mm}
+#lspReceiptsScreen .brand-name{font-size:23pt;letter-spacing:1.2px;font-weight:800;color:#123d63}
+#lspReceiptsScreen .brand-sub{font-size:8pt;letter-spacing:1.1px;color:#526579;font-weight:700;margin-top:1mm}
+#lspReceiptsScreen .receipt-mark{text-align:right}
+#lspReceiptsScreen .receipt-label{display:inline-block;background:#123d63;color:#fff;font-size:11pt;font-weight:800;letter-spacing:1px;padding:8px 13px;border-radius:3px}
+#lspReceiptsScreen .session-label{font-size:8pt;color:#526579;font-weight:700;margin-top:6px;letter-spacing:.5px}
+#lspReceiptsScreen .receipt-rule{height:3px;background:#1d5b8e;margin:1mm 0 4mm}
+#lspReceiptsScreen .file-date-row{display:flex;justify-content:space-between;align-items:center;margin:0 1mm 5mm}
+#lspReceiptsScreen .file-number{font-size:11pt;font-weight:800;color:#123d63;border:1px solid #8da8bf;padding:6px 10px;border-radius:3px}
+#lspReceiptsScreen .file-number span{font-size:14pt;margin-left:6px}
+#lspReceiptsScreen .date-number{font-size:9pt;color:#46576a}#lspReceiptsScreen .date-number strong{color:#172b3e;margin-left:4px}
+#lspReceiptsScreen .section-heading{display:flex;align-items:center;gap:8px;background:#edf3f8;border-left:3px solid #1d5b8e;padding:7px 9px;margin:4mm 0 3mm;font-size:9pt;font-weight:800;letter-spacing:.55px;color:#173f60}
+#lspReceiptsScreen .section-number{display:inline-flex;align-items:center;justify-content:center;background:#1d5b8e;color:#fff;border-radius:2px;width:19px;height:19px;font-size:8pt}
+#lspReceiptsScreen .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 9mm;margin:0 2mm 3mm}
+#lspReceiptsScreen .info-item{min-height:17mm;border-bottom:1px solid #d8e0e8;padding:2.5mm 1mm 2mm;display:flex;flex-direction:column;gap:2mm;align-items:center;justify-content:center}
+#lspReceiptsScreen .info-label{font-size:8pt;letter-spacing:.65px;color:#52677b;font-weight:800;text-align:center}
+#lspReceiptsScreen .info-value{font-size:12pt;color:#172b3e;font-weight:700;min-height:4mm;overflow-wrap:anywhere;text-align:center;width:100%}
+#lspReceiptsScreen .beneficiary-table{width:100%;border-collapse:collapse;margin:2mm 0 3mm;font-size:9pt;min-width:0}
+#lspReceiptsScreen .beneficiary-table th{background:#eaf1f7;color:#183e5d;font-size:8pt;letter-spacing:.3px;padding:8px 6px;border:1px solid #9eafbf;text-align:center;position:static}
+#lspReceiptsScreen .beneficiary-table td{padding:8px 6px;border:1px solid #b9c5d0;text-align:center;min-height:8mm}
+#lspReceiptsScreen .received-line{margin:4mm 1mm 3mm;padding:3mm 2mm;border-top:1px solid #cbd5df;border-bottom:1px solid #cbd5df;text-align:center;font-size:10pt;font-weight:800;letter-spacing:.45px;color:#234b6b}
+#lspReceiptsScreen .received-line b{margin:0 3px;color:#123d63}
+#lspReceiptsScreen .received-line span{display:inline-block;min-width:28mm;border-bottom:1px solid #64788b;text-align:center;color:#172b3e}
+#lspReceiptsScreen .operator-info .info-item{min-height:14mm}
+#lspReceiptsScreen .verification-grid{display:grid;grid-template-columns:1fr 1fr;gap:5mm;margin:3mm 0}
+#lspReceiptsScreen .documents-box,#lspReceiptsScreen .verification-text{border:1px solid #b9c7d3;border-radius:3px;padding:3mm 3.5mm;font-size:9.5pt;line-height:1.55}
+#lspReceiptsScreen .box-heading{font-size:8pt;font-weight:800;color:#1c4c70;letter-spacing:.45px;border-bottom:1px solid #d7e0e8;padding-bottom:2mm;margin-bottom:2mm}
+#lspReceiptsScreen .verification-text{font-size:10.5pt;line-height:1.65;text-align:justify;text-justify:inter-word}
+#lspReceiptsScreen .operator-verified{display:flex;align-items:center;justify-content:center;gap:7px;margin:3mm 0 1mm;padding:2.2mm 2mm;border:1px solid #b8d7c3;border-radius:3px;background:#f3faf5;color:#245b3b;font-size:8.5pt;font-weight:800;letter-spacing:.35px;text-align:center}
+#lspReceiptsScreen .operator-verified .check-icon{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;flex:0 0 18px;border-radius:50%;background:#2f855a;color:#fff;font-size:12pt;font-weight:900;line-height:1}
+#lspReceiptsScreen .doc-row{display:flex;gap:7px;align-items:flex-start;margin:1mm 0}
+#lspReceiptsScreen .doc-row span{font-weight:bold;color:#1d5b8e;font-size:11pt;line-height:1}
+#lspReceiptsScreen .verification-date{border-top:1px solid #d7e0e8;margin-top:3mm;padding-top:2mm;font-size:8pt}
+#lspReceiptsScreen .signature-row{display:flex;justify-content:space-between;gap:15mm;margin:8mm 3mm 0;text-align:center}
+#lspReceiptsScreen .signature{width:43%;font-size:9pt;color:#243b50;letter-spacing:.4px;display:flex;flex-direction:column;align-items:stretch}
+#lspReceiptsScreen .signature-line{border-top:1px solid #64788b;width:100%;margin-bottom:2mm}
+#lspReceiptsScreen .seal-sign-space{height:25mm;display:block;width:100%;margin:0 auto 2mm}
+#lspReceiptsScreen .signature b,#lspReceiptsScreen .signature small{display:block;text-align:center}
+#lspReceiptsScreen .signature small{font-size:7pt;margin-top:1mm;color:#64788b}
+#lspReceiptsScreen .footer-note{position:absolute;bottom:3mm;left:8mm;right:8mm;border-top:1px solid #d8e0e8;padding-top:2mm;text-align:center;font-size:7pt;color:#748397;letter-spacing:.6px}
+@media(max-width:950px){#lspReceiptsScreen .layout{grid-template-columns:1fr}#lspReceiptsScreen .stats{grid-template-columns:1fr 1fr}}
+@media print{
+ body.printing-lsp-a4 > *:not(#lspReceiptsScreen){display:none!important}
+ body.printing-lsp-a4{background:#fff!important;margin:0!important;padding:0!important}
+ body.printing-lsp-a4 #lspReceiptsScreen{display:block!important;margin:0!important;padding:0!important;max-width:none!important;width:100%!important}
+ body.printing-lsp-a4 #lspReceiptsScreen > .welcome,
+ body.printing-lsp-a4 #lspReceiptsScreen > .top-back-bar,
+ body.printing-lsp-a4 #lspReceiptsScreen .lsr-header,
+ body.printing-lsp-a4 #lspReceiptsScreen .lsr-nav,
+ body.printing-lsp-a4 #lspReceiptsScreen .form-panel,
+ body.printing-lsp-a4 #lspReceiptsScreen .preview-title,
+ body.printing-lsp-a4 #lspReceiptsScreen .no-print{display:none!important}
+ body.printing-lsp-a4 #lspReceiptsScreen .lsr-app-root{border:0!important;background:#fff!important}
+ body.printing-lsp-a4 #lspReceiptsScreen .lsr-main{display:block!important;margin:0!important;padding:0!important;max-width:none!important}
+ body.printing-lsp-a4 #lspReceiptsScreen #lsrEntryTab{display:block!important}
+ body.printing-lsp-a4 #lspReceiptsScreen .layout{display:block!important}
+ body.printing-lsp-a4 #lspReceiptsScreen .layout>div:last-child{display:block!important}
+ body.printing-lsp-a4 #lspReceiptsScreen .preview{display:block!important;padding:0!important;margin:0!important;background:#fff!important;overflow:visible!important;border:0!important}
+ body.printing-lsp-a4 #lspReceiptsScreen .paper{box-sizing:border-box!important;display:block!important;margin:0 auto!important;box-shadow:none!important;width:194mm!important;height:auto!important;min-height:0!important;padding:0!important;page-break-after:avoid!important}
+ body.printing-lsp-a4 #lspReceiptsScreen .paper-border{box-sizing:border-box!important;width:100%!important;min-height:0!important;height:auto!important;overflow:visible!important;padding:6mm 7mm 10mm!important}
+ body.printing-lsp-a4 #lspReceiptsScreen .section-heading{margin:2.5mm 0 2mm!important;padding:5px 8px!important}
+ body.printing-lsp-a4 #lspReceiptsScreen .info-grid{margin-bottom:1.5mm!important}
+ body.printing-lsp-a4 #lspReceiptsScreen .info-item{min-height:13mm!important;padding:1.8mm 1mm 1.5mm!important;gap:1mm!important}
+ body.printing-lsp-a4 #lspReceiptsScreen .operator-info .info-item{min-height:11mm!important}
+ body.printing-lsp-a4 #lspReceiptsScreen .beneficiary-table{margin:1.5mm 0 2mm!important}
+ body.printing-lsp-a4 #lspReceiptsScreen .beneficiary-table th,body.printing-lsp-a4 #lspReceiptsScreen .beneficiary-table td{padding:5px 5px!important}
+ body.printing-lsp-a4 #lspReceiptsScreen .verification-grid{gap:3mm!important;margin:2mm 0!important}
+ body.printing-lsp-a4 #lspReceiptsScreen .documents-box{padding:2mm 2.5mm!important;font-size:9.5pt!important;line-height:1.45!important}
+ body.printing-lsp-a4 #lspReceiptsScreen .verification-text{padding:2mm 2.5mm!important;font-size:10.5pt!important;line-height:1.45!important;text-align:justify!important}
+ body.printing-lsp-a4 #lspReceiptsScreen .operator-verified{margin:2mm 0 0!important;padding:1.8mm!important;font-size:8.5pt!important}
+ body.printing-lsp-a4 #lspReceiptsScreen .info-value{font-size:11pt!important;text-align:center!important}
+ body.printing-lsp-a4 #lspReceiptsScreen .received-line{margin:3mm 1mm 2mm!important;padding:2mm!important}
+ body.printing-lsp-a4 #lspReceiptsScreen .signature-row{margin-top:5mm!important}
+ body.printing-lsp-a4 #lspReceiptsScreen .seal-sign-space{height:22mm!important}
+ body.printing-lsp-a4 #lspReceiptsScreen .footer-note{bottom:2mm!important}
+}
 </style></head><body>
 <header><div class="brand"><div class="logo">▦</div><div><h1>DATABASE MANAGEMENT SYSTEM 2.0</h1><p>KUPWARA · DATA MANAGEMENT PORTAL</p></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><div id="topUserSessionBar" class="hidden" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="font-size:12px;padding:7px 13px;border-radius:20px;background:#ffffff1f;border:1px solid #e9c87988;color:#fff;font-weight:700">👤 Logged in as <strong style="color:#e9c879">Mr. Hilal Ahmad Malik (Data Manager)</strong></span><button type="button" id="headerLogoutBtn" style="padding:7px 13px;font-size:12px;border-radius:8px;background:#dc2626;color:#fff;font-weight:800;border:1px solid #ffffff33;cursor:pointer">Log out</button></div><span id="cloudStatusBadge" style="font-size:11px;padding:6px 10px;border-radius:20px;background:#ffffff1a;border:1px solid #ffffff33;color:#e2edf9;font-weight:700">⚪ Local Demo Mode</span><button type="button" id="openCloudSetup" style="padding:7px 12px;font-size:11px;border-radius:8px;background:#e9c879;color:#071b3b;font-weight:800">☁️ Cloud Setup</button></div></header>
 <main>
@@ -1279,6 +1400,7 @@ textarea::placeholder {
   <button type="button" class="card" id="lspOpenAdd"><span class="ico">➕</span><strong>1. Add New Scholarship Entry</strong><small>Register 1 or 2 student scholarship applications with auto File No.</small></button>
   <button type="button" class="card" id="lspOpenProcess"><span class="ico">⏳</span><strong>2. Under Process Applications</strong><small>Track Not Submitted and Pending for Approval applications.</small></button>
   <button type="button" class="card" id="lspOpenApproved"><span class="ico">✅</span><strong>3. Approved/Sanctioned Applications</strong><small>View all approved and sanctioned scholarship applications.</small></button>
+  <button type="button" class="card" id="lspOpenReceipts"><span class="ico">🧾</span><strong>4. Scholarship Receipts</strong><small>Select a File No. to auto-fill details and print A4 Application Receipt.</small></button>
  </div>
  <div class="bottom"><span>Database Management System 2.0 · Labour Scholarships</span></div>
 </section>
@@ -1486,6 +1608,160 @@ textarea::placeholder {
  </div>
  <div class="bottom"><span>Labour Scholarships · Approved/Sanctioned</span></div>
 </section>
+<section id="lspReceiptsScreen" class="hidden">
+ <div class="welcome">
+  <div><div class="eyebrow">Data Manager · Labour Scholarships</div><h2>Scholarship Receipts</h2><p>Select a File No. from Labour Scholarships to auto-fill applicant &amp; student details, then print or save A4 receipt.</p></div>
+  <div class="user-pill"><strong id="lsrHeaderPill">A4 RECEIPT SYSTEM</strong><small>CSC Hafrada · 2026–27</small></div>
+ </div>
+ <div class="top-back-bar"><button type="button" class="back" id="lspBackFromReceipts">← Back to Labour Scholarships</button></div>
+
+ <div class="lsr-app-root">
+  <div class="lsr-header">
+   <div><h1>CSC HAFRADA</h1><small>Labour Scholarship Management System · 2026–27</small></div>
+   <small id="lsrClock"></small>
+  </div>
+  <div class="lsr-nav no-print">
+   <button type="button" class="active" data-lsr-tab="lsrEntryTab">New Application</button>
+   <button type="button" data-lsr-tab="lsrRecordsTab">Saved Records</button>
+   <button type="button" data-lsr-tab="lsrBackupTab">Backup &amp; Settings</button>
+  </div>
+  <div class="lsr-main">
+   <div id="lsrEntryTab" class="lsr-tab active">
+    <div class="layout">
+     <div class="panel form-panel">
+      <h2>Applicant information</h2>
+      <div class="grid">
+       <div class="field full" style="background:#eef5fc;padding:10px;border-radius:8px;border:1px solid #bfdbfe;margin-bottom:4px">
+        <label for="lsrFileSelect" style="color:#123d63">Auto-Fill from Labour Scholarship File No.</label>
+        <select id="lsrFileSelect"><option value="">-- Select File No. (or fill manually below) --</option></select>
+       </div>
+       <div class="field"><label>File No. (editable / auto-next)</label><input id="lsrFileNo" type="text"></div>
+       <div class="field"><label>Received date</label><input id="lsrReceivedDate" type="date"></div>
+       <div class="field full"><label>Registered mobile number</label><input id="lsrMobile" maxlength="10" inputmode="numeric"></div>
+       <div class="field full"><label>Registration No.</label><input id="lsrRegNo" placeholder="e.g. JK0117044188"></div>
+       <div class="field"><label>Name of Worker</label><input id="lsrWorker"></div>
+       <div class="field"><label>Parentage</label><input id="lsrParentage"></div>
+      </div>
+      <div class="section">
+       <h3>Family members / scholarship details</h3>
+       <div id="lsrMembers"></div>
+       <button class="secondary" id="lsrAddMember" type="button">+ Add family member</button>
+      </div>
+      <div class="section">
+       <h3>Submission details</h3>
+       <div class="grid">
+        <div class="field full"><label>Date of submission</label><input id="lsrSubmissionDate" type="date"></div>
+        <div class="field"><label>Student Serial No. (1)</label><input id="lsrSerial1"></div>
+        <div class="field"><label>Student Serial No. (2)</label><input id="lsrSerial2"></div>
+       </div>
+      </div>
+      <div class="section">
+       <h3>Documents attached &amp; verified</h3>
+       <div class="checks">
+        <label><input type="checkbox" id="lsrBonafide"> Bonafide Certificate (Session 2026–27)</label>
+        <label><input type="checkbox" id="lsrMarksheet"> Previous Year Mark Sheet (Session 2025–26)</label>
+        <label><input type="checkbox" id="lsrPassbook"> Workers Passbook</label>
+        <label><input type="checkbox" id="lsrAadhaar"> Students Aadhaar Card</label>
+       </div>
+       <div class="field" style="margin-top:10px"><label>Operator name</label><input id="lsrOperatorName" value="Hilal"></div>
+      </div>
+      <div class="actions">
+       <button type="button" id="lsrSave">Save application</button>
+       <button type="button" class="secondary" id="lsrPrint">Print / Save PDF</button>
+       <button type="button" class="secondary" id="lsrClear">Clear form</button>
+      </div>
+      <p id="lsrMessage" class="hint" aria-live="polite"></p>
+     </div>
+
+     <div>
+      <h2 class="preview-title">A4 print preview</h2>
+      <div class="preview">
+       <article class="paper" id="lsrPaper">
+        <div class="paper-border">
+         <div class="receipt-head">
+          <div class="brand-block"><div class="brand-name">CSC HAFRADA</div><div class="brand-sub">VILLAGE LEVEL ENTREPRENEUR</div><div class="brand-sub">HAFRADA · KUPWARA</div></div>
+          <div class="receipt-mark"><div class="receipt-label">APPLICATION RECEIPT</div><div class="session-label">LABOUR SCHOLARSHIP · 2026–27</div></div>
+         </div>
+         <div class="receipt-rule"></div>
+         <div class="file-date-row"><div class="file-number">FILE NO. <span id="lsrPFile"></span></div><div class="date-number">RECEIVED DATE: <strong id="lsrPReceived"></strong></div></div>
+         <div class="section-heading"><span class="section-number">01</span> APPLICANT DETAILS</div>
+         <div class="info-grid">
+          <div class="info-item"><span class="info-label">REGISTERED MOBILE NUMBER</span><span class="info-value" id="lsrPMobile"></span></div>
+          <div class="info-item"><span class="info-label">REGISTRATION NUMBER</span><span class="info-value" id="lsrPReg"></span></div>
+          <div class="info-item"><span class="info-label">NAME OF WORKER</span><span class="info-value" id="lsrPWorker"></span></div>
+          <div class="info-item"><span class="info-label">PARENTAGE</span><span class="info-value" id="lsrPParentage"></span></div>
+         </div>
+         <div class="section-heading"><span class="section-number">02</span> SCHOLARSHIP BENEFICIARIES / FAMILY MEMBERS</div>
+         <table class="beneficiary-table"><thead><tr><th style="width:12%">S. NO.</th><th>NAME OF FAMILY MEMBER</th><th>RELATION WITH WORKER</th><th style="width:18%">CLASS / COURSE</th></tr></thead><tbody id="lsrPMembers"></tbody></table>
+         <div class="received-line">RECEIVED BY <b>CSC HAFRADA</b> ON DATE: <span id="lsrPReceivedLineDate">________________</span></div>
+         <div class="section-heading"><span class="section-number">03</span> SUBMISSION DETAILS</div>
+         <div class="info-grid operator-info">
+          <div class="info-item"><span class="info-label">DATE OF SUBMISSION</span><span class="info-value" id="lsrPSubmit"></span></div>
+          <div class="info-item"><span class="info-label">OPERATOR NAME</span><span class="info-value" id="lsrPOperator"></span></div>
+          <div class="info-item"><span class="info-label">STUDENT SERIAL NO. (1)</span><span class="info-value" id="lsrPSerial1"></span></div>
+          <div class="info-item"><span class="info-label">STUDENT SERIAL NO. (2)</span><span class="info-value" id="lsrPSerial2"></span></div>
+         </div>
+         <div class="verification-grid">
+          <div class="documents-box"><div class="box-heading">DOCUMENTS ATTACHED &amp; VERIFIED</div>
+           <div class="doc-row"><span id="lsrPBonafide">□</span> Bonafide Certificate (Session 2026–27)</div>
+           <div class="doc-row"><span id="lsrPMarksheet">□</span> Previous Year Mark Sheet (Session 2025–26)</div>
+           <div class="doc-row"><span id="lsrPPassbook">□</span> Workers Passbook</div>
+           <div class="doc-row"><span id="lsrPAadhaar">□</span> Students Aadhaar Card</div>
+           <div class="operator-verified"><span class="check-icon">✓</span><span>DOCUMENTS VERIFIED BY OPERATOR HILAL</span></div>
+          </div>
+          <div class="verification-text"><div class="box-heading">PHYSICAL VERIFICATION DECLARATION</div>
+           The applicant has submitted the supporting documents listed above for physical verification at <b>CSC HAFRADA</b>. The documents have been checked against the details furnished in the application. The application has been processed / submitted through the <b>JKBOCW Portal</b> for further scrutiny. Final verification of eligibility and approval shall be subject to the decision of the competent authority.
+           <div class="verification-date">Verification / submission date: <b id="lsrPVerifyDate">____________</b></div>
+          </div>
+         </div>
+         <div class="signature-row">
+          <div class="signature"><div class="seal-sign-space"></div><div class="signature-line"></div><b>CSC DEALING ASSISTANT</b></div>
+          <div class="signature"><div class="seal-sign-space"></div><div class="signature-line"></div><b>VILLAGE LEVEL ENTREPRENEUR</b><small>CSC HAFRADA</small></div>
+         </div>
+         <div class="footer-note">CSC HAFRADA · LABOUR SCHOLARSHIP APPLICATION · SESSION 2026–27</div>
+        </div>
+       </article>
+      </div>
+     </div>
+    </div>
+   </div>
+
+   <div id="lsrRecordsTab" class="lsr-tab">
+    <div class="panel">
+     <h2>Saved applications</h2>
+     <div class="stats">
+      <div class="stat">Total saved records<strong id="lsrTotal">0</strong></div>
+      <div class="stat">Next file number<strong id="lsrNextFile">1</strong></div>
+      <div class="stat">Storage<strong>On this device</strong></div>
+     </div>
+     <div class="searchbar"><input id="lsrRecordSearch" placeholder="Search registration no., worker name, mobile or file no."><button type="button" id="lsrSearchRecords">Search</button><button type="button" class="secondary" id="lsrShowAll">Show all</button></div>
+     <div class="table-wrap"><table class="list"><thead><tr><th>File No.</th><th>Registration No.</th><th>Worker</th><th>Mobile</th><th>Received date</th><th>Actions</th></tr></thead><tbody id="lsrRecordRows"></tbody></table></div>
+     <p class="hint">Select Edit to load a saved application. Print opens the selected record in the receipt preview.</p>
+    </div>
+   </div>
+
+   <div id="lsrBackupTab" class="lsr-tab">
+    <div class="panel">
+     <h2>Backup &amp; settings</h2>
+     <div class="notice"><b>Storage note:</b> Receipt records are stored locally in this browser. Export backups regularly.</div>
+     <div class="section"><h3>Backup records</h3><p class="hint">Export all saved applications to a JSON backup file.</p><div class="actions"><button type="button" id="lsrExport">Export backup</button><label class="secondary" style="padding:9px 12px;border-radius:6px;cursor:pointer;background:#e8eef4;color:#24425e;font-weight:700">Import backup <input id="lsrImportFile" type="file" accept=".json,application/json" style="display:none"></label></div></div>
+     <div class="section"><h3>File number</h3><div class="field" style="max-width:260px"><label>Next file number</label><input id="lsrFileSetting" type="number" min="1"></div><div class="actions"><button type="button" id="lsrSetFile" class="secondary">Update next file number</button></div></div>
+     <div class="section"><h3>Admin access</h3><p class="hint">Optional local screen lock.</p><div class="grid" style="max-width:500px"><div class="field"><label>Set / change local PIN</label><input id="lsrNewPin" type="password" maxlength="12" placeholder="At least 4 characters"></div><div class="field"><label>Confirm PIN</label><input id="lsrConfirmPin" type="password" maxlength="12"></div></div><div class="actions"><button type="button" id="lsrSetPin">Set PIN</button><button type="button" class="secondary" id="lsrLockNow">Lock screen</button></div></div>
+     <div class="section"><button type="button" class="danger" id="lsrDeleteAll">Delete all saved records</button><p class="hint">This cannot be undone. Export a backup first.</p></div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div id="lsrLockOverlay" style="display:none;position:fixed;inset:0;background:#102b45ed;z-index:200;align-items:center;justify-content:center">
+  <div class="panel" style="width:min(340px,90vw);background:#fff;padding:20px;border-radius:12px">
+   <h2 style="margin-top:0">CSC HAFRADA locked</h2>
+   <div class="field"><label>Enter PIN</label><input id="lsrUnlockPin" type="password"></div>
+   <button type="button" id="lsrUnlock" style="margin-top:12px;width:100%">Unlock</button>
+   <p id="lsrLockError" class="hint"></p>
+  </div>
+ </div>
+</section>
+
 
 <!-- ACCOUNTS MANAGER WORKSPACE -->
 
@@ -3022,7 +3298,7 @@ $('lcImportConfirm').addEventListener('click',()=>{const rows=lcGet(),seen=new S
 $('ebOpenImport').addEventListener('click',()=>{$('ebImportPanel').classList.remove('hidden');$('ebImportPreview').innerHTML='';$('ebImportConfirm').classList.add('hidden')});
 $('ebImportCancel').addEventListener('click',()=>{$('ebImportPanel').classList.add('hidden');ebExcelImportRows=[];$('ebImportFile').value=''});
 $('ebImportFile').addEventListener('change',()=>{const f=$('ebImportFile').files[0];if(!f)return;impRead(f,(rows,sheet)=>{ebExcelImportRows=rows.map(r=>({receiptDate:impDate(impFind(r,['Date of Receipt','Receipt Date','Date'])),consumerName:String(impFind(r,['Consumer Name','Name of Consumer','Name'])||'').trim(),parentage:String(impFind(r,['Parentage','Father Name'])||'').trim(),consumerId:String(impFind(r,['Consumer ID','Consumer No','Consumer Number'])||'').trim(),installationId:String(impFind(r,['Installation ID','Installation No','Installation Number'])||'').trim(),amount:Number(impFind(r,['Amount','Bill Amount'])||0),charges:Number(impFind(r,['Charges','Service Charges'])||0),status:/paid/i.test(String(impFind(r,['Bill Status','Status','Payment Status'])||''))?'Paid':'Pending',paymentDate:impDate(impFind(r,['Payment Date','Date of Payment']))})).filter(r=>r.consumerName||r.consumerId);const valid=ebExcelImportRows.filter(r=>r.receiptDate&&r.consumerName&&r.parentage&&r.consumerId&&r.installationId&&r.amount>=0&&(r.status!=='Paid'||r.paymentDate));$('ebImportPreview').innerHTML=`<div class="notice">Sheet: <b>${lcEsc(sheet)}</b> · Rows detected: <b>${ebExcelImportRows.length}</b> · Ready to import: <b>${valid.length}</b> · Incomplete: <b>${ebExcelImportRows.length-valid.length}</b><br>Bill Number, S.No., Total and Payment ID will follow the website's existing auto-generation rules. Extra Excel columns will be ignored.</div>`;$('ebImportConfirm').classList.toggle('hidden',!valid.length);});});
-$('ebImportConfirm').addEventListener('click',()=>{const entries=ebGetEntries(),existing=new Set(entries.map(r=>String(r.consumerId||'')+'|'+String(r.receiptDate||'')+'|'+String(r.amount||'')));let added=0,duplicates=0;ebExcelImportRows.filter(r=>r.receiptDate&&r.consumerName&&r.parentage&&r.consumerId&&r.installationId&&(r.status!=='Paid'||r.paymentDate)).forEach(r=>{const key=r.consumerId+'|'+r.receiptDate+'|'+r.amount;if(existing.has(key)){duplicates++;return}existing.add(key);const d=new Date(r.receiptDate+'T00:00:00'),prefix='CSC-HAF-EB-'+ebMonthCode(r.receiptDate)+'/'+d.getFullYear()+'/',seq=entries.filter(x=>String(x.billNumber||'').startsWith(prefix)).length+1;let paymentId='';if(r.status==='Paid'){const pd=new Date(r.paymentDate+'T00:00:00'),pk='DBMS-CSC-PAY-HAF/'+String(pd.getDate()).padStart(2,'0')+String(pd.getMonth()+1).padStart(2,'0')+pd.getFullYear()+'/',used=entries.filter(x=>String(x.paymentId||'').startsWith(pk)).map(x=>Number(String(x.paymentId).split('/').pop())||0);paymentId=pk+String(Math.max(0,...used)+1).padStart(3,'0')}entries.push({sno:entries.length+1,receiptDate:r.receiptDate,billNumber:prefix+String(seq).padStart(3,'0'),consumerName:r.consumerName,parentage:r.parentage,consumerId:r.consumerId,installationId:r.installationId,amount:r.amount,charges:r.charges,total:r.amount+r.charges,status:r.status,paymentDate:r.status==='Paid'?r.paymentDate:'',paymentId});added++});try{localStorage.setItem(ebStoreKey,JSON.stringify(entries));$('ebImportPreview').innerHTML=`<div class="notice">Import completed. <b>${added}</b> records added · <b>${duplicates}</b> duplicates skipped.</div>`;$('ebImportConfirm').classList.add('hidden');refreshElectricityList('paid');refreshElectricityList('pending')}catch(e){alert('Import could not be saved. Browser storage may be full.')}});
+$('ebImportConfirm').addEventListener('click',()=>{const entries=ebGetEntries(),existing=new Set(entries.map(r=>String(r.consumerId||'')+'|'+String(r.receiptDate||'')+'|'+String(r.amount||'')));let added=0,duplicates=0;ebExcelImportRows.filter(r=>r.receiptDate&&r.consumerName&&r.parentage&&r.consumerId&&r.installationId&&(r.status!=='Paid'||r.paymentDate)).forEach(r=>{const key=r.consumerId+'|'+r.receiptDate+'|'+r.amount;if(existing.has(key)){duplicates++;return}existing.add(key);const d=new Date(r.receiptDate+'T00:00:00'),prefix=ebBillPrefix(r.receiptDate),seq=entries.filter(x=>String(x.billNumber||'').startsWith(prefix)).length+1;let paymentId='';if(r.status==='Paid'){const pd=new Date(r.paymentDate+'T00:00:00'),pk='DBMS-CSC-PAY-HAF/'+String(pd.getDate()).padStart(2,'0')+String(pd.getMonth()+1).padStart(2,'0')+pd.getFullYear()+'/',used=entries.filter(x=>String(x.paymentId||'').startsWith(pk)).map(x=>Number(String(x.paymentId).split('/').pop())||0);paymentId=pk+String(Math.max(0,...used)+1).padStart(3,'0')}entries.push({sno:entries.length+1,receiptDate:r.receiptDate,billNumber:prefix+String(seq).padStart(3,'0'),consumerName:r.consumerName,parentage:r.parentage,consumerId:r.consumerId,installationId:r.installationId,amount:r.amount,charges:r.charges,total:r.amount+r.charges,status:r.status,paymentDate:r.status==='Paid'?r.paymentDate:'',paymentId});added++});try{localStorage.setItem(ebStoreKey,JSON.stringify(entries));$('ebImportPreview').innerHTML=`<div class="notice">Import completed. <b>${added}</b> records added · <b>${duplicates}</b> duplicates skipped.</div>`;$('ebImportConfirm').classList.add('hidden');refreshElectricityList('paid');refreshElectricityList('pending')}catch(e){alert('Import could not be saved. Browser storage may be full.')}});
 
 </script>
 <script>
@@ -3401,6 +3677,7 @@ const ebStoreKey='dbms20_electricity_entries';
 let ebEditingBillNumber=null;
 function ebGetEntries(){try{return JSON.parse(localStorage.getItem(ebStoreKey)||'[]')}catch(e){return []}}
 function ebMonthCode(dateValue){const d=new Date(dateValue+'T00:00:00');return d.toLocaleString('en-US',{month:'short'}).toUpperCase()}
+function ebBillPrefix(dateValue){const d=new Date((dateValue||new Date().toISOString().slice(0,10))+'T00:00:00');const prev=new Date(d.getFullYear(),d.getMonth()-1,1);const mon=prev.toLocaleString('en-US',{month:'short'}).toUpperCase();return 'CSC-HAF-EB/'+mon+'/'+prev.getFullYear()+'/';}
 function syncEbAdv(){
  if($('ebAdvSno')) $('ebAdvSno').textContent=$('ebSerial').value||'1';
  if($('ebAdvBillNo')) $('ebAdvBillNo').textContent=$('ebBillNumber').value||'CSC-HAF-EB';
@@ -3412,7 +3689,7 @@ function prepareElectricityEntry(){
  $('ebSerial').value=String(entries.length+1);
  const date=$('ebReceiptDate').value||new Date().toISOString().slice(0,10);
  $('ebReceiptDate').value=date;
- const d=new Date(date+'T00:00:00'), prefix='CSC-HAF-EB-'+ebMonthCode(date)+'/'+d.getFullYear()+'/';
+ const d=new Date(date+'T00:00:00'), prefix=ebBillPrefix(date);
  const monthEntries=entries.filter(x=>x.billNumber&&x.billNumber.startsWith(prefix));
  $('ebBillNumber').value=prefix+String(monthEntries.length+1).padStart(3,'0');
  updateElectricityTotal();
@@ -3429,7 +3706,7 @@ $('ebReset').addEventListener('click',()=>setTimeout(()=>{ebEditingBillNumber=nu
 $('electricityEntryForm').addEventListener('submit',e=>{
  e.preventDefault();
  const entries=ebGetEntries(), date=$('ebReceiptDate').value;
- const d=new Date(date+'T00:00:00'), prefix='CSC-HAF-EB-'+ebMonthCode(date)+'/'+d.getFullYear()+'/';
+ const d=new Date(date+'T00:00:00'), prefix=ebBillPrefix(date);
  const existingIndex=ebEditingBillNumber?entries.findIndex(x=>x.billNumber===ebEditingBillNumber):-1;
  const prev=existingIndex>=0?entries[existingIndex]:null;
  const monthEntries=entries.filter(x=>x.billNumber&&x.billNumber.startsWith(prefix));
@@ -3566,7 +3843,7 @@ $('ebCopyConsumerId').addEventListener('click',async()=>{if(await ebCopyConsumer
 $('ebConfirmPay').addEventListener('click',async()=>{const r=ebPaySelectedBill;if(!r)return;window.open(ebSahuliyatUrl,'_blank');await ebCopyConsumerId();});
 $('ebMarkPaid').addEventListener('click',()=>{const r=ebPaySelectedBill;if(!r)return;const entries=ebGetEntries(),idx=entries.findIndex(x=>x.billNumber===r.billNumber);if(idx<0)return;const today=new Date(),defDate=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');const payDate=($('ebModalPayDate')&&$('ebModalPayDate').value)||defDate;entries[idx].status='Paid';entries[idx].paymentDate=payDate;entries[idx].paymentId='';try{localStorage.setItem(ebStoreKey,JSON.stringify(entries));ebPaymentId(entries[idx]);ebClosePayDetails();refreshElectricityList('pending');refreshElectricityList('paid')}catch(e){}});
 function ebFindRecord(billNumber){return ebGetEntries().find(r=>r.billNumber===billNumber)}
-function ebReceiptNumber(r){return 'CSC-HAF-EB-REC-'+r.billNumber.replace('CSC-HAF-EB-','')}
+function ebReceiptNumber(r){return 'CSC-HAF-EB-REC-'+String(r.billNumber||'').replace(/^CSC-HAF-EB[-/]/,'')}
 function ebPaymentId(r){
  if(r.paymentId)return r.paymentId;
  const dateValue=r.paymentDate||r.receiptDate||new Date().toISOString().slice(0,10);
@@ -6204,7 +6481,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
         <td>${stackHtml(sts,s=>statusBadge(s))}</td>
         <td><span class="am-badge mode">${esc(r.paymentStatus)}</span></td>
         <td>${esc(r.renewalUpto||'—')}</td>
-        <td><div class="row-actions">${sts.some(s=>s.status!=='Not Submitted')?`<button type="button" class="mini-action receipt" data-lsp-receipt="${esc(r.id)}">Receipt</button>`:''}${advBtns}<button type="button" class="mini-action edit" data-lsp-edit="${esc(r.id)}">Edit</button><button type="button" class="mini-action delete" data-lsp-del="${esc(r.id)}">Delete</button></div></td>
+        <td><div class="row-actions">${advBtns}<button type="button" class="mini-action edit" data-lsp-edit="${esc(r.id)}">Edit</button><button type="button" class="mini-action delete" data-lsp-del="${esc(r.id)}">Delete</button></div></td>
       </tr>`;
     }).join('');
     updateBulkUI('lspProc');
@@ -6238,7 +6515,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
         <td>${stackHtml(sts,s=>statusBadge(s))}</td>
         <td><span class="am-badge mode">${esc(r.paymentStatus)}</span></td>
         <td>${esc(r.renewalUpto||'—')}</td>
-        <td><div class="row-actions"><button type="button" class="mini-action receipt" data-lsp-receipt="${esc(r.id)}">Receipt</button><button type="button" class="mini-action edit" data-lsp-edit="${esc(r.id)}">Edit</button><button type="button" class="mini-action delete" data-lsp-del="${esc(r.id)}">Delete</button></div></td>
+        <td><div class="row-actions"><button type="button" class="mini-action edit" data-lsp-edit="${esc(r.id)}">Edit</button><button type="button" class="mini-action delete" data-lsp-del="${esc(r.id)}">Delete</button></div></td>
       </tr>`;
     }).join('');
     updateBulkUI('lspApp');
@@ -6425,94 +6702,14 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
     exportProPdf(rows, 'Approved/Sanctioned', $('lspAppSessionFilter').value);
   });
 
-  function printLspReceipt(rec){
-    if(!rec) return;
-    const sts = rec.students || [];
-    if(!sts.length) return;
-    const w = window.open('', '_blank', 'width=460,height=720');
-    if(!w){ alert('Please allow pop-ups to print the receipt.'); return; }
-    const allApproved = sts.every(s => s.status === 'Approved/Sanctioned');
-    const badgeText = allApproved ? 'SCHOLARSHIP RECEIPT • SANCTIONED' : 'SCHOLARSHIP RECEIPT • SUBMITTED';
-    const clsVal = (st) => st.category === 'Higher Education'
-      ? `${st.course || ''}${st.cls ? ' · ' + st.cls : ''}`
-      : (st.cls || '—');
-    const studentRows = sts.length === 1
-      ? `
-        <tr><td>Student Name</td><td>${esc(sts[0].name)}</td></tr>
-        <tr><td>Relation</td><td>${esc(sts[0].relation)}</td></tr>
-        <tr><td>Category</td><td>${esc(sts[0].category)}</td></tr>
-        <tr><td>Class / Course</td><td>${esc(clsVal(sts[0]))}</td></tr>
-        <tr><td>Submission Date</td><td class="next">${esc(sts[0].subDate || '—')}</td></tr>
-        <tr><td>Status</td><td>${esc(sts[0].status || 'Pending for Approval')}</td></tr>`
-      : sts.map((st, idx) => `
-        <tr><td>Student ${idx+1} Name</td><td>${esc(st.name)}</td></tr>
-        <tr><td>Student ${idx+1} Relation</td><td>${esc(st.relation)}</td></tr>
-        <tr><td>Student ${idx+1} Education</td><td>${esc(st.category)} (${esc(clsVal(st))})</td></tr>
-        <tr><td>Student ${idx+1} Sub. Date</td><td class="next">${esc(st.subDate || '—')}</td></tr>
-        <tr><td>Student ${idx+1} Status</td><td>${esc(st.status || 'Pending for Approval')}</td></tr>`).join('');
-
-    w.document.write(`<!doctype html><html><head><meta charset="UTF-8"><title>Scholarship Receipt - ${esc(rec.fileNo)}</title><style>
-      *{box-sizing:border-box}
-      body{margin:0;padding:18px;background:#f4f6f8;font-family:Arial,sans-serif;color:#172033}
-      .receipt{width:330px;margin:0 auto;background:#fff;border:1px solid #bfc8d2;border-radius:8px;padding:16px}
-      .header{text-align:center;border-bottom:1px solid #d9e0e7;padding-bottom:10px;margin-bottom:11px}
-      .header h1{font-size:15px;margin:0;letter-spacing:.3px}
-      .header h2{font-size:13px;margin:4px 0 0}
-      .header p{font-size:9px;margin:4px 0 0;color:#667085}
-      .paid{display:inline-block;margin:8px 0 4px;padding:4px 12px;border:1px solid #78a98f;border-radius:20px;color:#176044;font-size:9px;font-weight:bold}
-      .payment-id{text-align:center;font-size:10px;font-weight:bold;margin:8px 0 12px}
-      table{width:100%;border-collapse:collapse;font-size:9px}
-      td{padding:5px 0;vertical-align:top;border-bottom:1px dotted #d5dbe2}
-      td:first-child{width:42%;color:#667085;font-weight:600}
-      td:last-child{text-align:right;font-weight:600}
-      .next{font-size:10.5px;color:#173b5f}
-      .footer{text-align:center;border-top:1px solid #d9e0e7;margin-top:12px;padding-top:9px;font-size:8px;color:#7a8796;line-height:1.4}
-      @page{size:80mm auto;margin:4mm}
-      @media print{body{background:#fff;padding:0}.receipt{border:0;width:100%;padding:4px}}
-    </style></head><body><div class="receipt">
-      <div class="header">
-        <h1>DATA MANAGEMENT SYSTEM</h1>
-        <h2>LABOUR DEPARTMENT • SCHOLARSHIP</h2>
-        <p>SCHOLARSHIP RECEIPT</p>
-        <div class="paid">${badgeText}</div>
-      </div>
-      <div class="payment-id">
-        File No: ${esc(rec.fileNo)}<br>
-        <span style="display:inline-block;margin-top:5px;font-weight:700;">Paid By Operator Hilal</span>
-      </div>
-      <table>
-        <tr><td>Academic Session</td><td>${esc(rec.session || '2026-27')}</td></tr>
-        <tr><td>Worker Name</td><td>${esc(rec.workerName)}</td></tr>
-        <tr><td>Parentage</td><td>${esc(rec.parentage)}</td></tr>
-        <tr><td>Registration No.</td><td>${esc(rec.regNo)}</td></tr>
-        <tr><td>Mobile No.</td><td>${esc(rec.mobile)}</td></tr>
-        <tr><td>Payment Status</td><td>${esc(rec.paymentStatus || '—')}</td></tr>
-        <tr><td>Renewal Upto</td><td>${esc(rec.renewalUpto || '—')}</td></tr>
-        ${studentRows}
-      </table>
-      <div class="footer">
-        This is a computer-generated scholarship receipt.<br>
-        Data Management System
-      </div>
-    </div></body></html>`);
-    w.document.close();
-    w.focus();
-    setTimeout(()=>w.print(), 300);
-  }
-
   function handleTableClick(e){
-    const rcpBtn = e.target.closest('[data-lsp-receipt]');
     const adv = e.target.closest('[data-lsp-advance]');
     const resub = e.target.closest('[data-lsp-resubmit]');
     const revBtn = e.target.closest('[data-lsp-revert]');
     const rejBtn = e.target.closest('[data-lsp-reject]');
     const ed = e.target.closest('[data-lsp-edit]');
     const del = e.target.closest('[data-lsp-del]');
-    if(rcpBtn){
-      const id = rcpBtn.dataset.lspReceipt.split(':')[0];
-      const rec = loadLsp().find(x=>x.id===id);
-      if(rec) printLspReceipt(rec);
-    } else if(adv){
+    if(adv){
       const [id, sIdx, nextSt] = adv.dataset.lspAdvance.split(':');
       const list = loadLsp();
       const rec = list.find(x=>x.id===id);
@@ -6541,7 +6738,6 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
         st.subDate = st.subDate || todayStr();
         saveLsp(list);
         renderProcess(); renderApproved(); refreshHub();
-        if((rec.students||[]).every(s=>s.status!=='Not Submitted')) printLspReceipt(rec);
       }
     } else if(revBtn){
       const [id, sIdx] = revBtn.dataset.lspRevert.split(':');
@@ -6635,14 +6831,245 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
     }
     $('lspSubmitModal').classList.add('hidden');
     pendingSubmitTarget = null;
-    if(rec && st){
-      if((rec.students||[]).every(s=>s.status!=='Not Submitted')){
-        printLspReceipt(rec);
-      } else {
-        showLspMsg('Student submitted. Submit the 2nd student to generate the combined receipt.');
-      }
-    }
+
   });
+
+
+  // === SCHOLARSHIP RECEIPTS (4th Section) ===
+  (function initLspReceipts(){
+    const LSR_KEY = 'csc_hafrada_v2_records', LSR_SET = 'csc_hafrada_v2_settings';
+    const fields = ['lsrFileNo','lsrReceivedDate','lsrMobile','lsrRegNo','lsrWorker','lsrParentage','lsrSubmissionDate','lsrSerial1','lsrSerial2','lsrOperatorName'];
+    const mapKeys = {
+      lsrFileNo:'fileNo', lsrReceivedDate:'receivedDate', lsrMobile:'mobile', lsrRegNo:'regNo',
+      lsrWorker:'worker', lsrParentage:'parentage', lsrSubmissionDate:'submissionDate',
+      lsrSerial1:'serial1', lsrSerial2:'serial2', lsrOperatorName:'operatorName'
+    };
+    const lsrRead = ()=>{ try{ return JSON.parse(localStorage.getItem(LSR_KEY)||'{}'); }catch(e){ return {}; } };
+    const lsrSettings = ()=>{ try{ return JSON.parse(localStorage.getItem(LSR_SET)||'{}'); }catch(e){ return {}; } };
+    const lsrWrite = obj => localStorage.setItem(LSR_KEY, JSON.stringify(obj));
+    const lsrFmt = v => { if(!v) return ''; const p = String(v).slice(0,10).split('-'); return p.length===3 ? `${p[2]}/${p[1]}/${p[0]}` : String(v); };
+    const lsrToday = ()=>{ const d=new Date(); return new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,10); };
+    const lsrNextNo = ()=>{ const s=lsrSettings(); let max=0; Object.values(lsrRead()).forEach(x=>{ const n=Number(x.fileNo); if(!isNaN(n)) max=Math.max(max,n); }); return Math.max(Number(s.nextFile)||1, max+1); };
+
+    function getMembers(){
+      return [...$('lsrMembers').children].map(r=>({
+        name: r.children[0].value,
+        relation: r.children[1].value,
+        course: r.children[2].value
+      }));
+    }
+    function addMember(m={}){
+      const r = document.createElement('div');
+      r.className = 'member';
+      r.innerHTML = '<input placeholder="Member name"><select><option>Daughter</option><option>Son</option><option>Sister</option><option>Brother</option><option>Wife</option><option>Other</option></select><input placeholder="Class"><button type="button">×</button>';
+      r.children[0].value = m.name || '';
+      const rel = m.relation || 'Daughter';
+      if([...r.children[1].options].some(o=>o.value===rel)) r.children[1].value = rel;
+      r.children[2].value = m.course || '';
+      r.children[3].onclick = ()=>{ r.remove(); updatePreview(); };
+      r.querySelectorAll('input,select').forEach(e=>e.addEventListener('input', updatePreview));
+      $('lsrMembers').append(r);
+      updatePreview();
+    }
+    function getData(){
+      const d = {};
+      fields.forEach(fid=>{ d[mapKeys[fid]] = $(fid).value; });
+      d.members = getMembers();
+      [['lsrBonafide','bonafide'],['lsrMarksheet','marksheet'],['lsrPassbook','passbook'],['lsrAadhaar','aadhaar']].forEach(([fid,k])=>{ d[k] = $(fid).checked; });
+      return d;
+    }
+    function loadData(d){
+      fields.forEach(fid=>{ $(fid).value = d[mapKeys[fid]] ?? ''; });
+      [['lsrBonafide','bonafide'],['lsrMarksheet','marksheet'],['lsrPassbook','passbook'],['lsrAadhaar','aadhaar']].forEach(([fid,k])=>{ $(fid).checked = !!d[k]; });
+      $('lsrMembers').innerHTML = '';
+      (d.members && d.members.length ? d.members : [{}]).forEach(addMember);
+      updatePreview();
+    }
+    function updatePreview(){
+      const d = getData();
+      $('lsrPFile').textContent = d.fileNo;
+      $('lsrPMobile').textContent = d.mobile;
+      $('lsrPReceived').textContent = lsrFmt(d.receivedDate);
+      $('lsrPReceivedLineDate').textContent = lsrFmt(d.receivedDate) || '________________';
+      $('lsrPReg').textContent = d.regNo;
+      $('lsrPWorker').textContent = d.worker;
+      $('lsrPParentage').textContent = d.parentage;
+      $('lsrPSubmit').textContent = lsrFmt(d.submissionDate);
+      $('lsrPOperator').textContent = d.operatorName || '________';
+      $('lsrPVerifyDate').textContent = lsrFmt(d.submissionDate || d.receivedDate) || '________';
+      $('lsrPSerial1').textContent = d.serial1;
+      $('lsrPSerial2').textContent = d.serial2;
+      $('lsrPMembers').innerHTML = d.members.map((m,i)=>`<tr><td>${i+1}</td><td>${esc(m.name)}</td><td>${esc(m.relation)}</td><td>${esc(m.course)}</td></tr>`).join('') || '<tr><td>1</td><td></td><td></td><td></td></tr>';
+      [['bonafide','lsrPBonafide'],['marksheet','lsrPMarksheet'],['passbook','lsrPPassbook'],['aadhaar','lsrPAadhaar']].forEach(([a,b])=>{ $(b).textContent = d[a] ? '☑' : '□'; });
+    }
+    function fresh(){
+      const s = lsrSettings();
+      if($('lsrFileSelect')) $('lsrFileSelect').value = '';
+      loadData({fileNo: lsrNextNo(), receivedDate: lsrToday(), submissionDate: lsrToday(), operatorName: s.operatorName || 'Hilal', members:[{}]});
+      $('lsrMessage').textContent = 'New application ready.';
+    }
+    function renderRecords(list = Object.values(lsrRead())){
+      $('lsrTotal').textContent = Object.keys(lsrRead()).length;
+      $('lsrNextFile').textContent = lsrNextNo();
+      $('lsrFileSetting').value = lsrNextNo();
+      $('lsrRecordRows').innerHTML = list.sort((a,b)=>String(a.fileNo||'').localeCompare(String(b.fileNo||''), undefined, {numeric:true})).map(d=>`<tr><td>${esc(d.fileNo)}</td><td>${esc(d.regNo)}</td><td>${esc(d.worker)}</td><td>${esc(d.mobile)}</td><td>${lsrFmt(d.receivedDate)}</td><td><button type="button" data-edit="${esc(d.regNo)}">Edit</button> <button type="button" class="secondary" data-print="${esc(d.regNo)}">Print</button> <button type="button" class="danger" data-del="${esc(d.regNo)}">Delete</button></td></tr>`).join('') || '<tr><td colspan="6">No records saved yet.</td></tr>';
+    }
+    function switchTab(name){
+      document.querySelectorAll('#lspReceiptsScreen .lsr-tab').forEach(x=>x.classList.toggle('active', x.id===name));
+      document.querySelectorAll('#lspReceiptsScreen .lsr-nav button').forEach(x=>x.classList.toggle('active', x.dataset.lsrTab===name));
+      if(name === 'lsrRecordsTab') renderRecords();
+    }
+    function populateFileDropdown(){
+      const sel = $('lsrFileSelect');
+      if(!sel) return;
+      const cur = sel.value;
+      const lspList = loadLsp();
+      sel.innerHTML = '<option value="">-- Select File No. (or fill manually below) --</option>' +
+        lspList.map(r=>`<option value="${esc(r.id)}">${esc(r.fileNo)} — ${esc(r.workerName)} (${(r.students||[]).length} Student${(r.students||[]).length>1?'s':''})</option>`).join('');
+      if(cur && lspList.some(r=>r.id===cur)) sel.value = cur;
+    }
+
+    $('lsrFileSelect').addEventListener('change', ()=>{
+      const id = $('lsrFileSelect').value;
+      if(!id) return;
+      const rec = loadLsp().find(x=>x.id===id);
+      if(!rec) return;
+      const sts = rec.students || [];
+      const firstSubDate = (sts.find(s=>s.subDate) || {}).subDate || lsrToday();
+      const members = sts.map(s=>({
+        name: s.name || '',
+        relation: s.relation || 'Daughter',
+        course: s.category === 'Higher Education' ? `${s.course || ''}${s.cls ? ' · ' + s.cls : ''}` : (s.cls || '')
+      }));
+      const cur = getData();
+      loadData({
+        fileNo: rec.fileNo || cur.fileNo,
+        receivedDate: cur.receivedDate || lsrToday(),
+        mobile: rec.mobile || '',
+        regNo: rec.regNo || '',
+        worker: rec.workerName || '',
+        parentage: rec.parentage || '',
+        submissionDate: firstSubDate,
+        serial1: cur.serial1 || '',
+        serial2: cur.serial2 || '',
+        operatorName: cur.operatorName || 'Hilal',
+        bonafide: cur.bonafide,
+        marksheet: cur.marksheet,
+        passbook: cur.passbook,
+        aadhaar: cur.aadhaar,
+        members: members.length ? members : [{}]
+      });
+      $('lsrMessage').textContent = `Auto-filled details from ${rec.fileNo}.`;
+    });
+
+    document.querySelectorAll('#lspReceiptsScreen .lsr-nav button').forEach(b=>b.onclick=()=>switchTab(b.dataset.lsrTab));
+    fields.forEach(fid=>$(fid).addEventListener('input', ()=>{
+      if(fid === 'lsrFileNo'){
+        const n = Number($('lsrFileNo').value);
+        if(!isNaN(n) && n >= 1){ const s = lsrSettings(); s.nextFile = n; localStorage.setItem(LSR_SET, JSON.stringify(s)); }
+      }
+      updatePreview();
+    }));
+    ['lsrBonafide','lsrMarksheet','lsrPassbook','lsrAadhaar'].forEach(fid=>$(fid).onchange=updatePreview);
+    $('lsrAddMember').onclick = ()=>addMember();
+    $('lsrSave').onclick = ()=>{
+      const d = getData(), key = d.regNo.trim().toUpperCase();
+      if(!key){ $('lsrMessage').textContent = 'Enter Registration No. before saving.'; return; }
+      const all = lsrRead();
+      if(all[key] && !confirm('This registration number already exists. Replace the saved record?')) return;
+      all[key] = d;
+      lsrWrite(all);
+      const s = lsrSettings();
+      const numericFiles = [Number(d.fileNo), ...Object.values(all).map(x=>Number(x.fileNo))].filter(n=>!isNaN(n) && n>0);
+      if(numericFiles.length){ s.nextFile = Math.max(...numericFiles) + 1; localStorage.setItem(LSR_SET, JSON.stringify(s)); }
+      $('lsrMessage').textContent = 'Application saved on this computer.';
+      renderRecords();
+    };
+    function doPrintA4(){
+      updatePreview();
+      document.body.classList.add('printing-lsp-a4');
+      window.print();
+      setTimeout(()=>document.body.classList.remove('printing-lsp-a4'), 500);
+    }
+    window.addEventListener('afterprint', ()=>document.body.classList.remove('printing-lsp-a4'));
+    $('lsrPrint').onclick = doPrintA4;
+    $('lsrClear').onclick = fresh;
+    $('lsrRecordRows').onclick = e=>{
+      const b = e.target.closest('button'); if(!b) return;
+      const all = lsrRead(), key = (b.dataset.edit || b.dataset.print || b.dataset.del || '').toUpperCase();
+      const d = all[key] || Object.values(all).find(x=>String(x.regNo||'').toUpperCase()===key);
+      if(!d) return;
+      if(b.dataset.del){
+        if(confirm('Delete this application record?')){
+          Object.keys(all).forEach(k=>{ if(k.toUpperCase()===key) delete all[k]; });
+          lsrWrite(all); renderRecords();
+        }
+        return;
+      }
+      loadData(d); switchTab('lsrEntryTab');
+      if(b.dataset.print) doPrintA4();
+      else $('lsrMessage').textContent = 'Saved application loaded for editing.';
+    };
+    function filterRecords(){
+      const q = $('lsrRecordSearch').value.toLowerCase().trim();
+      renderRecords(Object.values(lsrRead()).filter(d=>[d.regNo,d.worker,d.mobile,d.fileNo].some(v=>String(v||'').toLowerCase().includes(q))));
+    }
+    $('lsrSearchRecords').onclick = filterRecords;
+    $('lsrShowAll').onclick = ()=>{ $('lsrRecordSearch').value = ''; renderRecords(); };
+    $('lsrExport').onclick = ()=>{
+      const blob = new Blob([JSON.stringify({exportedAt:new Date().toISOString(),records:lsrRead(),settings:lsrSettings()},null,2)], {type:'application/json'});
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'CSC_Hafrada_Scholarship_Backup.json'; a.click(); URL.revokeObjectURL(a.href);
+    };
+    $('lsrImportFile').onchange = async e=>{
+      const f = e.target.files[0]; if(!f) return;
+      try{
+        const obj = JSON.parse(await f.text()), incoming = obj.records || obj;
+        if(!incoming || typeof incoming !== 'object') throw Error();
+        const all = lsrRead();
+        Object.entries(incoming).forEach(([k,v])=>{ all[k.toUpperCase()] = v; });
+        lsrWrite(all);
+        if(obj.settings) localStorage.setItem(LSR_SET, JSON.stringify({...lsrSettings(), ...obj.settings}));
+        renderRecords();
+        alert('Backup imported. Existing matching registration numbers were replaced.');
+      }catch(err){ alert('Could not read this backup file.'); }
+      e.target.value = '';
+    };
+    $('lsrSetFile').onclick = ()=>{
+      const n = Math.max(1, Number($('lsrFileSetting').value)||1), s = lsrSettings();
+      s.nextFile = n; localStorage.setItem(LSR_SET, JSON.stringify(s));
+      fresh(); renderRecords(); alert('Next file number updated.');
+    };
+    $('lsrSetPin').onclick = ()=>{
+      const a = $('lsrNewPin').value, b = $('lsrConfirmPin').value;
+      if(a.length < 4 || a !== b){ alert('PIN must be at least 4 characters and both entries must match.'); return; }
+      const s = lsrSettings(); s.pin = a; localStorage.setItem(LSR_SET, JSON.stringify(s));
+      $('lsrNewPin').value = $('lsrConfirmPin').value = ''; alert('Local PIN saved.');
+    };
+    $('lsrLockNow').onclick = ()=>{
+      if(lsrSettings().pin){ $('lsrLockOverlay').style.display = 'flex'; $('lsrUnlockPin').focus(); }
+      else alert('Set a PIN first.');
+    };
+    $('lsrUnlock').onclick = ()=>{
+      if($('lsrUnlockPin').value === lsrSettings().pin){ $('lsrLockOverlay').style.display = 'none'; $('lsrUnlockPin').value = ''; $('lsrLockError').textContent = ''; }
+      else $('lsrLockError').textContent = 'Incorrect PIN.';
+    };
+    $('lsrDeleteAll').onclick = ()=>{
+      if(confirm('Permanently delete every saved application from this browser? Export backup first.')){
+        localStorage.removeItem(LSR_KEY); renderRecords(); fresh(); alert('All local records deleted.');
+      }
+    };
+
+    $('lsrClock').textContent = new Date().toLocaleDateString();
+    $('lspOpenReceipts').addEventListener('click', ()=>{
+      populateFileDropdown();
+      switchTab('lsrEntryTab');
+      show('lspReceiptsScreen');
+    });
+    $('lspBackFromReceipts').addEventListener('click', ()=>{ refreshHub(); show('labourScholarshipsScreen'); });
+    fresh();
+    renderRecords();
+    populateFileDropdown();
+  })();
 
   seedLsp();
   refreshHub();
